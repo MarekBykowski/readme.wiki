@@ -1,2 +1,1 @@
-- This site was built using [GitHub Pages](https://pages.github.com/)
-- [GitHub wiki basics](https://docs.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax)
+[GitHub wiki basics](https://docs.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax)
