@@ -4,7 +4,14 @@ Welcome to the readme wiki!
 http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
 
 ```
-/* NEON context is saved */
+/* 
+ * Goal here is to save needless saving/storing the NEON context at each task switch
+ * as NEON is used rarely. To server it we need to know: 
+ * - for each task what CPU it used last time. If NULL then it was a kernel
+ * - for each CPU (per-cpu) what task it served lastly 
+ * 
+ * If the two are in sync/the same then we save/store the context. If not we leave it as-is.
+ */
 kernel_neon_begin();                       
 xor_block_neon_inner.do_2(bytes, p1, p2);  
 kernel_neon_end();                         
