@@ -3,8 +3,8 @@ http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
 
 ```
 /* 
- * Goal here is to save needless saving/storing the NEON context at each task switch for the NEON, lightly said,
- * not being used by that often by the tasks. To serve it: 
+ * Goal here is to save needless saving/restoring the NEON context at each task switching out/in, lightly said,
+ * that is not happening often. To serve the purpose: 
  * - for each userland task having NEON register file used we keep a track of what CPU it used before it
  *  got switched out. If NULL then it was a kernel
  * - for each CPU (per-cpu) we store what task used the NEON register file 
