@@ -1,8 +1,8 @@
 Welcome to the readme wiki!
 
-[[Linux Kernel facilities]]
-[[Bit manipulation]]
-[[Yocto]]
+[[Linux Kernel facilities]]  
+[[Bit manipulation]]  
+[[Yocto]]  
 
 
 # Floating-point in Linux Kernel
