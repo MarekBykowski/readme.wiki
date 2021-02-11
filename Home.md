@@ -12,6 +12,10 @@ http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
  * - for each CPU (per-cpu) we store what task used the NEON register file 
  * 
  * If the two are in sync/ yield the same then we go saving/storing the context. If not we ignore it.
+ * 
+ * Kernel is treated differently here as while in NEON preemption and interrupts are off. It mustn't
+ * sleep while there. 
+ *
  */
 kernel_neon_begin();                       
 xor_block_neon_inner.do_2(bytes, p1, p2);  
