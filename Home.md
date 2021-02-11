@@ -3,6 +3,13 @@ Welcome to the readme wiki!
 # Floating-point in Linux Kernel
 http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
 
+```
+/* NEON context is saved */
+kernel_neon_begin();                       
+xor_block_neon_inner.do_2(bytes, p1, p2);  
+kernel_neon_end();                         
+```
+
 # Set/clear bit
 
 ```
