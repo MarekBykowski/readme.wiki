@@ -3,7 +3,7 @@
 The idea behind these undertakings is very simple: **facilitate BSP ARMv8 development without the ARM HW** from ROM bootloader ala the way through to Linux OS.
 
 To serve the purpose you need:
-- SystemC simulator/s, either fvp_base or foundation_armv8. They can be downloaded from https://developer.arm.com/tools-and-software/simulation-models/fixed-virtual-platforms. Note though fvp_base requires a license, foundation_armv8 is free of charge and doesn't require such
+- SystemC simulator/s, either fvp_base or foundation_armv8. They can be downloaded from https://developer.arm.com/tools-and-software/simulation-models/fixed-virtual-platforms. Note though fvp_base is license-based, foundation_armv8 is free of charge and doesn't require such
 - SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
 
 References:  
