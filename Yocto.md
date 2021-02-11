@@ -1,7 +1,7 @@
 [**HOME**](Home) -> [Yocto](Yocto)
 
 To simulate aspects of ARMv8 two items are required:
-- SystemC simulator/s, ether fvp_base or foundation_armv8. fvp_base and foundation_armv8 can be downloaded from https://developer.arm.com/tools-and-software/simulation-models/fixed-virtual-platforms
+- SystemC simulator/s, ether fvp_base or foundation_armv8. fvp_base and foundation_armv8 can be downloaded from https://developer.arm.com/tools-and-software/simulation-models/fixed-virtual-platforms. Note though fvp_base requires a license, foundation_armv8 is free of charge and doesn't require such
 - SW components. To build SW components for fvp_base and/or foundation_armv8 see [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
 
 References:  
