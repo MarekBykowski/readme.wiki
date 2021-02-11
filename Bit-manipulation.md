@@ -1,4 +1,6 @@
-# Set/clear bit
+[**HOME**](Home) » Bit manipulation
+
+### Set/clear bit
 
 ```
 #define NTH_BIT 4                                                              
