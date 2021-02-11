@@ -7,9 +7,9 @@ http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
 /* 
  * Goal here is to save needless saving/storing the NEON context at each task switch for the NEON, lightly said,
  * not being used by each task. To serve it: 
- * - for each userland task using NEON we keep a track of what CPU it used before switching out.
+ * - for each userland task using NEON we keep a track of what CPU it used before it got switched out.
  *   If NULL then it was a kernel
- * - for each CPU (per-cpu) what task it served lastly 
+ * - for each CPU (per-cpu) we keep what task used the context 
  * 
  * If the two are in sync/the same then we save/store the context. If not we leave it as-is.
  */
