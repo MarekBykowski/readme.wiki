@@ -7,7 +7,7 @@ http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
  * that is not happening often. To serve the purpose: 
  * - for each userland task having NEON register file used we keep a track of what CPU it used before it
  *  got switched out. If NULL then it was a kernel
- * - for each CPU (per-cpu) we store what task used the NEON register file 
+ * - for each CPU (per-cpu) we keep a track of a task that used the NEON register file recently
  * 
  * If the two are in sync/ yield the same then we go saving/storing the context. If not we ignore it.
  * 
