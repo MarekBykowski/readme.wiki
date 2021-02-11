@@ -36,3 +36,6 @@ printf("mb: clearing %dth bit %x of %x\n", NTH_BIT, addr, 0xffffffff);
 addr |= (1<<NTH_BIT);                                                  
 printf("mb: setting %dth bit %x\n", NTH_BIT, addr);                    
 ```
+
+# Other pages
+[[Yocto]]
