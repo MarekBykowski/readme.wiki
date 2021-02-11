@@ -13,8 +13,8 @@ http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
  * 
  * If the two are in sync/ yield the same then we go saving/storing the context. If not we ignore it.
  * 
- * Kernel is treated differently here as while in NEON preemption and interrupts are off. It mustn't
- * sleep while there. 
+ * Kernel is treated differently here as while in NEON preemption and interrupts are off. As a result
+ * it mustn't sleep while there. 
  *
  */
 kernel_neon_begin();                       
