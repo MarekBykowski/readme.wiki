@@ -3,7 +3,7 @@
 [[/images/translation-stage-contol-registers|ALT TEXT]]
 
 
-![](/images/translation-stage-contol-registers)
+![ktoto](/images/translation-stage-contol-registers)
 
 
 
