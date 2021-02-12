@@ -1,6 +1,6 @@
 [**HOME**](Home) » [**Linux Kernel facilities**](linux-kernel-facilities) » GPDMA at EL2
 
-[[/images/translation-stage-contol-registers]]
+[[/images/translation-stage-contol-registers|ALT TEXT]]
 
-![heja](/images/translation-stage-contol-registers)
+![image](/images/translation-stage-contol-registers)
 
