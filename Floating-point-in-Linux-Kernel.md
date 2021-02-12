@@ -1,4 +1,4 @@
-[**HOME**](Home) » [**Linux Kernel facilities**](Floating point in Linux Kernel) » Floating point in Linux Kernel
+[**HOME**](Home) » [**Linux Kernel facilities**](floating-point-in-linux-kernel) » Floating point in Linux Kernel
 
 ### Floating-point in Linux Kernel
 http://porterchen-note.blogspot.com/2011/03/linux-kernel-and-floating-point.html
