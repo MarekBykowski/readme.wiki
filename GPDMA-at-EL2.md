@@ -2,5 +2,9 @@
 
 [[/images/translation-stage-contol-registers|ALT TEXT]]
 
-![image](/images/translation-stage-contol-registers)
+
+![](/images/translation-stage-contol-registers)
+
+
+
 
