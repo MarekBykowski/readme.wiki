@@ -2,3 +2,5 @@
 
 [[/images/translation-stage-contol-registers]]
 
+![heja](/images/translation-stage-contol-registers)
+
