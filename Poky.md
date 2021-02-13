@@ -11,3 +11,10 @@
 > meta-poky, meta-yocto-bsp:  
 >    Git repository: http://git.yoctoproject.org/cgit/cgit.cgi/meta-yocto(-bsp)  
 >    Mailing list: poky@lists.yoctoproject.org  
+> 
+> Everything else should be sent to the OpenEmbedded Core mailing list.  If in doubt, check the oe-core git repository for the content you intend to modify. Before sending, be sure the patches apply cleanly to the current oe-core git repository.  
+> 
+>    Git repository: http://git.openembedded.org/openembedded-core/  
+>    Mailing list: openembedded-core@lists.openembedded.org  
+>
+> Note: The scripts directory should be treated with extra care as it is a mix of oe-core and poky-specific files from meta-poky.
