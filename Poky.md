@@ -1,5 +1,4 @@
-> As Poky is an integration repository (built using a tool called combo-layer),  
-> patches against the various components should be sent to their respective upstreams:
+> As Poky is an integration repository (built using a tool called combo-layer), patches against the various components should be sent to their respective upstreams:
 >  
 > bitbake:  
 >     Git repository: http://git.openembedded.org/bitbake/  
