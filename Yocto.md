@@ -8,4 +8,4 @@ To serve the purpose you need:
 
 References:  
 [1] https://docs.yoctoproject.org   
-[2] What Poky is? (Poky)
+[2] What Poky is? [[Poky]]
