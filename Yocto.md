@@ -1,6 +1,6 @@
 [**HOME**](Home) -> [Yocto](Yocto)
 
-The idea behind these undertakings is very simple: **facilitate BSP ARMv8 development without the ARM HW** from ROM bootloader all the way through to Linux OS.
+The idea behind these undertakings is very simple: **facilitate BSP ARMv8 development without the ARM HW underneath** from reset/ROM bootloader all the way up to Linux OS.
 
 To serve the purpose you need:
 - SystemC simulator/s, either fvp_base or foundation_armv8. They can be downloaded from https://developer.arm.com/tools-and-software/simulation-models/fixed-virtual-platforms. Note though fvp_base is license-based, foundation_armv8 is free of charge and doesn't require such
