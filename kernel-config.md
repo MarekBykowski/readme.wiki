@@ -11,3 +11,4 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += "file://frag.cfg"
 ```
+9. Validate `bitbake linux-yocto -c kernel_configcheck -f`
