@@ -6,11 +6,11 @@
 `diff -Nurp config.orig .config | sed -n "s/^\+//p" > frag.cfg`
 6. Copy config fragment to where all the fragments *build specific*  
 `cp frag.cfg ../layers/meta-arm/meta-arm-bsp/recipes-kernel/linux/arm-platforms-kmeta/bsp/arm-platforms/fvp/`
-7. *Build specific* `vim layers/meta-arm/meta-arm-bsp/recipes-kernel/linux/arm-platforms-kmeta/bsp/arm-platforms/fvp.scc` and add
-`kconf hardware fvp/frag.cfg`
+7. *Build specific* `vim ../layers/meta-arm/meta-arm-bsp/recipes-kernel/linux/arm-platforms-kmeta/bsp/arm-platforms/fvp.scc` and add `kconf hardware fvp/frag.cfg`
 8. Another option is to create *.bbapened and add it in there:
 ```
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += "file://frag.cfg"
 ```
 9. Validate `bitbake linux-yocto -c kernel_configcheck -f`
+10. `bitbake linux-yocto -c kernel_configme -f` and check if .config in ${WORKDIR}/linux-${MACHINE}-${KTYPE}-build includes your change/s  
