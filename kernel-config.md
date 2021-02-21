@@ -4,10 +4,9 @@
 4. Run the menuconfig command: `bitbake linux-yocto -c menuconfig`
 5. Prepare a configuration fragment based on the differences between the two files  
 `diff -Nurp config.orig .config | sed -n "s/^\+//p" > frag.cfg`
-6. `devtool find-recipe linux-yocto`
-7. `make -p workspace/recipes/kernel-frags && make -p workspace/recipes/kernel-frags/files`
-8. `cp <PATH>/frag.cfg workspace/recipes/kernel-frags/files
-8. `vim workspace/recipes/kernel-frags/linux-yocto_%.bbappend` and add 
+6. Copy config fragment to where all the fragments are (it is build specific) 
+`cp frag.cfg ../layers/meta-arm/meta-arm-bsp/recipes-kernel/linux/arm-platforms-kmeta/bsp/arm-platforms/fvp/`
+8. Another option is to create *.bbapened and add it in there:
 ```
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += "file://frag.cfg"
