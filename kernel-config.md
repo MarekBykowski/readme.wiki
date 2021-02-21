@@ -13,4 +13,4 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += "file://frag.cfg"
 ```
 9. Validate `bitbake linux-yocto -c kernel_configcheck -f`
-10. `bitbake linux-yocto -c kernel_configme -f` and check if .config in ${WORKDIR}/linux-${MACHINE}-${KTYPE}-build includes your change/s  
+10. `bitbake linux-yocto -c kernel_configme -f` and check if ${WORKDIR}/linux-${MACHINE}-${KTYPE}-build/.config includes your change/s  
