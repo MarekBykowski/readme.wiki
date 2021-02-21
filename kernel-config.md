@@ -5,7 +5,8 @@
 5. Prepare a configuration fragment based on the differences between the two files  
 `diff -Nurp config.orig .config | sed -n "s/^\+//p" > frag.cfg`
 6. `devtool find-recipe linux-yocto`
-7. `make -p workspace/recipes/kernel-frags`
+7. `make -p workspace/recipes/kernel-frags && make -p workspace/recipes/kernel-frags/files`
+8. `cp <PATH>/frag.cfg workspace/recipes/kernel-frags/files
 8. `vim workspace/recipes/kernel-frags/linux-yocto_%.bbappend` and add 
 ```
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
