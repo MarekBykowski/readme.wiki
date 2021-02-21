@@ -9,5 +9,5 @@
 8. `vim workspace/recipes/kernel-frags/linux-yocto_%.bbappend` and add 
 ```
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
-SRC_URI += "file://8250.cfg"
+SRC_URI += "file://frag.cfg"
 ```
