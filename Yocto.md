@@ -7,6 +7,7 @@ To serve the purpose you need:
 - SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
 
 [[kernel config]]
+[[]]https://docs.yoctoproject.org/dev-manual/common-tasks.html#using-a-development-shell
 
 References:  
 [1] https://docs.yoctoproject.org   
