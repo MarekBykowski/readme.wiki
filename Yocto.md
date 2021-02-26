@@ -9,6 +9,7 @@ To serve the purpose you need:
 Items:  
 
 [[kernel config]]  
+[[bitbake -c devshell]]
 [bitbake -c devshell <recipe>](https://docs.yoctoproject.org/dev-manual/common-tasks.html#using-a-development-shell)
 
 References:  
