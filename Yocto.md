@@ -10,7 +10,6 @@ Items:
 
 [[kernel config]]  
 [[bitbake -c devshell]]  
-[bitbake -c devshell <recipe>](https://docs.yoctoproject.org/dev-manual/common-tasks.html#using-a-development-shell)
 
 References:  
 [1] https://docs.yoctoproject.org   
