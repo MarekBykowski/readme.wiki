@@ -2,6 +2,5 @@
 
 [[Floating-point in Linux Kernel]]  
 [[GPDMA at EL2]]  
-[[Virtualization in ARM]]  
-[[XEN]]  
+[[Virtualization in ARM]]    
 
