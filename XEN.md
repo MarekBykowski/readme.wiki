@@ -14,7 +14,7 @@ CONFIG_HVC_DRIVER
 CONFIG_HVC_XEN  
 ```
 ### Device-tree
-The DTB file for XEN, should be the same as for Linux, with a few entries added to the chosen node. The "xen,dom0-bootargs" corresponds to the Linux Kernel command line. Then you need to add in the boot module, we have added the "multiboot,kernel" followed by the generic compatibility string "multiboot,module" that is always present. reg 
+The DTB file for XEN, should be the same as for Linux, with a few entries added to the chosen node. The "xen,dom0-bootargs" corresponds to the Linux Kernel command line. Then you need to add in the boot module, we have added the "multiboot,kernel" followed by the generic compatibility string "multiboot,module" that is always present. reg property specifies the physical address of the module in RAM and the length of the module
 ```
 cat <<EOF > script.source
 tftpboot \${loadaddr} xen
