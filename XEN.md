@@ -14,13 +14,12 @@ CONFIG_HVC_DRIVER
 CONFIG_HVC_XEN  
 ```
 ### Device-tree
-The DTB file for XEN, should be the same as for plain Linux, with a few entries added to the chosen node. A working XEN DTB will be created by PetaLinux.
-The xen,dom0-bootargs corresponds to the Linux Kernel command line.
+The DTB file for XEN, should be the same as for plain Linux, with a few entries added to the chosen node. The "xen,dom0-bootargs" corresponds to the Linux Kernel command line.
 ```
 cat <<EOF > script.source
-tftpboot \${loadaddr} marek/xen/xen
-tftpboot \${fdt_addr} marek/xen/socfpga_agilex_socdk.dtb
-tftpboot 0x3000000 marek/xen/Image
+tftpboot \${loadaddr} xen
+tftpboot \${fdt_addr} device-tree.dtb
+tftpboot 0x3000000 Image
 fdt addr \${fdt_addr}
 fdt resize
 
