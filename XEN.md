@@ -37,3 +37,14 @@ EOF
 
 mkimage -A arm64 -T script -C none -a 0x02100000 -e 0x02100000 -d script.source script.scr
 ```
+### Memory map with XEN
+When running Operating Systems on top of Xen, the address undergoes two-stage translation, from VA->IPA and from IPA->PA.
+
+VA->IPA XEN refers to as guest virtual and physical, or just virtual and physical, whereas IPA->PA physical to machine (`xen/arch/arm/p2m.c`)
+
+For Dom0, Xen will create a memory map that is essentially the same memory map as for the native host platform, namely dom0 sees the same memory map as it would when running without Xen.
+
+A few differences are that dom0 will not see any memory not allocated to it. E.g, memory used by Xen or by other guests.
+Another special thing for dom0 is the fact that all devices and all memory gets mapped 1:1.
+
+This means that a Guest Physical Address (IPA in ARM terminology) will map to the same Physical Address.
