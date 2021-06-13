@@ -40,8 +40,8 @@ mkimage -A arm64 -T script -C none -a 0x02100000 -e 0x02100000 -d script.source 
 ### Memory map with XEN
 When running Operating Systems on top of Xen, the addresses are subject to a two-stage translation, from VA->IPA and from IPA->PA.
 
-XEN refers to VA and IPA as a guest virtual and guest physical, or just virtual and physical, whereas IPA, and PA as physical and machine. Note, XEN does not do the VA to IPA, it only cares of physical to machine translation `xen/arch/arm/p2m.c`. 
+XEN refers to VA and IPA as a guest virtual and guest physical, or just virtual and physical, whereas IPA, and PA as physical and machine. Note, XEN does not do the VA to IPA page table walk, it remains with the OS, whereas it only cares of physical to machine translation `xen/arch/arm/p2m.c`. 
 
-For Dom0, Xen will create a 1:1 (identity) memory map, that is IPA and PA are the same. Xen takes the IPA memory map form the device-tree of Linux kernel. 
+For Dom0, Xen will create a 1:1 (identity) memory map, that is IPA and PA are the same. Xen takes the IPA memory map form the device-tree of Linux kernel, mostly.
 
 For any additional guests (DomU), Xen will create an artificial memory map and interrupt map, that is IPA and PA are not identical.
