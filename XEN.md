@@ -6,6 +6,7 @@ https://wiki.xenproject.org/wiki/Xen_ARM_with_Virtualization_Extensions#Booting_
 https://git.yoctoproject.org/cgit/cgit.cgi/meta-arm/tree/meta-arm-autonomy/documentation/arm-autonomy-quickstart.md
 
 Linux needs to be built with the following options enabled:  
-CONFIG_XEN
-CONFIG_HVC_DRIVER
-CONFIG_HVC_XEN
+`CONFIG_XEN  
+CONFIG_HVC_DRIVER  
+CONFIG_HVC_XEN  
+`
