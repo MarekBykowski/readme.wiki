@@ -5,11 +5,34 @@ https://www.linaro.org/blog/on-the-performance-of-arm-virtualization/
 https://wiki.xenproject.org/wiki/Xen_ARM_with_Virtualization_Extensions#Booting_Xen  
 https://git.yoctoproject.org/cgit/cgit.cgi/meta-arm/tree/meta-arm-autonomy/documentation/arm-autonomy-quickstart.md
 
-### XEN HOWTO 
-
+## XEN HOWTO 
+### Linux config
 Linux needs to be built with the following options enabled:  
 ```
 CONFIG_XEN  
 CONFIG_HVC_DRIVER  
 CONFIG_HVC_XEN  
+```
+### Device-tree
+The DTB file for XEN, should be the same as for plain Linux, with a few entries added to the chosen node. A working XEN DTB will be created by PetaLinux.
+The xen,dom0-bootargs corresponds to the Linux Kernel command line.
+```
+cat <<EOF > script.source
+tftpboot \${loadaddr} marek/xen/xen
+tftpboot \${fdt_addr} marek/xen/socfpga_agilex_socdk.dtb
+tftpboot 0x3000000 marek/xen/Image
+fdt addr \${fdt_addr}
+fdt resize
+
+fdt set /chosen \#address-cells <1>
+fdt set /chosen \#size-cells <1>
+fdt set /chosen xen,xen-bootargs "dom0_mem=4096M"
+fdt set /chosen xen,dom0-bootargs "console=hvc0 earlycon panic=-1 root=/dev/mmcblk0p2 rw rootwait"
+fdt mknod /chosen module@0
+fdt set /chosen/module@0 compatible "multiboot,kernel" "multiboot,module"
+fdt set /chosen/module@0 reg <0x3000000 0x\${filesize}>
+booti \${loadaddr} - \${fdt_addr}
+EOF
+
+mkimage -A arm64 -T script -C none -a 0x02100000 -e 0x02100000 -d script.source script.scr
 ```
