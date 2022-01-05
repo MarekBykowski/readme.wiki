@@ -9,7 +9,9 @@ Loosely putting:
 
 ## VMA and page faulting
 
-* sound/core/pcm_native.c  
+* initally motivated from ipumm_main.c  
+* desciption in _LDD Chapter 15: Memory Mapping and DMA_
+* another example in sound/core/pcm_native.c  
 
 > If you need to have multiple large and physically contiguous buffers mapped into one virtually contiguous area, you cannot use dma_mmap_coherent,
 so you have to do this the hard way:
