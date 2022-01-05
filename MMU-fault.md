@@ -11,12 +11,10 @@ Loosely putting:
 
 * sound/core/pcm_native.c  
 
-```
-If you need to have multiple large and physically contiguous buffers mapped into one virtually contiguous area, you cannot use dma_mmap_coherent,
+> If you need to have multiple large and physically contiguous buffers mapped into one virtually contiguous area, you cannot use dma_mmap_coherent,
 so you have to do this the hard way:
-
-Call dma_alloc_coherent as often as you need it;
-in your mmap implementation, just set vm_area_struct->vm_ops;
-in vm_operations_struct.fault, call virt_to_page, call get_page, and set vm_fault->page to the page.
-For an example, see sound/core/pcm_native.c
-```
+> 
+> Call dma_alloc_coherent as often as you need it;
+> in your mmap implementation, just set vm_area_struct->vm_ops;
+> in vm_operations_struct.fault, call virt_to_page, call get_page, and set vm_fault->page to the page.
+> For an example, see sound/core/pcm_native.c  
