@@ -7,9 +7,9 @@ Only if CONFIG_HAVE_IOREMAP_PROT. arm64 aparently doesn't have it:
 Loosely putting:
 * sound/core/pcm_native.c  
 
-If you need to have multiple large and physically contiguous buffers mapped into one virtually contiguous area, you cannot use dma_mmap_coherent, so you have to do this the hard way:
+_If you need to have multiple large and physically contiguous buffers mapped into one virtually contiguous area, you cannot use dma_mmap_coherent, so you have to do this the hard way:_
 
-Call dma_alloc_coherent as often as you need it;
-in your mmap implementation, just set vm_area_struct->vm_ops;
-in vm_operations_struct.fault, call virt_to_page, call get_page, and set vm_fault->page to the page.
-For an example, see sound/core/pcm_native.c
+_Call dma_alloc_coherent as often as you need it;_
+_in your mmap implementation, just set vm_area_struct->vm_ops;_
+_in vm_operations_struct.fault, call virt_to_page, call get_page, and set vm_fault->page to the page._
+_For an example, see sound/core/pcm_native.c_
