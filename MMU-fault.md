@@ -18,3 +18,5 @@ so you have to do this the hard way:
 > in your mmap implementation, just set vm_area_struct->vm_ops;
 > in vm_operations_struct.fault, call virt_to_page, call get_page, and set vm_fault->page to the page.
 > For an example, see sound/core/pcm_native.c  
+
+* https://newbedev.com/how-to-mmap-a-linux-kernel-buffer-to-user-space
