@@ -14,3 +14,4 @@ arch/arm64/kernel/vmlinux.lds.S
 * KERNEL_START _text 
 * KERNEL_END _end  
 
+http://embeddedvenkatpari.blogspot.com/2016/08/mmu-initialization-on-arm.html - not the greatest but can do
