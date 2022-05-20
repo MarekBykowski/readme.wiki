@@ -1,3 +1,5 @@
+[**HOME**](Home) » [**Linux Kernel facilities**](linux-kernel-facilities) » gcc attribute format
+
 format (archetype, string-index, first-to-check)  
 where _string-index_ is the number of the argument to check against, eg. if it is _const char *_, then the arguments starting from _first-to-check_ will be checked if are _const char *_, if not GCC will complain.
 
