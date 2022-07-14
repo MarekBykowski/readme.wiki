@@ -1,0 +1,1 @@
+```vncserver -list; vncserver -kill :1; vncserver```
