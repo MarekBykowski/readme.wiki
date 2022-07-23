@@ -4,6 +4,8 @@ For having a MODEL running you will need vncserver/client. Install [*tigerVNC*](
 
 ```vncserver -list; vncserver -kill :1; vncserver```
 
+https://developer.arm.com/documentation/ka001803/latest
+
 ```
 alex@E103913-LIN:/usr/local/FlexNet/11-16-6$ ./lmutil lmdown -c license.dat
 lmutil - Copyright (c) 1989-2019 Flexera. All Rights Reserved.
