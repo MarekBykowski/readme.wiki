@@ -6,7 +6,7 @@ void main()
 {
 {
         int ar[4] = { 5 , 6 , 7 , 8 };
-        int *pi = ar; /* ar is an address of the 0th element, assign it to pi */
+        int *pi = ar; /* ar is an address of the 0th element, set that addr to pi */
         int (*pa)[4] = (int (*)[4])ar;
 
 
