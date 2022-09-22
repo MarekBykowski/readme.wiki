@@ -6,7 +6,7 @@
 * From Linux kernel and device tree: 
   * What PCIe host driver reads from device tree [6]
   * Accessing PCIe Config Regs on [7] 
-* Compiled a doc on "Single Root Enumeration Example" 
+* Compiled a doc on "Single Root Enumeration Example" [8]
 
 ## SIMICs
 * Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf". First install SIMICs. SIMICs is provided by Intel in a public release [x] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture.
@@ -22,5 +22,6 @@
 [4] https://www.khoury.northeastern.edu/~pjd/cs7680/homework/pci-enumeration.html  
 [5] https://wiki.osdev.org/PCI  
 [6] https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge  
-[7] [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)  
+[7] [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)
+[8] [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)
 [x] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
