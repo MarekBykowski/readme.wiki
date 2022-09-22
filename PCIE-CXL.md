@@ -23,5 +23,5 @@
 [5] https://wiki.osdev.org/PCI  
 [6] https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge  
 [7] [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)
-[8] [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)
+[8] [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)  
 [x] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
