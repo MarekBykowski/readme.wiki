@@ -28,8 +28,8 @@ First install SIMICs https://www.intel.com/content/www/us/en/developer/articles/
   * Device Modeling Language 1.4 Reference Manual
   * API Reference Manual
 
-public release[[1]](https://en.wikipedia.org/wiki/Simics#cite_note-Intel_2021-2) and sold com
+public release[[2]](https://en.wikipedia.org/wiki/Simics#cite_note-Intel_2021-2) and sold com
 
 
-[Custom foo description][[1]]
+Custom foo description[[1]]()
 
