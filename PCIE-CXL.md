@@ -9,7 +9,7 @@
 * Compiled a doc on "Single Root Enumeration Example" [8]
 
 ## Express Compute Link
-* [9]
+* Spec revision 2.0 [9]
 
 ## SIMICs
 * Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf". First install SIMICs. SIMICs is provided by Intel in a public release [x] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture.
@@ -27,5 +27,5 @@
 [6] https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge  
 [7] [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)  
 [8] [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)  
-[9] [CXL spec](pdfs/CXL_Specification_rev2p0_ver1p0_2020Oct26_clean_Approved_Evaluation.pdf)
+[9] [CXL spec](pdfs/CXL_Specification_rev2p0_ver1p0_2020Oct26_clean_Approved_Evaluation.pdf)  
 [x] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
