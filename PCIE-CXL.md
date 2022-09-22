@@ -2,10 +2,9 @@
 
 ## PCI/PCIe
 * Basics: [1]. [2], and [3] 
-* PCIe enumaration, bus-device-function, PCIe controller, bridge, endpoints:  
-  * 
-* From Linux kernel and device tree:
-  * PCIe host driver and a device tree node for it https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge
+* PCIe enumaration, bus-device-function, PCIe controller, bridge, endpoints:  [4], and [5]
+* From Linux kernel and device tree: 
+  * What PCIe host driver reads from device tree [6]
   * Accessing PCIe Config Regs on "IA Accessing PCI Express Configuration Registers Using Intel Chipsets.pdf"
 * Compiled a doc on "Single Root Enumeration Example" 
 
@@ -25,4 +24,5 @@ First install SIMICs. SIMICs is provided by Intel in a public release [1] and so
 [3] [PCIE bridge in device tree](https://medium.com/@michael2012zhao_67085/understanding-pci-node-in-fdt-769a894a13cc)  
 [4] https://www.khoury.northeastern.edu/~pjd/cs7680/homework/pci-enumeration.html  
 [5] https://wiki.osdev.org/PCI  
-[6] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
+[6] https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge  
+[x] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
