@@ -9,10 +9,7 @@
 * Compiled a doc on "Single Root Enumeration Example" 
 
 ## SIMICs
-* Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf"  
-
-First install SIMICs. SIMICs is provided by Intel in a public release [1] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architectures.
-
+* Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf". First install SIMICs. SIMICs is provided by Intel in a public release [x] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture.
 * Docs/TRMs for SIMICs:
   * Model Builder's User Guide
   * Device Modeling Language 1.4 Reference Manual
