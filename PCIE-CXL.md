@@ -1,6 +1,6 @@
 [**HOME**](Home) » PCIe/CXL
 
-PCI/PCIe:
+## PCI/PCIe:
 * Basics:
   * http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
   * [PCI_Express_Basics_Background.pdf](pdfs/PCI_Express_Basics_Background.pdf)  
@@ -13,11 +13,10 @@ PCI/PCIe:
   * accessing PCIe Config Regs on "IA Accessing PCI Express Configuration Registers Using Intel Chipsets.pdf"
 * Compiled a doc on "Single Root Enumeration Example" 
 
+## SIMICs
+* SIMICs tutorials ran for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf"
+* Docs/TRMs for SIMICs:
+  * Model Builder's User Guide
+  * Device Modeling Language 1.4 Reference Manual
+  * API Reference Manual
 
-accessing PCIE Config Rgs on "IA Accessing PCI Express Configuration Registers Using Intel Chipsets.pdf"
-we have also compiled a doc on Single Root Enumeration Example
-Docs/TRMs for SIMICs:
-Model Builder's User Guide
-Device Modeling Language 1.4 Reference Manual
-API Reference Manual
-SIMICs tutorials ran for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf"
