@@ -2,6 +2,9 @@
 
 # Foo
 
+
+1. https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html
+
 ## PCI/PCIe
 * Basics:
   * http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
@@ -27,7 +30,6 @@ First install SIMICs https://www.intel.com/content/www/us/en/developer/articles/
 
 public release[[1]](https://en.wikipedia.org/wiki/Simics#cite_note-Intel_2021-2) and sold com
 
-1. https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html
 
 [Custom foo description](#1)
 
