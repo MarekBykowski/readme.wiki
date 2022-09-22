@@ -15,7 +15,7 @@
 
 ## SIMICs
 * Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf"  
-First install SIMICs. SIMICs is provided by in a public release[[1]]() and sold commercially by [Wind River Systems](https://en.wikipedia.org/wiki/Wind_River_Systems),[[3]](https://en.wikipedia.org/wiki/Simics#cite_note-3) which was in the past a subsidiary of Intel.
+First install SIMICs. SIMICs is provided by in a public release[[1]](https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html) and sold commercially by [Wind River Systems](https://en.wikipedia.org/wiki/Wind_River_Systems),[[3]](https://en.wikipedia.org/wiki/Simics#cite_note-3) which was in the past a subsidiary of Intel.
 First install SIMICs https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html. SIMICs is offer
 
 * Docs/TRMs for SIMICs:
