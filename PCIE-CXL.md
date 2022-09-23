@@ -23,8 +23,11 @@
 
 ## References
 [^1]: http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
+
 [^2]: [PCI_Express_Basics_Background](pdfs/PCI_Express_Basics_Background.pdf)  
+
 [^3]: [PCIE bridge in device tree](https://medium.com/@michael2012zhao_67085/understanding-pci-node-in-fdt-769a894a13cc)  
+
 [^4]: https://www.khoury.northeastern.edu/~pjd/cs7680/homework/pci-enumeration.html  
 [^5]: https://wiki.osdev.org/PCI  
 [^6]: https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge  
