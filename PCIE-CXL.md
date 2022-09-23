@@ -1,33 +1,36 @@
 [**HOME**](Home) » PCIe/CXL
 
 ## PCI/PCIe
-* Basics: [1]. [2], and [3] 
-* PCIe enumaration, bus-device-function, PCIe controller, bridge, endpoints:  [4], and [5]
+* Basics: [^1], [^2], and [^3]
+* PCIe enumaration, bus-device-function, PCIe controller, bridge, endpoints:  [^4], and [^5]
 * From Linux kernel and device tree: 
-  * What PCIe host driver reads from device tree [6]
-  * Accessing PCIe Config Regs on [7] 
-* Compiled a doc on "Single Root Enumeration Example" [8]
+  * What PCIe host driver reads from device tree [^6]
+  * Accessing PCIe Config Regs on [^7] 
+* Compiled a doc on "Single Root Enumeration Example" [^8]
 
 ## Express Compute Link
-* Spec revision 2.0 [9]
+* Spec revision 2.0 [^9]
 
 ## SIMICs
-* Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card [10]. First install SIMICs. SIMICs is provided by Intel in a public release [10] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture. Following the User Guide [11] and open Documentation by `cd ~/simics-projects/my-simics-project-1/; ./documentation &`
+* Run SIMICs tutorial for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card in [^10]. 
+ 
+  First install SIMICs. SIMICs is provided by Intel in a public release [^11] and sold commercially by Wind River. Intel's free-of-charge version supports 
+  only Intel Architecture. Following the User Guide [^12] and open Documentation through `cd ~/simics-projects/my-simics-project-1/; ./documentation &`
 * Read through the Docs/TRMs there:
   * Model Builder's User Guide
   * Device Modeling Language 1.4 Reference Manual
   * API Reference Manual
 
 ## References
-[1] http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
-[2] [PCI_Express_Basics_Background](pdfs/PCI_Express_Basics_Background.pdf)  
-[3] [PCIE bridge in device tree](https://medium.com/@michael2012zhao_67085/understanding-pci-node-in-fdt-769a894a13cc)  
-[4] https://www.khoury.northeastern.edu/~pjd/cs7680/homework/pci-enumeration.html  
-[5] https://wiki.osdev.org/PCI  
-[6] https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge  
-[7] [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)  
-[8] [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)  
-[9] [CXL spec](pdfs/CXL_Specification_rev2p0_ver1p0_2020Oct26_clean_Approved_Evaluation.pdf)  
-[10] [w02-builder-workshop-instructions.pdf](pdfs/w02-builder-workshop-instructions.pdf)  
-[11] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
-[12] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-get-started.html  
+[^1]: http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
+[^2]: [PCI_Express_Basics_Background](pdfs/PCI_Express_Basics_Background.pdf)  
+[^3]: [PCIE bridge in device tree](https://medium.com/@michael2012zhao_67085/understanding-pci-node-in-fdt-769a894a13cc)  
+[^4]: https://www.khoury.northeastern.edu/~pjd/cs7680/homework/pci-enumeration.html  
+[^5]: https://wiki.osdev.org/PCI  
+[^6]: https://elinux.org/Device_Tree_Usage#PCI_Host_Bridge  
+[^7]: [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)  
+[^8]: [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)  
+[^9]: [CXL spec](pdfs/CXL_Specification_rev2p0_ver1p0_2020Oct26_clean_Approved_Evaluation.pdf)  
+[^10]: [w02-builder-workshop-instructions.pdf](pdfs/w02-builder-workshop-instructions.pdf)  
+[^11]: https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
+[^12]: https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-get-started.html  
