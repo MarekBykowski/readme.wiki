@@ -1,8 +1,8 @@
 [**HOME**](Home) » PCIe/CXL
 
-## CXL (Exppress Compute Link) HW validation
+## CXL (Express Compute Link) HW validation
 
-Integrate and validate CXL protocol in a sumulated env. Synopsys VCS and Virtual Platform (SIMICs).
+Integrate and validate CXL protocol in a sumulated env. with Synopsys VCS and Virtual Platform (SIMICs).
 
 ## PCI/PCIe
 * Basics: [1], [2], and [3]
