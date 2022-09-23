@@ -17,7 +17,6 @@
   First install SIMICs. SIMICs is provided by Intel in a public release [11] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture. Follow the User Guide [12] and open Documentation through `cd ~/simics-projects/my-simics-project-1/; ./documentation &`. Then run the PCIe tutorial from within it [10]. Its overall overview looks as follows:
 
 [[pdfs/simics_pcie_diagram.png|align=center]]  
-![System Overview](pdfs/simics_pcie_diagram.png)
 
 * Read through the Documentation opened:
   * Model Builder's User Guide
