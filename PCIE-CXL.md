@@ -25,8 +25,9 @@
 
 ## Synopsys VCS simulator [13]
 
-An interesting similarity is the FPGA-Silicon system from Intel (former Altera) depicted below:
+An interesting similarity is the FPGA-Silicon system from Intel (former Altera). See below:
 
+[[pdfs/intel_agilex_fpga.png|align=center]]  
 
 ## References
 [1] http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
