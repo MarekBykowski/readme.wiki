@@ -25,6 +25,9 @@
 
 ## Synopsys VCS simulator [13]
 
+An interesting similarity is the FPGA-Silicon system from Intel (former Altera) depicted below:
+
+
 ## References
 [1] http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
 [2] [PCI_Express_Basics_Background](pdfs/PCI_Express_Basics_Background.pdf)  
