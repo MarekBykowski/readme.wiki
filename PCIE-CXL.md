@@ -33,7 +33,7 @@ An interesting similarity is an Aglilex FPGA-Silicon system from Intel (former A
 
 [[pdfs/intel_agilex_fpga.png|align=center]]  
 
-It enables creation or use of an FPGA-based accelerator on the R-tile, which is incorporated in selected members of the Intel® Agilex™ I-series and Intel® Agilex™ M-series FPGA families [14]. It also uses an option VCS simuator
+It enables creation or use of an FPGA-based accelerator sittin on the R-tile, which is incorporated in selected members of the Intel® Agilex™ I-series and Intel® Agilex™ M-series FPGA families [14]. As an option it also enables VCS simulation for protocol compliance.
 
 ## References
 [1] http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
