@@ -33,6 +33,8 @@ An interesting similarity is an Aglilex FPGA-Silicon system from Intel (former A
 
 [[pdfs/intel_agilex_fpga.png|align=center]]  
 
+It enables creation or use of an FPGA-based accelerator on the R-tile, which is incorporated in selected members of the Intel® Agilex™ I-series and Intel® Agilex™ M-series FPGA families [14]. It also uses an option VCS simuator
+
 ## References
 [1] http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
 [2] [PCI_Express_Basics_Background](pdfs/PCI_Express_Basics_Background.pdf)  
@@ -47,3 +49,4 @@ An interesting similarity is an Aglilex FPGA-Silicon system from Intel (former A
 [11] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
 [12] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-get-started.html  
 [13] http://cc.ee.ntu.edu.tw/~ric/teaching/SoC_Verification/S06/Homework/HW1/vcs.pdf  
+[14] https://www.intel.co.uk/content/www/uk/en/products/details/fpga/intellectual-property/interface-protocols/cxl-ip.html  
