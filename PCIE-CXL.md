@@ -12,7 +12,7 @@
 * Spec revision 2.0 [9]
 
 ## SIMICs
-* Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card "w02-builder-workshop-instructions.pdf". First install SIMICs. SIMICs is provided by Intel in a public release [10] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture. Following the User Guide [11] and open Documentation by `cd ~/simics-projects/my-simics-project-1/; ./documentation &`
+* Run SIMICs tutorials for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card [10]. First install SIMICs. SIMICs is provided by Intel in a public release [10] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture. Following the User Guide [11] and open Documentation by `cd ~/simics-projects/my-simics-project-1/; ./documentation &`
 * Read through the Docs/TRMs there:
   * Model Builder's User Guide
   * Device Modeling Language 1.4 Reference Manual
@@ -28,5 +28,6 @@
 [7] [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)  
 [8] [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)  
 [9] [CXL spec](pdfs/CXL_Specification_rev2p0_ver1p0_2020Oct26_clean_Approved_Evaluation.pdf)  
-[10] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
-[11] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-get-started.html
+[10] [w02-builder-workshop-instructions.pdf](pdf/w02-builder-workshop-instructions.pdf)  
+[11] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
+[12] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-get-started.html  
