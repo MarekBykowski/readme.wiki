@@ -18,7 +18,7 @@
 
 [[pdfs/simics_pcie_diagram.png|align=center]]  
 
-* Read through the Documentation opened:
+* Read through the Documentation opened in the bullet point above:
   * Model Builder's User Guide
   * Device Modeling Language 1.4 Reference Manual
   * API Reference Manual
