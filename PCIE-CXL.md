@@ -28,6 +28,6 @@
 [7] [IA Accessing PCI Express Configuration Registers Using Intel Chipsets](pdfs/accessing_pcie_express_configuration_registers_using_intel_chipsets.pdf)  
 [8] [Single Root Enumeration Example](pdfs/PCIe-enumaration.pdf)  
 [9] [CXL spec](pdfs/CXL_Specification_rev2p0_ver1p0_2020Oct26_clean_Approved_Evaluation.pdf)  
-[10] [w02-builder-workshop-instructions.pdf](pdf/w02-builder-workshop-instructions.pdf)  
+[10] [w02-builder-workshop-instructions.pdf](pdfs/w02-builder-workshop-instructions.pdf)  
 [11] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
 [12] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-get-started.html  
