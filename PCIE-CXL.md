@@ -14,12 +14,13 @@
 ## SIMICs
 * Run SIMICs tutorial for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card in [10]. 
  
-  First install SIMICs. SIMICs is provided by Intel in a public release [11] and sold commercially by Wind River. Intel's free-of-charge version supports 
-  only Intel Architecture. Following the User Guide [12] and open Documentation through `cd ~/simics-projects/my-simics-project-1/; ./documentation &`. Then run the PCIe tutorial from within it.
-* Read through the Docs/TRMs there:
+  First install SIMICs. SIMICs is provided by Intel in a public release [11] and sold commercially by Wind River. Intel's free-of-charge version supports only Intel Architecture. Follow the User Guide [12] and open Documentation through `cd ~/simics-projects/my-simics-project-1/; ./documentation &`. Then run the PCIe tutorial from within it [10].
+* Read through the Documentation opened:
   * Model Builder's User Guide
   * Device Modeling Language 1.4 Reference Manual
   * API Reference Manual
+
+## Synopsys VCS simulator [13]
 
 ## References
 [1] http://xillybus.com/tutorials/pci-express-tlp-pcie-primer-tutorial-guide-1  
@@ -34,3 +35,4 @@
 [10] [w02-builder-workshop-instructions.pdf](pdfs/w02-builder-workshop-instructions.pdf)  
 [11] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-installation.html  
 [12] https://www.intel.com/content/www/us/en/developer/articles/guide/simics-simulator-get-started.html  
+[13] http://cc.ee.ntu.edu.tw/~ric/teaching/SoC_Verification/S06/Homework/HW1/vcs.pdf  
