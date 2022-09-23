@@ -29,7 +29,7 @@ Integrate and validate CXL protocol in a sumulated env. Synopsys VCS and Virtual
 
 ## Synopsys VCS simulator [13]
 
-An interesting similarity is the FPGA-Silicon system from Intel (former Altera). See below:
+An interesting similarity is an Aglilex FPGA-Silicon system from Intel (former Altera) with Coherent Processor Attach with Compute Express Link (CXL) (on the very left hand side in the Fig. below)
 
 [[pdfs/intel_agilex_fpga.png|align=center]]  
 
