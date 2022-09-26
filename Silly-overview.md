@@ -12,8 +12,10 @@ Axxia ma dwa kernele preempt i rt-preempt. Proponuje zapoznac sie z
     * synchornizacji miedzy watkami typu event generator and event receiver
     * allokacja limitowanych resource’ów: np. mamy piec bufforow, wiec wpuscmy max. 5 watkow
   * ref count
-## memory barriers: dmb, dsb, isb. Kiedy np. Robic „dmb sy” a kiedy „dmb osh”
-## per_cpu: idealne do zbierania statystyk, counterow, tworzysz raz i pojawia sie jedna instancja per core wiec nie ma race’ów
+## memory barriers
+dmb, dsb, isb. Kiedy np. Robic „dmb sy” a kiedy „dmb osh”
+## per_cpu
+Idealne do zbierania statystyk, counterow, tworzysz raz i pojawia sie jedna instancja per core wiec nie ma race’ów
 ## irq: hard irq (top half) I soft irq (bottom half):
 * Ja bym sie glownie zastanowil nad obsluga irq, hard to zawsze to samo ale na jaki sie zdecydowac bootom half: work queue czy threaded irq
   * work queue jest wygodne bo mozna korzystac albo z publicznych threadow do obslugi albo potworzyc wlasne
@@ -22,9 +24,10 @@ Axxia ma dwa kernele preempt i rt-preempt. Proponuje zapoznac sie z
 * Request_irq czy devm_request_irq (jezeli platform drvier to lepsze devm_request_irq). Przy odrejestrowywaniu urzadzenia nie trzeba odrejstrowywac interrupta
 * Ustawnia GICa. Uwaga i to plus: w xlf jest gicv3 jeden sharowany przez wszystkie core’y. Pytanie czy interrupt z RIFa maja przychodzic na cpu0 czy inny, jakas polityka
 ## sk_buff
-## jezeli bedzie trzeba dorobic API jak np. w RIFie to trzeba wziac pod uwage, ze pewnie bedzie copy_{to,from}_user. One moga spac wiec nie moga byc lockowane spin lockami. Nie mozna tez wylaczac preempt przed ich uzywciem (preempt_disable/enable lub get_cpu/put_cpu)
-## low level code jest w arch/arm64- tez warto poczytac...
-## nie ma w armv8 axxia-mach katalogu, wszystko jest rozproszone
+## in_atomic()
+Jezeli bedzie trzeba dorobic API jak np. w RIFie to trzeba wziac pod uwage, ze pewnie bedzie copy_{to,from}_user. One moga spac wiec nie moga byc lockowane spin lockami. Nie mozna tez wylaczac preempt przed ich uzywciem (preempt_disable/enable lub get_cpu/put_cpu)
+## arch/arm64
+Tez warto poczytac... nie ma w armv8 axxia-mach katalogu, wszystko jest rozproszone
 ## debugowanie:
 * Poniewaz mamy telnet do plytek jedyne gdb ktory chodzi to gdb over eth, jest LKM modul mi dzialal
 * dstrem-5, dam configuration database, bylem wstanie wszystkie core’y zhaltowac
