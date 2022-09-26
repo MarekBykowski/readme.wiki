@@ -4,14 +4,14 @@ Axxia ma dwa kernele preempt i rt-preempt. Proponuje zapoznac sie z
 ## Synchornizacja
 * Atomic, co to load/store exclusive
 * Rcu (read copy update), bardzo dobrze sie sprawdza gdy mamy mase czytaczy i niewielu pisaczy https://en.wikipedia.org/wiki/Read-copy-update#Sample_RCU_interface
-* Chronienie sekcji krytycznej i synchornizacja medzy watkami:  
-  * spin_lock/raw_spin_lock, co sie dzieje ze spin lock gdy kernel rt-preempt
-  * mutex
-  * semaphore do, np.:
-    * ochrony sekcji krytycznej
-    * synchornizacji miedzy watkami typu event generator and event receiver
-    * allokacja limitowanych resource’ów: np. mamy piec bufforow, wiec wpuscmy max. 5 watkow
-  * ref count
+* Chronienie sekcji krytycznej i synchornizacja miedzy watkami
+* spin_lock/raw_spin_lock, co sie dzieje ze spin lock gdy kernel rt-preempt
+* mutex
+* semaphore do, np.:
+  * ochrony sekcji krytycznej
+  * synchornizacji miedzy watkami typu event generator and event receiver
+  * allokacja limitowanych resource’ów: np. mamy piec bufforow, wiec wpuscmy max. 5 watkow
+* ref count
 ## memory barriers
 dmb, dsb, isb. Kiedy np. Robic „dmb sy” a kiedy „dmb osh”
 ## per_cpu
