@@ -11,7 +11,7 @@ Axxia ma dwa kernele preempt i rt-preempt. Proponuje zapoznac sie z
   * ochrony sekcji krytycznej
   * synchornizacji miedzy watkami typu event generator and event receiver
   * allokacja limitowanych resource’ów: np. mamy piec bufforow, wiec wpuscmy max. 5 watkow
-* ref count
+* ref count; helps with the prevention of [use-after-free](https://kernsec.org/wiki/index.php/Bug_Classes/Use_after_free) bugs
 ## memory barriers
 dmb, dsb, isb. Kiedy np. Robic „dmb sy” a kiedy „dmb osh”
 ## per_cpu
