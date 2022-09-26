@@ -5,7 +5,7 @@ Axxia ma dwa kernele preempt i rt-preempt. Proponuje zapoznac sie z
 * Atomic, co to load/store exclusive
 * Rcu (read copy update), bardzo dobrze sie sprawdza gdy mamy mase czytaczy i niewielu pisaczy https://en.wikipedia.org/wiki/Read-copy-update#Sample_RCU_interface
 * Chronienie sekcji krytycznej i synchornizacja medzy watkami:
-  * spin lock/raw spin lock, co sie dzieje ze spin lock gdy kernel rt-preempt
+  * spin_lock/raw_spin_lock, co sie dzieje ze spin lock gdy kernel rt-preempt
   * mutex
   * semaphore do, np.:
     * ochrony sekcji krytycznej
