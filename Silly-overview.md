@@ -1,5 +1,5 @@
 
-Axxia ma dwa kernele preempt i rt-preempt. Proponuje zapoznac sie z
+Axxia ma dwa kernele preempt i rt-preempt. Proponuje zapoznac sie z nimi.
 
 ## Synchornizacja
 * Atomic, co to load/store exclusive
