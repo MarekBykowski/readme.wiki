@@ -14,6 +14,7 @@ Integrate and validate CXL protocol in a sumulated env. with Synopsys VCS and Vi
 
 ## Express Compute Link
 * Spec revision 2.0 [9]
+* https://bwidawsk.net/blog/2022/6/compute-express-link-intro/
 
 ## SIMICs
 * Run SIMICs tutorial for the Simics Quick-Start Platform (QSP), extended with a custom Mandelbrot accelerator PCI-express (PCIe) add-in card in [10]. 
