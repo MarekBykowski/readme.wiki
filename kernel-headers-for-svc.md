@@ -10,12 +10,12 @@ But if you really want to/have to use it directly here is a workaround:
 1. ```make headers_install ARCH=x86 INSTALL_HDR_PATH=/home/xxbykowm/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps```  
 2. kernel installed header files to install. See below
 ```
-xxbykowm@ubuntu:~/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps$ ls
+$ ls
 Makefile  README.md  cscope.files  cscope.out  cxl_app  cxl_app.c  cxl_app.o  include
 ```
 3. A file, ```include/linux/cxl_mem.h```, implementing the symbols for  CXL IOCTL includes ```<linux/types.h>``` that are for the kernel, not user-space so that work it around by ```#ifdef __KERNEL__``` separating from user and kernel-specific code and adding in our own header for the types the kernel uses:
 ```
-xxbykowm@ubuntu:~/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps$ git diff
+$ git diff
 diff --git a/include/linux/cxl_mem.h b/include/linux/cxl_mem.h
 index 836bc7d..9c65f91 100644
 --- a/include/linux/cxl_mem.h
@@ -35,7 +35,7 @@ index 836bc7d..9c65f91 100644
   * DOC: UAPI
 ```
 ```
-xxbykowm@ubuntu:~/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps$ cat ./include_wa_kernel_headers/kernel_types.h 
+$ cat ./include_wa_kernel_headers/kernel_types.h 
 #ifndef __KERNEL_TYPES_H  
 #define __KERNEL_TYPES_H 
 
