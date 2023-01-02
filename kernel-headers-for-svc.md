@@ -34,7 +34,7 @@ index 836bc7d..9c65f91 100644
  /**
   * DOC: UAPI
 ```
-Note #include <kernel_types.h>. Makefile has to add an include path ```-I./include_wa_kernel_headers``` for the header ```kernel_types.h``` to be searched for.
+Note #include <kernel_types.h>. Makefile has to add an include path `-I./include_wa_kernel_headers` for the header ```kernel_types.h``` to be searched for.
 ```
 $ cat ./include_wa_kernel_headers/kernel_types.h 
 #ifndef __KERNEL_TYPES_H  
