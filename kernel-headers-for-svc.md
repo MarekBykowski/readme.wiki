@@ -1,4 +1,4 @@
-[**HOME**](Home) » Bit manipulation  
+[**HOME**](Home) » kernel headers for svc 
 
 Exporting kernel headers for use by userspace https://www.kernel.org/doc/Documentation/kbuild/headers_install.txt  
 Kernel header files are used by intermediate libraries (such as glibc or uClibc) and **not** usually directly by the apps:
