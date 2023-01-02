@@ -1,10 +1,14 @@
 [**HOME**](Home) » kernel headers for svc 
 
+### Exporting kernel headers for use in svc
+
 Exporting kernel headers for use by userspace is here https://www.kernel.org/doc/Documentation/kbuild/headers_install.txt.  
 
 Kernel header files are used by intermediate libraries (such as glibc or uClibc) and **not** usually directly by the apps. Here are further details:
 * for `make headers_install INSTALL_HDR_PATH=install-directory` see here https://www.gnu.org/software/libc/manual/html_node/Linux.html
 * for configuring and compiling the glibc `--with-headers=directory` see here https://www.gnu.org/software/libc/manual/html_node/Configuring-and-compiling.html
+
+### How to use the kernel headers directly from the app
 
 But if you really want to/have to use it directly here is a workaround, of course one of many available to use.
 
