@@ -13,23 +13,25 @@ But if you really want to/have to use it directly here is a workaround:
 xxbykowm@ubuntu:~/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps$ ls
 Makefile  README.md  cscope.files  cscope.out  cxl_app  cxl_app.c  cxl_app.o  include
 ```
-3. A file implementing the symbols for IOCTL includes <linux/types.h> that are for the kernel, not user-space so that work it around by
-
-
+3. A file, include/linux/cxl_mem.h, implementing the symbols for IOCTL includes <linux/types.h> that are for the kernel, not user-space so that work it around by defining our own header for the types required:
 
 ```
-diff --git a/include/cxl_mem.h b/include/cxl_mem.h
-index 26138f5..decd5c6 100644
---- a/include/cxl_mem.h
-+++ b/include/cxl_mem.h
-@@ -7,8 +7,11 @@
+xxbykowm@ubuntu:~/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps$ git diff
+diff --git a/include/linux/cxl_mem.h b/include/linux/cxl_mem.h
+index 836bc7d..9c65f91 100644
+--- a/include/linux/cxl_mem.h
++++ b/include/linux/cxl_mem.h
+@@ -6,7 +6,12 @@
  #ifndef _CXL_MEM_H_
  #define _CXL_MEM_H_
  
++
 +#if __KERNEL__
  #include <linux/types.h>
--//#include "kernel_types.h"
 +#else
 +#include "kernel_types.h"
 +#endif
+ 
+ /**
+  * DOC: UAPI
 ```
