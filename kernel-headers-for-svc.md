@@ -53,3 +53,4 @@ typedef uint64_t  __u64;
 
 #endif
 ```
+4. Finally, include the kernel header file ```#include "include/linux/cxl_mem.h``` to the app
