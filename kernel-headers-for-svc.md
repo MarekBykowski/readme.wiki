@@ -2,18 +2,18 @@
 
 Exporting kernel headers for use by userspace https://www.kernel.org/doc/Documentation/kbuild/headers_install.txt  
 Kernel header files are used by intermediate libraries (such as glibc or uClibc) and **not** usually directly by the apps:
-* for ```make headers_install INSTALL_HDR_PATH=install-directory``` see here https://www.gnu.org/software/libc/manual/html_node/Linux.html
-* for configuring and compiling the glibc ```--with-headers=directory``` see here https://www.gnu.org/software/libc/manual/html_node/Configuring-and-compiling.html
+* for `make headers_install INSTALL_HDR_PATH=install-directory` see here https://www.gnu.org/software/libc/manual/html_node/Linux.html
+* for configuring and compiling the glibc `--with-headers=directory` see here https://www.gnu.org/software/libc/manual/html_node/Configuring-and-compiling.html
 
 But if you really want to/have to use it directly here is a workaround:
 
-1. ```make headers_install ARCH=x86 INSTALL_HDR_PATH=/home/xxbykowm/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps```  
+1. `make headers_install ARCH=x86 INSTALL_HDR_PATH=/home/xxbykowm/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps`  
 2. kernel installed header files to install. See below
 ```
 $ ls
 Makefile  README.md  cscope.files  cscope.out  cxl_app  cxl_app.c  cxl_app.o  include
 ```
-3. A file, ```include/linux/cxl_mem.h```, implementing the symbols for  CXL IOCTL includes ```<linux/types.h>``` that are for the kernel, not user-space so that work it around by ```#ifdef __KERNEL__``` separating from user and kernel-specific code and adding in our own header for the types the kernel uses:
+3. A file, `include/linux/cxl_mem.h`, implementing the symbols for  CXL IOCTL includes `<linux/types.h>` that are for the kernel, not user-space so that work it around by `#ifdef __KERNEL__` separating from user and kernel-specific code and adding in our own header for the types the kernel uses:
 ```
 $ git diff
 diff --git a/include/linux/cxl_mem.h b/include/linux/cxl_mem.h
@@ -34,7 +34,7 @@ index 836bc7d..9c65f91 100644
  /**
   * DOC: UAPI
 ```
-Note #include <kernel_types.h>. Makefile has to add an include path `-I./include_wa_kernel_headers` for the header ```kernel_types.h``` to be searched for.
+Note #include <kernel_types.h>. Makefile has to add an include path `-I./include_wa_kernel_headers` for the header `kernel_types.h` to be searched for.
 ```
 $ cat ./include_wa_kernel_headers/kernel_types.h 
 #ifndef __KERNEL_TYPES_H  
@@ -54,4 +54,4 @@ typedef uint64_t  __u64;
 
 #endif
 ```
-4. Finally, include the kernel header file ```#include "include/linux/cxl_mem.h``` to the app
+4. Finally, include the kernel header file `#include "include/linux/cxl_mem.h` to the app
