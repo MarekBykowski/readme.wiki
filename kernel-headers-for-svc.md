@@ -10,7 +10,7 @@ Kernel header files are used by intermediate libraries (such as glibc or uClibc)
 
 ### How to use the kernel headers directly from the app
 
-But if you really want to/have to use it directly here is a workaround, of course one of many available to use.
+But if you really want to/have to use it directly here is a workaround, of course one of many available to use:
 
 1. `make headers_install ARCH=x86 INSTALL_HDR_PATH=/home/xxbykowm/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps`  
 2. Kernel installed header files to install dir. See below
