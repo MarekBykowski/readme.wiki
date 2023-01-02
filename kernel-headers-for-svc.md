@@ -15,16 +15,15 @@ Makefile  README.md  cscope.files  cscope.out  cxl_app  cxl_app.c  cxl_app.o  in
 ```
 3. A file, `include/linux/cxl_mem.h`, implementing the symbols for  CXL IOCTL includes `<linux/types.h>` that are for the kernel, not user-space so that work it around by `#ifdef __KERNEL__` separating from user and kernel-specific code and adding in our own header for the types the kernel uses:
 ```
-$ git diff
+xxbykowm@ubuntu:~/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps$ git diff include/linux/cxl_mem.h
 diff --git a/include/linux/cxl_mem.h b/include/linux/cxl_mem.h
-index 836bc7d..9c65f91 100644
+index 836bc7d..f9ab469 100644
 --- a/include/linux/cxl_mem.h
 +++ b/include/linux/cxl_mem.h
-@@ -6,7 +6,12 @@
+@@ -6,7 +6,11 @@
  #ifndef _CXL_MEM_H_
  #define _CXL_MEM_H_
  
-+
 +#ifdef __KERNEL__
  #include <linux/types.h>
 +#else
@@ -33,7 +32,7 @@ index 836bc7d..9c65f91 100644
  
  /**
   * DOC: UAPI
-```
+```  
 Note #include <kernel_types.h>. Makefile has to add an include path `-I./include_wa_kernel_headers` for the header `kernel_types.h` to be searched for.
 ```
 $ cat ./include_wa_kernel_headers/kernel_types.h 
