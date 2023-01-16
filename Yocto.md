@@ -14,5 +14,5 @@ Items:
 References:  
 [1] https://docs.yoctoproject.org   
 [2] What is Poky? [[Poky]]  
-[3] Simple howto https://a4z.gitlab.io/docs/BitBake/guide.html
+[3] Simple howto https://a4z.gitlab.io/docs/BitBake/guide.html  
 [4] qemu https://docs.yoctoproject.org/dev-manual/qemu.html  
