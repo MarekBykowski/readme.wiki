@@ -18,4 +18,4 @@ BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
             ${LAYERDIR}/recipes-*/*/*.bbappend"
 ```
 9. Validate `bitbake linux-yocto -c kernel_configcheck -f`
-10. `bitbake linux-yocto -c kernel_configme -f` and check if ${WORKDIR}/linux-${MACHINE}-${KTYPE}-build/.config includes your change/s  
+10. `bitbake linux-yocto -c kernel_configme -f` and check if `${WORKDIR}/linux-${MACHINE}-${KTYPE}-build/.config` includes your change/s  
