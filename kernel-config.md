@@ -1,5 +1,5 @@
 1. `bitbake linux-yocto -c kernel_configme -f`  
-2. The resulting .config file is located in ${WORKDIR} under the linux-${MACHINE}-${KTYPE}-build directory
+2. The resulting .config file is located in `${WORKDIR}` under the linux-${MACHINE}-${KTYPE}-build directory
 3. Copy and rename the resulting .config file (e.g. config.orig)
 4. Run the menuconfig command: `bitbake linux-yocto -c menuconfig`
 5. Prepare a configuration fragment based on the differences between the two files  
