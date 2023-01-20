@@ -13,6 +13,7 @@ Items:
 
 References:  
 [1] https://docs.yoctoproject.org   
-[2] What is Poky? [[Poky]]  
-[3] Simple howto https://a4z.gitlab.io/docs/BitBake/guide.html  
-[4] qemu https://docs.yoctoproject.org/dev-manual/qemu.html  
+[2] Working with your own kernel sources https://docs.yoctoproject.org/kernel-dev/common.html#working-with-your-own-sources  
+[3] What is Poky? [[Poky]]  
+[4] Simple howto https://a4z.gitlab.io/docs/BitBake/guide.html  
+[5] qemu https://docs.yoctoproject.org/dev-manual/qemu.html  
