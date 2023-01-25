@@ -8,3 +8,4 @@ Welcome to the readme wiki!
 [[MMU fault]]  
 [[C pointers rehearsal]]  
 [[kernel headers for svc]]  
+[[Some questions for interview]]  
