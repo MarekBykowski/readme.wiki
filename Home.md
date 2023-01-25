@@ -9,3 +9,4 @@ Welcome to the readme wiki!
 [[C pointers rehearsal]]  
 [[kernel headers for svc]]  
 [[Some questions for interview]]  
+[[Linux kernel in axxia]]  
