@@ -32,6 +32,7 @@ Axxia ma dwa kernele preempt i rt-preempt. Driver ma chyba glownie dzialac dla p
   - zajebisty jest kcore, pojawia Ci sie w /proc i jedziesz gdb /proc/kcore i debugujesz kernela na ktorym dzialasz. Russel King wywalil z arma bo ma bledy i nie ma komu supportowac, ale da sie jeszcze korzystac
   - Kernel oops
 
+```
 diff --git a/fs/proc/Kconfig b/fs/proc/Kconfig
 index 2183fcf..e551c36 100644
 --- a/fs/proc/Kconfig
@@ -41,6 +42,7 @@ index 2183fcf..e551c36 100644
 config PROC_KCORE
 -       bool "/proc/kcore support" if !ARM
 +       bool "/proc/kcore support"
+```
 
 Ja bym to widzial tak: zobaczyc jak nemac jest zrobiony przez Axxie w xlf i tam zaczal.... 
 
