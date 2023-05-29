@@ -1,0 +1,1 @@
+https://morfikov.github.io/post/wirtualizacja-qemu-kvm-libvirt-na-debian-linux/
