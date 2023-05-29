@@ -12,3 +12,4 @@ Welcome to the readme wiki!
 [[Linux kernel in axxia]]  
 [[VM Virtual Box]]  
 [[vnc server]]  
+[[qemu]]  
