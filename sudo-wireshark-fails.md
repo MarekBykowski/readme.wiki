@@ -1,4 +1,7 @@
-```sudo cp ~/.Xauthority /root```
+```
+sudo apt-get install wireshark
+sudo cp ~/.Xauthority /root
+```
 
 or
 
