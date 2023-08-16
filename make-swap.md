@@ -9,6 +9,7 @@ fi
 sudo swapon /home/marek/yocto/swapfile.img                                 
 cat /proc/swaps                                                            
 ```
+The below is to remove!!! It is a qemu config for qemu from Avery running Yocto with the **-L /home/marek/Downloads/aqcxl_sim-2023_0301/aqemu/tools/pc-bios** option added.  
 
 ```
 [config_bsp]                                                                    
