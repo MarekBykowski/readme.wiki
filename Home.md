@@ -15,3 +15,4 @@ Welcome to the readme wiki!
 [[qemu]]  
 [[line wrapping up]]  
 [[make swap]]  
+[[qemu from avery running Yocto]]  
