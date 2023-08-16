@@ -14,3 +14,4 @@ Welcome to the readme wiki!
 [[vnc server]]  
 [[qemu]]  
 [[line wrapping up]]  
+[[make swap]]  
