@@ -16,3 +16,4 @@ Welcome to the readme wiki!
 [[line wrapping up]]  
 [[make swap]]  
 [[qemu from avery running Yocto]]  
+[[ssh failed public key authentication]]  
