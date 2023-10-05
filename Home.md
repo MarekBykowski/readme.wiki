@@ -15,7 +15,7 @@ Welcome to the readme wiki!
 [[qemu]]  
 [[line wrapping up]]  
 [[make swap]]  
-[[qemu from avery running Yocto]] 
+[[qemu from avery running Yocto]]  
 [[ip linux command]]  
 [Set group permissions to user permissions]]  
 [[ssh failed public key authentication]]  
