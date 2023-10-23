@@ -9,6 +9,12 @@
 6. Copy config fragment to where all the fragments (*build specific*)  
 `cp frag.cfg ../layers/meta-arm/meta-arm-bsp/recipes-kernel/linux/arm-platforms-kmeta/bsp/arm-platforms/fvp/`
 7. (*Build specific*) `vim ../layers/meta-arm/meta-arm-bsp/recipes-kernel/linux/arm-platforms-kmeta/bsp/arm-platforms/fvp.scc` and add `kconf hardware fvp/frag.cfg`
+or
+6 and 7 
+```
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
+SRC_URI += "file://myconfig.cfg"
+```
 8. Another option is to create *.bbapened and add it in there:
 ```
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
