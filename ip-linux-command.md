@@ -22,6 +22,13 @@ Delete `192.168.1.200/24` from device `eth0`
 ```
 ip a del 192.168.1.200/24 dev eth0
 ```
+
+Show route table
+```
+ip route list
+```
+
+Bring it up/down
 ```
 ip link set dev enp1s0 down
 ip link set dev enp1s0 up
