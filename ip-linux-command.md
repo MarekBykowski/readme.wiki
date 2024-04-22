@@ -13,12 +13,12 @@ Show only `eth0`
 ip address show eth0
 ```
 
-Assign IP
+Assign `192.168.1.200/255.255.255.0`
 ```
 ip address add 192.168.1.200/255.255.255.0 dev eth0
 ```
 
-To delete `IP` from device `eth0`
+To delete `192.168.1.200/24` from device `eth0`
 ```
 ip a del 192.168.1.200/24 dev eth0
 ```
