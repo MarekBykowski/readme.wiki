@@ -28,10 +28,10 @@ Show route table
 ip route list
 ```
 
-Bring it up/down
+Bring `eth0` up/down
 ```
-ip link set dev enp1s0 down
-ip link set dev enp1s0 up
+ip link set dev eth0 down
+ip link set dev eth0 up
 ```
 
 Show arp --all
