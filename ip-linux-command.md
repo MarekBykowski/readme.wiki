@@ -13,9 +13,12 @@ Show only `eth0`
 ip address show eth0
 ```
 
+Assign IP
+```
+ip address add 192.168.1.200/255.255.255.0 dev eth0
+```
 
-
-ip address add 192.168.1.200/255.255.255.0 dev enp1s0
+To delete `IP` from device `eth0`
 ip link set dev enp1s0 down
 ip link set dev enp1s0 up
 ```
