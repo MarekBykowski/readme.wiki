@@ -1,7 +1,7 @@
 [**HOME**](Home) » [**Linux Kernel facilities**](linux-kernel-facilities) » gcc attribute format
 
 _format (archetype, string-index, first-to-check)_  
-where _string-index_ is the number of the argument to check against. Then the arguments starting from _first-to-check_ will be checked against. If mismatch GCC will complain. For example for `myFormatText2 (const char *, ...) __attribute__((format(printf, 1, 2)));` _const char *_ is the 1st argument of myFormatText2 function to check against, and a number of aruguments to type check are 2. See below:
+where _string-index_ is which argument is the format string argument to check against (starting from 1). Then the arguments starting from _first-to-check_ will be checked against. If mismatch GCC will complain. For example for `myFormatText2 (const char *, ...) __attribute__((format(printf, 1, 2)));` _const char *_ is the 1st argument of myFormatText2 function to check against, and a number of aruguments to type check are 2. See below:
 
 ```
 #include <stdio.h>
