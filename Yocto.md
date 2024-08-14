@@ -12,9 +12,10 @@ Items:
 [[bitbake -c devshell]]  
 
 References:  
-[1] https://docs.yoctoproject.org   
-[2] Working with your own kernel sources https://docs.yoctoproject.org/kernel-dev/common.html#working-with-your-own-sources  
-[3] What is Poky? [[Poky]]  
-[4] Simple howto https://a4z.gitlab.io/docs/BitBake/guide.html  
-[5] Yocto qemu https://docs.yoctoproject.org/dev-manual/qemu.html  
-[6] Common tasks, eg. customizing image, adding/updating recipe https://docs.yoctoproject.org/dev-manual/common-tasks.html  
+[1] [[ARM Fast Models]]
+[2] https://docs.yoctoproject.org   
+[3] Working with your own kernel sources https://docs.yoctoproject.org/kernel-dev/common.html#working-with-your-own-sources  
+[4] What is Poky? [[Poky]]  
+[5] Simple howto https://a4z.gitlab.io/docs/BitBake/guide.html  
+[6] Yocto qemu https://docs.yoctoproject.org/dev-manual/qemu.html  
+[7] Common tasks, eg. customizing image, adding/updating recipe https://docs.yoctoproject.org/dev-manual/common-tasks.html  
