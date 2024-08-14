@@ -21,3 +21,6 @@ Since the same binary runs on the model, the target development hardware, and th
 
 ## Host platform compatibility
 Fast Models supports x86-64 host platforms running Linux or Microsoft Windows, and Arm® AArch64 hosts running Linux. For details, see [Requirements for Fast Models](https://developer.arm.com/documentation/100965/1126/Installing-Fast-Models/Requirements-for-Fast-Models?lang=en).
+
+### References
+https://developer.arm.com/documentation/100964/1126?lang=en  
