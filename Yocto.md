@@ -12,7 +12,7 @@ Items:
 [[bitbake -c devshell]]  
 
 References:  
-[1] [[ARM Fast Models]]
+[1] [[ARM Fast Models]]  
 [2] https://docs.yoctoproject.org   
 [3] Working with your own kernel sources https://docs.yoctoproject.org/kernel-dev/common.html#working-with-your-own-sources  
 [4] What is Poky? [[Poky]]  
