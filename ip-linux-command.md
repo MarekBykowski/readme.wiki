@@ -38,3 +38,10 @@ Show arp --all
 ```
 ip neigh show
 ```
+
+Use `arp-scan` to scan local network
+```
+sudo arp-scan --interface=<name> --localnet
+```
+
+
