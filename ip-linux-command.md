@@ -30,7 +30,7 @@ ip route list
 
 Add route
 ```
-sudo ip route add {network/mask} via < gateway ip> dev <dev_name>
+sudo ip route add <network/mask> via <gateway_ip> dev <dev_name>
 ```
 
 Bring `eth0` up/down
