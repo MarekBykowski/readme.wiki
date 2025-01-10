@@ -12,7 +12,7 @@ To serve the purpose you need:
 
 ### SoC architecture
 
-![image](https://github.com/user-attachments/assets/0ff2b518-e761-4a73-a126-ee04776c40e9)
+![image](https://github.com/user-attachments/assets/d3782cd4-2681-4273-85e0-4f84564fa763)
 
 Items:  
 
