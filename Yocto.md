@@ -6,8 +6,30 @@ To serve the purpose you need:
 - FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge AEM (Architecture Envelope Models) FVPs. AEMs are generic FVPs suitable for early Arm Architecture exploration
 - SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky https://git.yoctoproject.org/poky. HOWTO for building AEM is here https://git.yoctoproject.org/meta-arm/tree/documentation/runfvp.md
 
-[[Download and install ARM AEM]]  
-[[Build and run BSP on ARM AEM]]
+### Download and install ARM AEM
+
+### Build and run BSP on ARM AEM
+
+Clone the repos
+```
+cd <your_path>
+git clone
+git clone
+```
+
+Build
+```
+cd <your_path>/poky
+source oe-init-build-env aem_build
+cd ./aem_build
+bitbake core-image-minimal
+```
+
+Run
+```
+cd <dir>
+```
+
 
 To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
 
@@ -24,7 +46,7 @@ Items:
 [[kernel config]]  
 [[bitbake -c devshell]]  
 
-References:  
+### References:  
 [1] [[ARM Fast Models]]  
 [2] https://docs.yoctoproject.org   
 [3] Working with your own kernel sources https://docs.yoctoproject.org/kernel-dev/common.html#working-with-your-own-sources  
