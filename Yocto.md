@@ -5,7 +5,14 @@ The idea behind these undertakings is very simple: **facilitate BSP ARMv8 develo
 To serve the purpose you need:
 - FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge AEM (Architecture Envelope Models) FVPs. AEMs are generic FVPs suitable for early Arm Architecture exploration
 - SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky https://git.yoctoproject.org/poky
+
 ### Download and install ARM AEM
+
+Download the ARM AEM from https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms#Downloads. At the time of writing I donwloaded the version 11.27_19 
+```
+wget https://developer.arm.com/-/cdn-downloads/permalink/FVPs-Architecture/FM-11.27/FVP_Base_RevC-2xAEMvA_11.27_19_Linux64.tgz
+```
+
 
 ### Build and run BSP on ARM AEM
 
