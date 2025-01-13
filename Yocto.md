@@ -10,7 +10,14 @@ To serve the purpose you need:
 
 Download the ARM AEM from https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms#Downloads. At the time of writing I donwloaded the version 11.27_19 
 ```
+cd ~/Downloads
 wget https://developer.arm.com/-/cdn-downloads/permalink/FVPs-Architecture/FM-11.27/FVP_Base_RevC-2xAEMvA_11.27_19_Linux64.tgz
+```
+
+Extract and install
+```
+cd ~/Downloads
+mkdir ./Base_RevC_AEM_Fast_Models_11.26/; tar xzvf FVP_Base_RevC-2xAEMvA_11.27_19_Linux64.tgz -C ./Base_RevC_AEM_Fast_Models_11.26/
 ```
 
 
