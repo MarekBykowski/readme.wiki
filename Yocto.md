@@ -3,8 +3,11 @@
 The idea behind these undertakings is very simple: **facilitate BSP ARMv8 development without the ARM HW underneath** from reset/ROM bootloader all the way up to Linux OS.
 
 To serve the purpose you need:
-- SystemC simulator/s, either fvp_base or foundation_armv8. They can be downloaded from https://developer.arm.com/tools-and-software/simulation-models/fixed-virtual-platforms. Note though fvp_base is license-based, foundation_armv8 is free of charge and doesn't require such
-- SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
+- FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge AEM (Architecture Envelope Models) FVPs. They can be downloaded from https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms#Downloads. AEMs are generic FVPs suitable for early Arm Architecture exploration
+- SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky 
+
+
+To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
 
 ### Sample BootUp flow
 
