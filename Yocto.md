@@ -8,7 +8,7 @@ To serve the purpose you need:
 
 To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
 
-### Sample BootUp flow
+### Sample BootUp flow for Cortex-A53
 
 ![image](https://github.com/user-attachments/assets/03fd1f2d-5395-4547-b899-c5de07256f81)
 
