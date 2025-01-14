@@ -26,21 +26,27 @@ Clone `meta-arm` and `poky`
 ```
 cd <your_path>
 git clone -b arm-aem-scarthgap https://github.com/MarekBykowski/meta-arm.git
-git clone -b arm-aem-scarthgap
+git clone -b arm-aem-scarthgap https://github.com/MarekBykowski/poky.git
 ```
 
 Build
 ```
 cd <your_path>/poky
-source oe-init-build-env aem_build
-cd ./aem_build
+source oe-init-build-env arm-aem-build
+cd ./arm-aem-build/
 bitbake core-image-minimal
 ```
 
 Run
 ```
-cd <dir>
+cd <your_path>/poky
+source oe-init-build-env arm-aem-build
+./run.sh
 ```
+
+![image](https://github.com/user-attachments/assets/f46b520a-efbc-47f5-98bc-1697034002dc)
+
+
 
 
 To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
