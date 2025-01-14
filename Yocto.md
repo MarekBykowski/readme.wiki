@@ -8,7 +8,7 @@ To serve the purpose you need:
 
 ### Download and install ARM AEM
 
-Download the ARM AEM from https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms#Downloads `~/Downloads` dir or any other preferred. At the time of writing the latest version available was 11.27_19 
+Download the ARM AEM from https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms#Downloads in `~/Downloads` dir or any other preferred. At the time of this write-up the latest version available was 11.27_19
 ```
 cd ~/Downloads
 wget https://developer.arm.com/-/cdn-downloads/permalink/FVPs-Architecture/FM-11.27/FVP_Base_RevC-2xAEMvA_11.27_19_Linux64.tgz
@@ -19,7 +19,6 @@ Extract and install
 cd ~/Downloads
 mkdir ./Base_RevC_AEM_Fast_Models_11.26/; tar xzvf FVP_Base_RevC-2xAEMvA_11.27_19_Linux64.tgz -C ~/Downloads/Base_RevC_AEM_Fast_Models_11.26/
 ```
-
 
 ### Build and run BSP on ARM AEM
 
