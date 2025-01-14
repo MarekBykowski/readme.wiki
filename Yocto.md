@@ -22,11 +22,11 @@ mkdir ./Base_RevC_AEM_Fast_Models_11.26/; tar xzvf FVP_Base_RevC-2xAEMvA_11.27_1
 
 ### Build and run BSP on ARM AEM
 
-Clone the repos
+Clone `meta-arm` and `poky`
 ```
 cd <your_path>
-git clone
-git clone
+git clone -b arm-aem-scarthgap https://github.com/MarekBykowski/meta-arm.git
+git clone -b arm-aem-scarthgap
 ```
 
 Build
