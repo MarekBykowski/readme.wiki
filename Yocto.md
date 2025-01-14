@@ -46,10 +46,17 @@ source oe-init-build-env arm-aem-build
 
 ![image](https://github.com/user-attachments/assets/f46b520a-efbc-47f5-98bc-1697034002dc)
 
+### Migration of the SW BSP to support armv9
 
+As of now the Yocto folks do not support armv9. And have no plans as of now
 
+https://lists.yoctoproject.org/g/meta-arm/topic/107945635#msg5965
 
-To build the SW components for fvp_base and/or foundation_armv8 follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md)
+My off work project is to add it in.
+
+### Building for other FastModels platforms.
+
+To build the SW components for fvp_base and/or foundation_armv8 (jointly reffered to as FastModels) follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md). It is been bit obsolete now, so not sure what works, doesn't, is isn't available from there.
 
 ### Sample BootUp flow for Cortex-A53
 
