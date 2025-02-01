@@ -6,6 +6,12 @@ To serve the purpose you need:
 - FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge AEM (Architecture Envelope Models) FVPs. AEMs are generic FVPs suitable for early Arm Architecture exploration
 - ARM BSP/SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
 
+## ARM Corstone-1000
+
+https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html
+
+## ARM AEM
+
 ### Download and install ARM AEM
 
 Download the ARM AEM from https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms#Downloads. At the time of this write-up the available latest version was 11.27_19
