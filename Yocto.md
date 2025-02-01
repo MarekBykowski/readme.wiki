@@ -3,9 +3,9 @@
 The idea behind these undertakings is very simple: **facilitate BSP ARMv8 development without the ARM HW underneath** from reset/ROM bootloader all the way up to Linux OS.
 
 To serve the purpose you need:
-- FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge FVPs, such as
+- FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge FVPs. To free-of-charge FVPs are included:
   - AEM (Architecture Envelope Models) FVP or Corstone. AEMs are generic FVPs suitable for early Arm Architecture exploration
-  - Corstone. Eg. Corstone-1000 builds on Corstone-700, providing a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000
+  - Corstone, IoT sysmtems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs. Corstone-1000 is one of the examples supported from Yocto. It provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000
 - ARM BSP/SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
 
 ## ARM Corstone-1000
