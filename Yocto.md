@@ -12,6 +12,10 @@ To serve the purpose you need:
 
 https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html
 
+## Corstone-300 with SSE-300 and Keil uVision
+
+https://www.keil.arm.com/mdk-community/
+
 ## ARM AEM
 
 ### Download and install ARM AEM
