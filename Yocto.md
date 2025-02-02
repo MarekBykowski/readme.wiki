@@ -15,6 +15,7 @@ https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html
 ## Corstone-300 with SSE-300 and ARM Keil uVision
 
 https://www.keil.arm.com/mdk-community/
+Polacy zainstalowali to tak: https://www.youtube.com/watch?v=WirMEYIVATo
 
 ## Corstone-300 with SSE-300 and Arm Keil Studio Pack (MDK v6) for Visual Studio Code
 https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
