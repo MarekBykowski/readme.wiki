@@ -12,7 +12,7 @@ To serve the purpose you need:
 
 https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html
 
-## Corstone-300
+## ARM Corstone-300
 
 ### ARM Keil uVision
 
