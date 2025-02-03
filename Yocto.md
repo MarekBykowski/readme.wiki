@@ -38,7 +38,7 @@ cmake=C:\Program Files\CMake\bin\cmake.exe, version 3.31.5
 ninja=C:\Users\xxbykowm\AppData\Local\Microsoft\WinGet\Links\ninja.exe, version 1.12.1
 ```
 
-The Issue I had was `toolchain` from cmdline neither `compiler` in `*.csolution.yml` file wasn't set. The Keil uVision then looked for the compiler missing and error'ed.
+The Issue I had was `--toolchain` (eg. `cbuild Hello.csolution.yml --packs --context-set --toolchain AC6 --rebuild `) from cmdline neither `compiler` in `*.csolution.yml` file wasn't set. The Keil uVision then looked for the compiler missing and error'ed.
 
 ### Arm Keil Studio Pack (MDK v6) for Visual Studio Code
 https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
