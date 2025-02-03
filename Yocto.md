@@ -54,7 +54,9 @@ The Issue I had was `--toolchain` (eg. `cbuild Hello.csolution.yml --packs --con
 ### Arm Keil Studio Pack (MDK v6) for Visual Studio Code
 https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
 
-## SSE-200 IP
+## Cortex-M33 and SSE-200 IP
+
+![image](https://github.com/user-attachments/assets/97af215f-20b8-4513-b98c-525fabbae52a)
 
 ![image](https://github.com/user-attachments/assets/33d880be-231b-4474-b38d-b50e021ee8ff)
 
