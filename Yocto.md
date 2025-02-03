@@ -25,7 +25,7 @@ https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html
 
 ### CMSIS-Toolbox
 
-CMSIS-Toolbox that provides command-line tools for project creation and build of embedded applications that utilize [software packs](https://www.keil.arm.com/packs/).
+CMSIS-Toolbox (Common Microcontroller Software Interface Standard) that provides command-line tools for project creation and build of embedded applications that utilize [software packs](https://www.keil.arm.com/packs/).
 
 https://open-cmsis-pack.github.io/cmsis-toolbox/#
 
