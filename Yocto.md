@@ -20,10 +20,23 @@ CMSIS-Toolbox that provides command-line tools for project creation and build of
 
 https://open-cmsis-pack.github.io/cmsis-toolbox/#
 
+https://github.com/Open-CMSIS-Pack/csolution-examples/tree/main
+
 ### ARM Keil uVision
 
 https://www.keil.arm.com/mdk-community/  
 YouTube from installing https://www.youtube.com/watch?v=WirMEYIVATo
+
+Go to where the `cbuild` is and interrogate its env. 
+```
+EU+xxbykowm@WPF2VVQYL /cygdrive/c/Users/xxbykowm/AppData/Local/Keil_v5/ARM/cmsis-toolbox/bin
+$ ./cbuild list environment
+CMSIS_PACK_ROOT=C:/Users/xxbykowm/AppData/Local/Arm/Packs
+CMSIS_COMPILER_ROOT=C:/Users/xxbykowm/AppData/Local/Keil_v5/ARM/cmsis-toolbox/etc
+Long pathname support=enabled
+cmake=C:\Program Files\CMake\bin\cmake.exe, version 3.31.5
+ninja=C:\Users\xxbykowm\AppData\Local\Microsoft\WinGet\Links\ninja.exe, version 1.12.1
+```
 
 ### Arm Keil Studio Pack (MDK v6) for Visual Studio Code
 https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
