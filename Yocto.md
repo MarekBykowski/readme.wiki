@@ -54,6 +54,11 @@ The Issue I had was `--toolchain` (eg. `cbuild Hello.csolution.yml --packs --con
 ### Arm Keil Studio Pack (MDK v6) for Visual Studio Code
 https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
 
+## SSE-200 IP
+
+![image](https://github.com/user-attachments/assets/33d880be-231b-4474-b38d-b50e021ee8ff)
+
+
 ## ARM AEM
 
 ### Download and install ARM AEM
