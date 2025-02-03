@@ -9,6 +9,7 @@ To serve the purpose you need:
     - Corstone-1000:
       - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator. More details here https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000
       - supported from Yocto 
+    - Corstone-500; discontinued support from Yocto
     - Corstone-300
       - Aligned with the Arm MPS3 development platform
       - The model is based on the Cortex-M55 processor and offers a choice of the Ethos-U55 and Ethos-U65 processors
