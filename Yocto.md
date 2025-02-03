@@ -10,6 +10,15 @@ To serve the purpose you need:
 
 ## ARM Corstone-1000
 
+![image](https://github.com/user-attachments/assets/c68fe604-5206-4c8c-9c39-83dd09b9b85f)
+
+* Pre-verified Corstone SSE-710 subsystem that provides a flexible compute architecture that combines Cortex®‑A and Cortex®‑M processors.
+* Support for Cortex®‑A32, Cortex®‑A35 and Cortex®‑A53 processors.
+* Two expansion systems for M-Class (or other) processors for adding sensors, connectivity, video, audio and machine learning at the edge
+* System and security IPs to build a secure SoC for a range of rich IoT applications, for example gateways, smart cameras and embedded systems.
+* Integrated Secure Enclave providing hardware Root of Trust and supporting seamless integration of the optional CryptoCell™-312 cryptographic accelerator
+* Designed to target PSA Certified Level 2 and System Ready IR certifications.
+
 https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html
 
 ## ARM Corstone-300
