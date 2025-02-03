@@ -33,6 +33,8 @@ https://github.com/Open-CMSIS-Pack/csolution-examples/tree/main
 
 ### ARM Keil uVision
 
+Go to https://www.keil.arm.com/devices/ and select the pack. The packs include sample examples.
+
 https://www.keil.arm.com/mdk-community/  
 YouTube from installing https://www.youtube.com/watch?v=WirMEYIVATo
 
