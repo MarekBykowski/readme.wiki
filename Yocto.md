@@ -22,6 +22,9 @@ To serve the purpose you need:
       - model is based on a Cortex-M85 processor, Arm DMA-350, Arm Mali-C55 ISP, and the second-generation NPU, Arm Ethos-U65
       - TF-M and CMSIS pack "SSE_315_BSP"
     - Corstone-320
+      - reference subsystem for a secure SSE-320 SoC aligned with the Arm MPS4 development platform
+      - model is based on a Cortex-M85 processor, Arm DMA-350, Arm Mali-C55 ISP and the third-generation NPU, Arm Ethos-U85.
+      - TF-M and CMSIS pack "SSE_320_BSP"
 - ARM BSP/SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
 
 ## ARM Corstone-1000
