@@ -7,10 +7,15 @@ To serve the purpose you need:
   - AEM (Architecture Envelope Models). AEMs are generic FVPs suitable for early Arm Architecture exploration
   - Corstone Ecosystem FVP, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
     - Corstone-1000:
-      - supported from Yocto 
       - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator. More details here https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000
+      - supported from Yocto 
     - Corstone-300
+      - Aligned with the Arm MPS3 development platform
+      - The model is based on the Cortex-M55 processor and offers a choice of the Ethos-U55 and Ethos-U65 processors
+      - Supported from TF-M and CMSIS pack ARM.V2M_MPS3_SSE_300_BSP
     - Corstone-310
+      - reference subsystem for a secure SSE-310 SoC aligned with the Arm MPS3 development platform
+      - model is based on a Cortex-M85 processor, an Ethos-U55 neural network processor, and the DMA-350 Direct Memory Access controller
     - Corstone-315
     - Corstone-320
 - ARM BSP/SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
