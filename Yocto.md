@@ -14,14 +14,14 @@ https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html
 
 ## ARM Corstone-300
 
+### CMSIS-Toolbox
+
+CMSIS-Toolbox that provides command-line tools for project creation and build of embedded applications that utilize [software packs](https://www.keil.arm.com/packs/).
+
 ### ARM Keil uVision
 
 https://www.keil.arm.com/mdk-community/  
 YouTube from installing https://www.youtube.com/watch?v=WirMEYIVATo
-
-## CMSIS-Toolbox
-
-CMSIS-Toolbox that provides command-line tools for project creation and build of embedded applications that utilize [software packs](https://www.keil.arm.com/packs/).
 
 ### Arm Keil Studio Pack (MDK v6) for Visual Studio Code
 https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
