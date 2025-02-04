@@ -41,7 +41,8 @@ To serve the purpose you need:
 * Designed to target PSA Certified Level 2 and System Ready IR certifications.
 
 Docs old https://corstone1000.docs.arm.com/en/corstone1000-2023.06/index.html  
-Docs current https://corstone1000.docs.arm.com/en/corstone1000-2024.11/index.html  
+Docs latest https://corstone1000.docs.arm.com/en/corstone1000-2024.11/index.html   
+https://corstone1000.docs.arm.com/en/latest/  
 HW overview https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000  
 [[Corstone-1000 SW stack]]
 
