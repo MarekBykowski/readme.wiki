@@ -39,7 +39,7 @@ To serve the purpose you need:
 * Integrated Secure Enclave providing hardware Root of Trust and supporting seamless integration of the optional CryptoCell™-312 cryptographic accelerator
 * Designed to target PSA Certified Level 2 and System Ready IR certifications.
 
-old https://corstone1000.docs.arm.com/en/corstone1000-2023.06/index.html
+old https://corstone1000.docs.arm.com/en/corstone1000-2023.06/index.html  
 current https://corstone1000.docs.arm.com/en/corstone1000-2024.11/index.html  
 HW overview https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000  
 [[Corstone-1000 SW stack]]
