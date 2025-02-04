@@ -5,30 +5,30 @@ The idea behind these undertakings is very simple: **facilitate BSP ARMv8 develo
 To serve the purpose you need:
 - FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge FVPs. To free-of-charge FVPs are included:
   - AEM (Architecture Envelope Models). AEMs are generic FVPs suitable for early Arm Architecture exploration
-  - Corstone Ecosystem FVP, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
-    - Corstone-1000:
+  - `Corstone Ecosystem FVP`, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
+    - `Corstone-1000`:
       - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator
       - supported from Yocto
-    - Corstone-500; discontinued support from Yocto
-    - Corstone-300
+    - `Corstone-500`; discontinued support from Yocto
+    - `Corstone-300`
       - Aligned with the Arm MPS3 development platform
       - The model is based on the Cortex-M55 processor and offers a choice of the Ethos-U55 and Ethos-U65 processors
       - Supported from TF-M and Arm Keil CMSIS packs ARM.V2M_MPS3_SSE_300_BSP
-    - Corstone-310
+    - `Corstone-310`
       - reference subsystem for a secure SSE-310 SoC aligned with the Arm MPS3 development platform
       - model is based on a Cortex-M85 processor, an Ethos-U55 neural network processor, and the DMA-350 Direct Memory Access controller
       - Supported from TF-M and Arm Keil CMSIS packs
-    - Corstone-315
+    - `Corstone-315`
       - reference subsystem for a secure SSE-315 SoC aligned with the Arm MPS4 development platform
       - model is based on a Cortex-M85 processor, Arm DMA-350, Arm Mali-C55 ISP, and the second-generation NPU, Arm Ethos-U65
       - TF-M and CMSIS pack "SSE_315_BSP"
-    - Corstone-320
+    - `Corstone-320`
       - reference subsystem for a secure SSE-320 SoC aligned with the Arm MPS4 development platform
       - model is based on a Cortex-M85 processor, Arm DMA-350, Arm Mali-C55 ISP and the third-generation NPU, Arm Ethos-U85.
       - TF-M and CMSIS pack "SSE_320_BSP"
 - ARM BSP/SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
 
-## ARM Corstone-1000
+## `ARM Corstone-1000`
 
 ![image](https://github.com/user-attachments/assets/c68fe604-5206-4c8c-9c39-83dd09b9b85f)
 
