@@ -40,7 +40,7 @@ To serve the purpose you need:
 * Designed to target PSA Certified Level 2 and System Ready IR certifications.
 
 https://corstone1000.docs.arm.com/en/corstone1000-2024.11/user-guide.html  
-https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000
+https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000  
 [[Corstone-1000 SW stack]]
 
 ## ARM Corstone-300
