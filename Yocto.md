@@ -31,7 +31,12 @@ To serve the purpose you need:
 
 ## `ARM Corstone-1000`
 
+HW overview 
 ![image](https://github.com/user-attachments/assets/c68fe604-5206-4c8c-9c39-83dd09b9b85f)
+
+The base system architecture of the platform is created from three different types of systems: Secure Enclave, Host and External System. Each subsystem provides different functionality to overall SoC.  
+![image](https://github.com/user-attachments/assets/b153ce5e-d426-40b1-8907-c13dc886364c)
+
 
 * Pre-verified Corstone SSE-710 subsystem that provides a flexible compute architecture that combines Cortex®‑A and Cortex®‑M processors.
 * Support for Cortex®‑A32, Cortex®‑A35 and Cortex®‑A53 processors.
