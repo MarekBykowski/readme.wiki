@@ -10,9 +10,8 @@ Recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-sy
 From the recipe we can see that `External System Cortex-M3 Firmware` is taken from https://git.gitlab.arm.com/arm-reference-solutions/corstone1000/external_system/rtx
 
 The repository uses the components from `Cortex Microcontroller System Interface Standard (CMSIS) version 5` https://github.com/ARM-software/CMSIS_5 as a git submodule, namely:
-- CMSIS Real-Time Operating System (RTOS) components
-- CMSIS Core
-
+- **CMSIS Real-Time Operating System (RTOS) components**
+- **CMSIS Core**
 
 The full stack of `CMSIS ver. 5` is:
  - **CMSIS-RTOS2: RTX 5 is now available for IAR, GCC, ARM Compiler 5, ARM Compiler 6**
@@ -20,3 +19,5 @@ The full stack of `CMSIS ver. 5` is:
  - **CMSIS-Core: compiler agnostic features extended to simplify transition on LLVM based front-end**
  - CMSIS-Core-A: preview of the CMSIS-Core for Cortex-A                         
  - Coming soon: CMSIS-RTOS2 for Cortex-A                                       
+
+RTX 5 is described here https://www.keil.com/arm/rl-arm/kernel.asp
