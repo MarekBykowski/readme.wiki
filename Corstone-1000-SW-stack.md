@@ -20,4 +20,6 @@ The full stack of `CMSIS ver. 5` is:
  - CMSIS-Core-A: preview of the CMSIS-Core for Cortex-A                         
  - Coming soon: CMSIS-RTOS2 for Cortex-A                                       
 
+So that the `External System Cortex-M3 Firmware` takes two out of five components of `CMSIS ver. 5`
+
 RTX 5 is described here https://www.keil.com/arm/rl-arm/kernel.asp
