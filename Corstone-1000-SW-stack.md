@@ -9,6 +9,6 @@ Recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-sy
 
 From the recipe we can see `External System Cortex-M3 Firmware` is taken from https://git.gitlab.arm.com/arm-reference-solutions/corstone1000/external_system/rtx
 
-`Arm Corstone-1000 External System RTX RTOS` in turn uses `Cortex Microcontroller System Interface Standard (CMSIS)` as a git submodule to the git repository of `Arm Corstone-1000 External System RTX RTOS`.
+`Arm Corstone-1000 External System RTX RTOS` in turn uses `Cortex Microcontroller System Interface Standard (CMSIS)` as a git submodule to the git repository of https://git.gitlab.arm.com/arm-reference-solutions/corstone1000/external_system/rtx
 
 https://www.keil.com/arm/rl-arm/kernel.asp
