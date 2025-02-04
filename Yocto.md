@@ -8,7 +8,7 @@ To serve the purpose you need:
   - Corstone Ecosystem FVP, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
     - Corstone-1000:
       - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator. More details here https://developer.arm.com/documentation/102360/0000/Overview-of-Corstone-1000/Corstone-1000
-      - supported from Yocto [[SW stack]]
+      - supported from Yocto [[Corstone-1000 SW stack]]
     - Corstone-500; discontinued support from Yocto
     - Corstone-300
       - Aligned with the Arm MPS3 development platform
