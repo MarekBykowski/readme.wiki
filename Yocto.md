@@ -9,6 +9,7 @@ To serve the purpose you need:
     - `Corstone-1000`:
       - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator
       - supported from Yocto
+      - [See more on `Corstone-1000`](#set-up-access-to-private-repos)
     - `Corstone-500`; discontinued support from Yocto
     - `Corstone-300`
       - Aligned with the Arm MPS3 development platform
