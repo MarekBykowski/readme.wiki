@@ -4,7 +4,8 @@ The idea behind these undertakings is very simple: **facilitate BSP ARMv8 develo
 
 To serve the purpose you need:
 - FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge FVPs. To free-of-charge FVPs are included:
-  - AEM (Architecture Envelope Models). AEMs are generic FVPs suitable for early Arm Architecture exploration
+  - AEM (Architecture Envelope Models)
+    - AEMs are generic FVPs suitable for early Arm Architecture exploration
   - `Corstone Ecosystem FVP`, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
     - `Corstone-1000`:
       - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator
