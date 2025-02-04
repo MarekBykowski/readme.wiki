@@ -7,8 +7,17 @@ The base system architecture of the platform is created from three different typ
 
 Recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb`
 
-From the recipe we can see that `External System Cortex-M3 Firmware` is https://git.gitlab.arm.com/arm-reference-solutions/corstone1000/external_system/rtx
+From the recipe we can see that `External System Cortex-M3 Firmware` is taken from https://git.gitlab.arm.com/arm-reference-solutions/corstone1000/external_system/rtx
 
-The repository above uses `Cortex Microcontroller System Interface Standard (CMSIS)` https://github.com/ARM-software/CMSIS_5 as a git submodule.
+The repository uses the components from `Cortex Microcontroller System Interface Standard (CMSIS) version 5` https://github.com/ARM-software/CMSIS_5 as a git submodule, namely:
+- CMSIS Core 
+- CMSIS Real-Time Operating System (RTOS) components                            
 
-
+The full stack of `CMSIS ver. 5` is
+```
+ - CMSIS-RTOS2: RTX 5 is now available for IAR, GCC, ARM Compiler 5, ARM Compiler 6
+ - CMSIS-RTOS2: FreeRTOS adoption (release) is available https://github.com/ARM-software/CMSIS-FreeRTOS
+ - CMSIS-Core: compiler agnostic features extended to simplify transition on LLVM based front-end
+ - CMSIS-Core-A: preview of the CMSIS-Core for Cortex-A                         
+ - Coming soon: CMSIS-RTOS2 for Cortex-A                                       
+```
