@@ -7,4 +7,4 @@ The base system architecture of the platform is created from three different typ
 
 Recipe $WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb
 
-From the recipe we can read the Firmware is taken from git.gitlab.arm.com/arm-reference-solutions/corstone1000/external_system/rtx
+From the recipe we can see `External System COrtex-M3 Firmware` is taken from https://git.gitlab.arm.com/arm-reference-solutions/corstone1000/external_system/rtx
