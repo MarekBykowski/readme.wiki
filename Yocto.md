@@ -29,7 +29,7 @@ To serve the purpose you need:
       - TF-M and CMSIS pack "SSE_320_BSP"
 - ARM BSP/SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
 
-## `ARM Corstone-1000`
+## ARM Corstone-1000
 
 HW overview 
 ![image](https://github.com/user-attachments/assets/c68fe604-5206-4c8c-9c39-83dd09b9b85f)
