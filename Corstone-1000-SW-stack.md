@@ -22,4 +22,4 @@ The full stack of `CMSIS ver. 5` is:
 
 So that the `External System Cortex-M3 Firmware` takes two out of five components of `CMSIS ver. 5`
 
-RTX 5 is described here https://www.keil.com/arm/rl-arm/kernel.asp
+`RTX 5` is described here https://www.keil.com/arm/rl-arm/kernel.asp
