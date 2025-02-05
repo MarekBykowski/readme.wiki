@@ -40,7 +40,7 @@ So that the `External System Cortex-M3 Firmware` takes two out of five component
 
 Steps I took:
 1. Took the recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb` and modified it to point to my repo  https://github.com/MarekBykowski/external-system-cortex-m3-firmware 
-2. In my repo I changed the source code for the banner from `Running RTX RTOS` to `Hello Oren. Running RTX RTOS`
+2. In my repo I changed the source code for the banner from `Running RTX RTOS` to `Hello Oren. Running RTX RTOS`. Find the SHA1 commit here https://github.com/MarekBykowski/external-system-cortex-m3-firmware/commit/b8173b94974c5389ca2ac6ca18021a1eb1933c3a
 3. Built it via `Yocto`
 4. Brought it up on a SystemC FVP simulator `Corstone-1000` and four terminal instances are lanuched, namely from up to bootom `Secure Enclave` running `Cortex-M0+`, `Host System` running `Cortex-A53` and `External System` running `Cortex-M3`
 
@@ -52,7 +52,7 @@ Steps I took:
 
 `CPU implementer : 0x41` is ARM, `CPU architecure : 8` -> ARMv8 and `CPU part : 0xd04` means `Cortex-A35`
 
-5. Cortex-M3 prints the changed banner of myslef. See `Hello Oren. Running RTX RTOS`
+5. Cortex-M3 prints the changed banner of myslef. See **Hello Oren** printed
 
 ![image](https://github.com/user-attachments/assets/34392007-958f-46aa-8553-8341e33c2c4f)
 
