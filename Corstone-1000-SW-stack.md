@@ -46,7 +46,7 @@ Steps I took:
 
 ![image](https://github.com/user-attachments/assets/651cd350-251b-4212-8a6b-ae38ce878008)
 
-5. The `cat /proc/cpuinfo` from the `Host System` reveals
+5. The `cat /proc/cpuinfo` from the `Host System` reveals we are on `Cortex-A35`
 
 ![image](https://github.com/user-attachments/assets/251d1a37-5830-45c2-a80a-a7eb3a2ea76b)
 
