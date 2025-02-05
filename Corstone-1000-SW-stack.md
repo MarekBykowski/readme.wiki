@@ -9,6 +9,8 @@ Each subsystem provides different functionality to overall SoC.
 
 ![image](https://github.com/user-attachments/assets/b153ce5e-d426-40b1-8907-c13dc886364c)
 
+For time being I have only delved into generating a `keil` flo on `External System`
+
 ### External System 
 
 #### External System Cortex-M3 Firmware 
