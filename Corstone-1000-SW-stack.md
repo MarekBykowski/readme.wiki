@@ -54,7 +54,7 @@ Steps I took:
 `CPU architecure : 8` is for ARM`v8` and  
 `CPU part : 0xd04` means `Cortex-A35`  
 
-6. `Cortex-M3` prints the changed banner of myslef. See :point_right: **Hello Oren** i the screenshot below
+6. `Cortex-M3` prints the changed banner of myslef. See :point_right: **Hello Oren** in the screenshot below
 
 ![image](https://github.com/user-attachments/assets/34392007-958f-46aa-8553-8341e33c2c4f)
 
