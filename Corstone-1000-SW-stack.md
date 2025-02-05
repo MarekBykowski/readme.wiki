@@ -13,6 +13,8 @@ For time being I have only delved into `Hello World` in `ARM Keil` for External 
 
 ### External System 
 
+`External System` in the refernce platform `Corstone-1000` is Cortex-M3.
+
 #### External System Cortex-M3 Firmware 
 
 Recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb`
@@ -34,4 +36,16 @@ So that the `External System Cortex-M3 Firmware` takes two out of five component
 
 `RTX 5` is described here https://www.keil.com/arm/rl-arm/kernel.asp
 
-###
+#### Write `Hello World` to Cortex-M3
+
+Steps I took:
+1. Took the recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb` and modified it to point to my repo  https://github.com/MarekBykowski/external-system-cortex-m3-firmware 
+2. In my repo I changed the the code for banner from `Running RTX RTOS` to `Hello Oren. Running RTX RTOS`
+3. Built it via Yocto
+4. Brought it up on a SystemC simulator `Corstone-1000` and seeing four terminals
+
+![image](https://github.com/user-attachments/assets/651cd350-251b-4212-8a6b-ae38ce878008)
+
+For terminals for Cortstone-100, from up to down for `Secure Enclave` based on Co
+rtex-M0, `Host System` on Cortex-A53
+
