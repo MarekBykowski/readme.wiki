@@ -51,7 +51,7 @@ Steps I took:
 ![image](https://github.com/user-attachments/assets/251d1a37-5830-45c2-a80a-a7eb3a2ea76b)
 
 `CPU implementer : 0x41` is `ARM`  
-`CPU architecure : 8` is for `ARMv**8**` and  
+`CPU architecure : 8` is for ARM`v8` and  
 `CPU part : 0xd04` means `Cortex-A35`  
 
 6. `Cortex-M3` prints the changed banner of myslef. See :point_right: **Hello Oren** i the screenshot below
