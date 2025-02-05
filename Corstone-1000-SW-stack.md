@@ -46,6 +46,16 @@ Steps I took:
 
 ![image](https://github.com/user-attachments/assets/651cd350-251b-4212-8a6b-ae38ce878008)
 
+6. The `cat /proc/cpuinfo` from the `Host System` reveals
+```
+- CPU implementer : 0x41 is ARM
+- CPU architecure : 8
+- CPU part        : 0xd04
+```
+
+![image](https://github.com/user-attachments/assets/251d1a37-5830-45c2-a80a-a7eb3a2ea76b)
+
+
 5. Cortex-M3 prints the changed banner of myslef. See `Hello Oren. Running RTX RTOS`
 
 ![image](https://github.com/user-attachments/assets/34392007-958f-46aa-8553-8341e33c2c4f)
