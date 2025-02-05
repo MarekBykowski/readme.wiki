@@ -48,4 +48,5 @@ Steps I took:
 
 5. Cortex-M3 prints the changed banner of myslef. See `Hello Oren. Running RTX RTOS`
 
-![image](https://github.com/user-attachments/assets/209cc768-411f-424b-b508-a0eadee93409)
+![image](https://github.com/user-attachments/assets/34392007-958f-46aa-8553-8341e33c2c4f)
+
