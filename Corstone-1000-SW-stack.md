@@ -36,7 +36,7 @@ So that the `External System Cortex-M3 Firmware` takes two out of five component
 
 `RTX 5` is described here https://www.keil.com/arm/rl-arm/kernel.asp
 
-#### Write `Hello World` to Cortex-M3
+#### Write `Hello World` in Cortex-M3
 
 Steps I took:
 1. Took the recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb` and modified it to point to my repo  https://github.com/MarekBykowski/external-system-cortex-m3-firmware 
