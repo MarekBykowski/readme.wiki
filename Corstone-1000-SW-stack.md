@@ -42,10 +42,10 @@ Steps I took:
 1. Took the recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb` and modified it to point to my repo  https://github.com/MarekBykowski/external-system-cortex-m3-firmware 
 2. In my repo I changed the the code for banner from `Running RTX RTOS` to `Hello Oren. Running RTX RTOS`
 3. Built it via Yocto
-4. Brought it up on a SystemC simulator `Corstone-1000` and seeing four terminals
+4. Brought it up on a SystemC simulator `Corstone-1000` and seeing four terminals, `Secure Enclave` on Cortex-M0+, `Host System` on Cortex-A53 and `External System` on Cortex-M3
 
 ![image](https://github.com/user-attachments/assets/651cd350-251b-4212-8a6b-ae38ce878008)
 
-For terminals for Cortstone-100, from up to down for `Secure Enclave` based on Co
-rtex-M0, `Host System` on Cortex-A53
+5. Cortex-M3 prints the changed banner of myslef. See `Hello Oren. Running RTX RTOS`
 
+![image](https://github.com/user-attachments/assets/209cc768-411f-424b-b508-a0eadee93409)
