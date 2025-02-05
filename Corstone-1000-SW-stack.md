@@ -40,9 +40,9 @@ So that the `External System Cortex-M3 Firmware` takes two out of five component
 
 Steps I took:
 1. Took the recipe `$WORKSPACE/meta-arm/meta-arm-bsp/recipes-bsp/external-system/external-system_0.1.0.bb` and modified it to point to my repo  https://github.com/MarekBykowski/external-system-cortex-m3-firmware 
-2. In my repo I changed the the code for banner from `Running RTX RTOS` to `Hello Oren. Running RTX RTOS`
-3. Built it via Yocto
-4. Brought it up on a SystemC simulator `Corstone-1000` and seeing four terminals, `Secure Enclave` on Cortex-M0+, `Host System` on Cortex-A53 and `External System` on Cortex-M3
+2. In my repo I changed the source code for the banner from `Running RTX RTOS` to `Hello Oren. Running RTX RTOS`
+3. Built it via `Yocto`
+4. Brought it up on a SystemC FVP simulator `Corstone-1000` and four terminal instances are lanuched, namely from up to bootom `Secure Enclave` running `Cortex-M0+`, `Host System` running `Cortex-A53` and `External System` running `Cortex-M3`
 
 ![image](https://github.com/user-attachments/assets/651cd350-251b-4212-8a6b-ae38ce878008)
 
