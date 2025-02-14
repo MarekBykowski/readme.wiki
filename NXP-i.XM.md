@@ -18,6 +18,6 @@ Note https://github.com/nxp-imx/imx-manifest contains other branches and other m
 
 ```
 git clone https://gerrit.googlesource.com/git-repo
-./git-repo/repo init -u https://github.com/MarekBykowski/yocto-ci-manifest.git
+./git-repo/repo init -u https://github.com/nxp-imx/imx-manifest -b imx-linux-scarthgap -m imx-6.6.52-2.2.0.xml
 ./git-repo/repo sync
 ```
