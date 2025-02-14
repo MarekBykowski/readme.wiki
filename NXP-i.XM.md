@@ -64,9 +64,9 @@ bitbake imx-image-core
 
 I **succeeded** building for i.xm93 `imx91-11x11-lpddr4-evk`
 
-### MACHINE = imx93evk
+#### MACHINE = imx93evk
 
-Similarily to above but change the MACHNE to MACHINE=imx93evk
+Similarily to above but change the `MACHINE` to `MACHINE=imx93evk`
 
 ## Boot-up flow
 
