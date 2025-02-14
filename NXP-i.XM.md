@@ -55,9 +55,10 @@ EOF
 
 ```
 chmod +x ~/setup.sh
+./setup.sh
 ```
 
-switch directory and build
+Switch directory and build
 ```
 cd build
 bitbake imx-image-core
