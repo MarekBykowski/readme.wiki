@@ -40,7 +40,7 @@ Yocto supports the following machine configuration for `i.XM 93`
   - imx93-14x14-lpddr4x-evk
   - imx93-9x9-lpddr4-qsb
 
-To build create a run script
+To build create a `setup.sh` as follows
 ```
 cat << 'EOF' >> ~/setup.sh
 #!/bin/bash
@@ -55,4 +55,10 @@ EOF
 
 ```
 chmod +x ~/setup.sh
+```
+
+switch directory and build
+```
+cd build
+bitbake 
 ```
