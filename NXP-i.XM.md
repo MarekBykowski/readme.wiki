@@ -24,7 +24,7 @@ git clone https://gerrit.googlesource.com/git-repo
 
 ### Image build
 
-Yocto supports the following machine confoguration for i.XM 93
+Yocto supports the following machine configuration for `i.XM 93`
 
 - i.MX 9
   - imx91-11x11-lpddr4-evk
@@ -32,6 +32,3 @@ Yocto supports the following machine confoguration for i.XM 93
   - imx93-11x11-lpddr4x-evk
   - imx93-14x14-lpddr4x-evk
   - imx93-9x9-lpddr4-qsb
-  - imx95-19x19-lpddr5-evk
-  - imx95-15x15-lpddr4x-evk
-  - imx95-19x19-verdin
