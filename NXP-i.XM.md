@@ -59,6 +59,7 @@ source setup-environment build
 bitbake imx-image-core
 ```
 
-## Boot-up components
+## Boot-up flow
 
-https://docs.foundries.io/94/reference-manual/security/boot-software-updates-imx.html#
+https://docs.foundries.io/94/reference-manual/security/boot-software-updates-imx.html#  
+https://trustedfirmware-a.readthedocs.io/en/latest/plat/imx9.html#nxp-i-mx-9-series  
