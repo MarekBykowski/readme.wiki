@@ -59,6 +59,8 @@ source setup-environment build
 bitbake imx-image-core
 ```
 
+I **succeeded** building for i.xm93 `imx91-11x11-lpddr4-evk`
+
 ## Boot-up flow
 
 https://docs.foundries.io/94/reference-manual/security/boot-software-updates-imx.html#  
