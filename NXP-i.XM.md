@@ -41,7 +41,9 @@ Yocto supports the following machine configuration for `i.XM 93`
   - imx93-14x14-lpddr4x-evk
   - imx93-9x9-lpddr4-qsb
 
-To build create run the `imx-setup-release.sh` script
+#### MACHINE = imx91-11x11-lpddr4-evk
+
+To build run the `imx-setup-release.sh` script
 ```
 #Freescale NXP Semiconductor `imx-setup-release.sh` setup script run first
 DISTRO=fsl-imx-xwayland MACHINE=imx91-11x11-lpddr4-evk source imx-setup-release.sh -b build
@@ -61,6 +63,10 @@ bitbake imx-image-core
 ```
 
 I **succeeded** building for i.xm93 `imx91-11x11-lpddr4-evk`
+
+### MACHINE = imx93evk
+
+Similarily to above but change the MACHNE to MACHINE=imx93evk
 
 ## Boot-up flow
 
