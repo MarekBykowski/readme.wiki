@@ -49,8 +49,8 @@ cat << 'EOF' >> ~/run.sh
 DISTRO=fsl-imx-xwayland MACHINE=imx91-11x11-lpddr4-evk source imx-setup-release.sh -b build
                                                                                 
 #equivalence to `source oe-init-build-env build` in `Poky`                      
-source setup-environment build     
-'EOF'                                 
+source setup-environment build
+EOF                                 
 ```
 
 ```
