@@ -14,7 +14,7 @@ https://github.com/nxp-imx/imx-manifest
 default branch: `imx-linux-scarthgap`  
 latest manifest file on that branch: `imx-6.6.52-2.2.0.xml`
 
-Note, `imx-manifest` repo contains other branche and other manifest files on these branch but the above seem the latest and preferred. 
+Note https://github.com/nxp-imx/imx-manifest contains other branche and other manifest files on these branch but the above seem the latest and preferred. 
 
 ```
 git clone https://gerrit.googlesource.com/git-repo
