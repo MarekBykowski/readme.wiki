@@ -40,26 +40,15 @@ Yocto supports the following machine configuration for `i.XM 93`
   - imx93-14x14-lpddr4x-evk
   - imx93-9x9-lpddr4-qsb
 
-To build create a `setup.sh` as follows
+To build create run the `imx-setup-release.sh` script
 ```
-cat << 'EOF' >> ~/setup.sh
-#!/bin/bash
-
 #Freescale NXP Semiconductor `imx-setup-release.sh` setup script run first
 DISTRO=fsl-imx-xwayland MACHINE=imx91-11x11-lpddr4-evk source imx-setup-release.sh -b build
+```
 
+then 
+```
 #equivalence to `source oe-init-build-env build` in `Poky`
 source setup-environment build
-EOF
-```
-
-```
-chmod +x ~/setup.sh
-./setup.sh
-```
-
-Switch directory and build
-```
-cd build
 bitbake imx-image-core
 ```
