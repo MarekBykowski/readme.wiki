@@ -16,6 +16,13 @@ latest manifest file on that branch: `imx-6.6.52-2.2.0.xml`
 
 Note https://github.com/nxp-imx/imx-manifest contains other branches and other manifest files on these branches but the above seem the latest and preferred. 
 
+First switch to a working directory
+```
+mkdir ~/imx-yocto-bsp
+cd ~/imx-yocto-bsp
+```
+
+Then get the `git-repo` tool and download the layers required
 ```
 git clone https://gerrit.googlesource.com/git-repo
 ./git-repo/repo init -u https://github.com/nxp-imx/imx-manifest -b imx-linux-scarthgap -m imx-6.6.52-2.2.0.xml
@@ -36,6 +43,7 @@ Yocto supports the following machine configuration for `i.XM 93`
 To build:
 
 ```
+cat << 'EOF' >> ./run.sh
 #!/bin/bash                                                                     
                                                                                 
 #Freescale NXP Semiconductor `imx-setup-release.sh` setup script run first      
