@@ -40,10 +40,9 @@ Yocto supports the following machine configuration for `i.XM 93`
   - imx93-14x14-lpddr4x-evk
   - imx93-9x9-lpddr4-qsb
 
-To build:
-
+To build create a run script
 ```
-cat << 'EOF' >> ./run.sh
+cat << 'EOF' >> ~/run.sh
 #!/bin/bash                                                                     
                                                                                 
 #Freescale NXP Semiconductor `imx-setup-release.sh` setup script run first      
