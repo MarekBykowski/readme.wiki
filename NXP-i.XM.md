@@ -58,3 +58,7 @@ cd ~/imx-yocto-bsp
 source setup-environment build
 bitbake imx-image-core
 ```
+
+## Boot-up components
+
+https://docs.foundries.io/94/reference-manual/security/boot-software-updates-imx.html#
