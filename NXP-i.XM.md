@@ -5,7 +5,8 @@ i.MX 93 QSB platform https://www.nxp.com/docs/en/user-guide/IMX93QSBQSG.pdf
 
 ## i.MX Yocto Project User Guide
 
-https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf
+https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf  
+https://www.nxp.com/docs/en/user-guide/IMX_LINUX_USERS_GUIDE.pdf
 
 ### Yocto i.MX manifest
 
