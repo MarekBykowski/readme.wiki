@@ -42,7 +42,7 @@ Yocto supports the following machine configuration for `i.XM 93`
 
 To build create a run script
 ```
-cat << 'EOF' >> ~/run.sh
+cat << 'EOF' >> ~/setup.sh
 #!/bin/bash
 
 #Freescale NXP Semiconductor `imx-setup-release.sh` setup script run first
@@ -54,5 +54,5 @@ EOF
 ```
 
 ```
-chmod +x ~/run.sh
+chmod +x ~/setup.sh
 ```
