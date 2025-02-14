@@ -21,3 +21,17 @@ git clone https://gerrit.googlesource.com/git-repo
 ./git-repo/repo init -u https://github.com/nxp-imx/imx-manifest -b imx-linux-scarthgap -m imx-6.6.52-2.2.0.xml
 ./git-repo/repo sync
 ```
+
+### Image build
+
+Yocto supports the following machine confoguration for i.XM 93
+
+- i.MX 9
+  - imx91-11x11-lpddr4-evk
+  - imx91-9x9-lpddr4-qsb
+  - imx93-11x11-lpddr4x-evk
+  - imx93-14x14-lpddr4x-evk
+  - imx93-9x9-lpddr4-qsb
+  - imx95-19x19-lpddr5-evk
+  - imx95-15x15-lpddr4x-evk
+  - imx95-19x19-verdin
