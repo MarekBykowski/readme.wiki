@@ -46,8 +46,14 @@ To build create run the `imx-setup-release.sh` script
 DISTRO=fsl-imx-xwayland MACHINE=imx91-11x11-lpddr4-evk source imx-setup-release.sh -b build
 ```
 
-then 
+then build for the `image` selected
 ```
+bitbake imx-image-core
+```
+
+If logged out then in do 
+```
+cd ~/imx-yocto-bsp
 #equivalence to `source oe-init-build-env build` in `Poky`
 source setup-environment build
 bitbake imx-image-core
