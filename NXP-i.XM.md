@@ -66,3 +66,7 @@ I **succeeded** building for i.xm93 `imx91-11x11-lpddr4-evk`
 
 https://docs.foundries.io/94/reference-manual/security/boot-software-updates-imx.html#  
 https://trustedfirmware-a.readthedocs.io/en/latest/plat/imx9.html#nxp-i-mx-9-series  
+
+## Cortex-M33
+
+Maybe `imx-boot-imx91-11x11-lpddr4-evk.sd.bin-flash_singleboot`
