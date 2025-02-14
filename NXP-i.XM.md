@@ -60,5 +60,5 @@ chmod +x ~/setup.sh
 switch directory and build
 ```
 cd build
-bitbake 
+bitbake imx-image-core
 ```
