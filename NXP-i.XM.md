@@ -76,3 +76,11 @@ https://trustedfirmware-a.readthedocs.io/en/latest/plat/imx9.html#nxp-i-mx-9-ser
 ## Cortex-M33
 
 Maybe `imx-boot-imx91-11x11-lpddr4-evk.sd.bin-flash_singleboot`
+
+```
+[mbykowsx@GNR-JF04-5350 build_imx93evk]$ pwd
+/yocto/yocto-team/mbykowsx/imx-yocto-bsp/build_imx93evk
+[mbykowsx@GNR-JF04-5350 build_imx93evk]$ find ../sources/ -name "*imx-m33-demos*"
+../sources/meta-freescale/recipes-fsl/mcore-demos/imx-m33-demos_2.16.000.bb
+../sources/meta-imx/meta-imx-bsp/recipes-fsl/mcore-demos/imx-m33-demos_2.16.000.bb
+```
