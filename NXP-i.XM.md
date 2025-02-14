@@ -1,8 +1,21 @@
-### i.MX 93 EVK platform & i.MX 93 QSB platform
+## i.MX 93 EVK platform & i.MX 93 QSB platform
 
 i.MX 93 EVK platform https://www.nxp.com/doc/IMX93EVKQSG  
 i.MX 93 QSB platform https://www.nxp.com/docs/en/user-guide/IMX93QSBQSG.pdf  
 
-### i.MX Yocto Project User Guide
+## i.MX Yocto Project User Guide
 
 https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf
+
+### Yocto i.MX manifest file
+
+https://github.com/nxp-imx/imx-manifest
+
+default branch: `imx-linux-scarthgap`
+latest manifest file on that branch: `imx-6.6.52-2.2.0.xml`
+
+```
+git clone https://gerrit.googlesource.com/git-repo
+./git-repo/repo init -u https://github.com/MarekBykowski/yocto-ci-manifest.git
+./git-repo/repo sync
+```
