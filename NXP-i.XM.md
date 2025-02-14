@@ -11,7 +11,7 @@ https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf
 
 https://github.com/nxp-imx/imx-manifest
 
-default branch: `imx-linux-scarthgap`
+default branch: `imx-linux-scarthgap`  
 latest manifest file on that branch: `imx-6.6.52-2.2.0.xml`
 
 ```
