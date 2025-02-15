@@ -82,3 +82,5 @@ https://trustedfirmware-a.readthedocs.io/en/latest/plat/imx9.html#nxp-i-mx-9-ser
 ../sources/meta-freescale/recipes-fsl/mcore-demos/imx-m33-demos_2.16.000.bb
 ../sources/meta-imx/meta-imx-bsp/recipes-fsl/mcore-demos/imx-m33-demos_2.16.000.bb
 ```
+
+Basically what this recipe does to M33 Firmware/Image is takes the Image binary from SRC_URI="https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bin;fsl-eula=true;name=imx93"
