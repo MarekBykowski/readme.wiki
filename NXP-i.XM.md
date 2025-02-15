@@ -96,6 +96,8 @@ Dependency installation https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/D
 
 MCUXpresso SDK + VS Code https://www.nxp.com/design/design-center/training/TIP-GETTING-STARTED-WITH-MCUXPRESSO-FOR-VS-CODE
 
+Once MCUXpresso installed in VS Code import the manifest repository https://github.com/nxp-mcuxpresso/mcuxsdk-manifests
+
 ## NXP repositories 
 
 https://github.com/nxp-imx
