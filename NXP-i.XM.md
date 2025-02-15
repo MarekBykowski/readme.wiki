@@ -94,6 +94,8 @@ One proposal for building a Cortex-M33 image is to use `MCUCpresso SDK for imx93
 https://github.com/nxp-mcuxpresso/mcuxsdk-manifests  
 Dependency installation https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/Dependency-Installation
 
+MCUXpresso SDK + VS Code https://www.nxp.com/design/design-center/training/TIP-GETTING-STARTED-WITH-MCUXPRESSO-FOR-VS-CODE
+
 ## NXP repositories 
 
 https://github.com/nxp-imx
