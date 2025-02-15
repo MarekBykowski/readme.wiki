@@ -98,6 +98,8 @@ MCUXpresso SDK + VS Code https://www.nxp.com/design/design-center/training/TIP-G
 
 Once MCUXpresso installed in VS Code import the manifest repository https://github.com/nxp-mcuxpresso/mcuxsdk-manifests
 
+![image](https://github.com/user-attachments/assets/03b904cd-7e9c-453f-89c5-9838fa61566e)
+
 ## NXP repositories 
 
 https://github.com/nxp-imx
