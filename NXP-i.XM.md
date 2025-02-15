@@ -91,6 +91,9 @@ This doc https://www.nxp.com/docs/en/release-note/IMX_LINUX_RELEASE_NOTES.pdf on
 
 One proposal for building a Cortex-M33 image is to use `MCUCpresso SDK for imx93` https://community.nxp.com/t5/Other-NXP-Products/Arm-Cortex-M33-controller-on-the-i-MX93/td-p/1927477?attachment-id=180865
 
+https://github.com/nxp-mcuxpresso/mcuxsdk-manifests  
+
+
 ## NXP repositories 
 
 https://github.com/nxp-imx
