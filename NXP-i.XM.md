@@ -84,3 +84,5 @@ https://trustedfirmware-a.readthedocs.io/en/latest/plat/imx9.html#nxp-i-mx-9-ser
 ```
 
 Basically what this recipe does to M33 Firmware/Image is takes the Image binary from SRC_URI="https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bin;fsl-eula=true;name=imx93"
+
+This doc https://www.nxp.com/docs/en/release-note/IMX_LINUX_RELEASE_NOTES.pdf on page 6 described what mcore demos are available and how to integrate them.
