@@ -97,3 +97,7 @@ Dependency installation https://github.com/nxp-mcuxpresso/vscode-for-mcux/wiki/D
 ## NXP repositories 
 
 https://github.com/nxp-imx
+
+## Take-out for Cortex-M33
+
+`Yocto` enables building and integration for all the SW for `i.mx` from source but `mcore` which it takes as a binary. The `mcore` image is built outside.
