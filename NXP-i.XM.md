@@ -100,6 +100,10 @@ Once MCUXpresso installed in VS Code import the manifest repository https://gith
 
 ![image](https://github.com/user-attachments/assets/03b904cd-7e9c-453f-89c5-9838fa61566e)
 
+Build for `hello world` in mcore M33
+
+![image](https://github.com/user-attachments/assets/1d54519b-7f78-4a61-8798-88f1a5754a64)
+
 ## NXP repositories 
 
 https://github.com/nxp-imx
