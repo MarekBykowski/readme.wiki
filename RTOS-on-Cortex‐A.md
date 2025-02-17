@@ -4,7 +4,7 @@ We target two RTOS's, `ThreadX` and `Zephyr`.
 
 #### ThreadX
 
-
+https://github.com/eclipse-threadx
 
 #### Zephyr
 
