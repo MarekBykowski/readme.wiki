@@ -1,4 +1,9 @@
+### RTOS support for Cortex-A
 
+We target two RTOS's, `ThreadX` and `Zephyr`.
+
+
+https://github.com/zephyrproject-rtos
 
 
 
