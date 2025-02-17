@@ -6,6 +6,10 @@ We target two RTOS's, `ThreadX` and `Zephyr`.
 
 https://github.com/eclipse-threadx
 
+MCUXpresso SDK https://mcuxpresso.nxp.com/en
+
+ThreadX and at al. are available as extention to `MCUXpresso IDE` https://nxp.flexnetoperations.com/control/frse/download?agree=Accept&element=6642171
+
 #### Zephyr
 
 https://github.com/zephyrproject-rtos
