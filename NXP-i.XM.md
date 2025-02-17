@@ -5,8 +5,6 @@ i.MX 93 QSB platform https://www.nxp.com/docs/en/user-guide/IMX93QSBQSG.pdf
 
 ## i.MX Yocto Project User Guide
 
-bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), OP-TEE, Linux Kernel, device-tree, and rootfs
-
 https://www.nxp.com/docs/en/user-guide/IMX_YOCTO_PROJECT_USERS_GUIDE.pdf  
 https://www.nxp.com/docs/en/user-guide/IMX_LINUX_USERS_GUIDE.pdf
 
@@ -71,6 +69,8 @@ I **succeeded** building for i.xm93 `imx91-11x11-lpddr4-evk`
 Similarily to above but change the `MACHINE` to `MACHINE=imx93evk` and the build dir to something like `build_imx93evk`
 
 ## Boot-up flow
+
+bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), OP-TEE, Linux Kernel, device-tree, and rootfs
 
 https://docs.foundries.io/94/reference-manual/security/boot-software-updates-imx.html#  
 https://trustedfirmware-a.readthedocs.io/en/latest/plat/imx9.html#nxp-i-mx-9-series  
