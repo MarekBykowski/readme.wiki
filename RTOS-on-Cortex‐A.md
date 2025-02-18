@@ -16,7 +16,9 @@ https://github.com/eclipse-threadx
 cd ~; git clone --recursive https://github.com/azure-rtos/getting-started.git
 ```
 - Use `vcpkg`, an open source package manager by Microsoft https://learn.arm.com/learning-paths/embedded-and-microcontrollers/vcpkg-tool-installation/. 
-- Do not follow the `vcpkg` init howto from threadx as these are unprecise and won't work. Follow `vcpkg` init from arm reference
+  - Do not follow the `vcpkg` init howto from threadx as these are unprecise and won't work. Follow `vcpkg` init from arm reference
+
+  `. ~/.vcpkg/vcpkg-init`
 - Requires the json file defining all the tools required by the project
 
 
