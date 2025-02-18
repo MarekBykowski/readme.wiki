@@ -103,3 +103,7 @@ https://github.com/zephyrproject-rtos
 `Zephyr` is already ported:
 -  to `fvp_base_revc_2xaemv8a` https://docs.zephyrproject.org/latest/boards/arm/fvp_base_revc_2xaemv8a/doc/index.html
 -  to `i.mx93` to run on one of the `Cortex-A55` cores (no-SMP) https://docs.zephyrproject.org/latest/boards/nxp/imx93_evk/doc/index.html
+
+#### Run Zephyr on Cortex-A FVP simulator
+
+https://docs.zephyrproject.org/latest/develop/getting_started/index.html#  
