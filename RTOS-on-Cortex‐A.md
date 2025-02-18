@@ -141,7 +141,7 @@ thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 
 ### QEMU
 
-In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` as well shipped along with the `Zephyr SDK`.
+In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` shipped with the `Zephyr SDK`.
 
 `QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386` 
 
