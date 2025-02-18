@@ -40,6 +40,58 @@ warning: microsoft:compilers/arm/gcc - Ensure libncurses5 is installed with your
 Deactivating: /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK
 Activating: /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK
 ```
+  - switch to `./tools` there and run `rebuild.sh`
+
+```
+xxbykowm@ubuntu:~/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK/tools$ ./rebuild.sh 
+mb: /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK
+-- Using ARM GCC from path = /home/xxbykowm/.vcpkg/downloads/artifacts/vcpkg-ce-default/compilers.arm.gcc/2020.10.0/bin
+-- Using ARM GCC from path = /home/xxbykowm/.vcpkg/downloads/artifacts/vcpkg-ce-default/compilers.arm.gcc/2020.10.0/bin
+-- The C compiler identification is GNU 10.2.1
+-- The CXX compiler identification is GNU 10.2.1
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/xxbykowm/.vcpkg/downloads/artifacts/vcpkg-ce-default/compilers.arm.gcc/2020.10.0/bin/arm-none-eabi-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/xxbykowm/.vcpkg/downloads/artifacts/vcpkg-ce-default/compilers.arm.gcc/2020.10.0/bin/arm-none-eabi-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/xxbykowm/.vcpkg/downloads/artifacts/vcpkg-ce-default/compilers.arm.gcc/2020.10.0/bin/arm-none-eabi-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- THREADX_ARCH: cortex_m7
+-- THREADX_TOOLCHAIN: gnu
+-- Using custom tx_user.h file from /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK/lib/threadx/tx_user.h
+-- NXD_ENABLE_AZURE_IOT - defined
+-- Read version from /home/xxbykowm/eclipse-threadx/getting-started/shared/lib/netxduo/addons/azure_iot/azure-sdk-for-c/sdk/inc/azure/core/az_version.h
+-- AZ_SDK_VERSION_MAJOR 1
+-- AZ_SDK_VERSION_MINOR 3
+-- AZ_SDK_VERSION_PATCH 2
+-- AZ_SDK_VERSION_PRERELEASE 
+Target Distribution Undefined, setting default 'RTOS_BASE'
+Seting distribution RTOS_BASE
+Merging platform asc_config.h.in
+-- target architecture: ARM
+-- setTargetCompileOptions for target asc_security_core
+-- Using '-Wpedantic' flag for compilation as warning only for target asc_security_core
+-- setTargetCompileOptions for target iot_security_module
+-- Using '-Wpedantic' flag for compilation as warning only for target iot_security_module
+-- Using custom nx_user.h file from /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK/lib/netxduo/nx_user.h
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK/build
+[1210/1211] Linking C executable app/mimxrt1060_azure_iot.elf
+Memory region         Used Size  Region Size  %age Used
+  m_flash_config:         512 B         4 KB     12.50%
+           m_ivt:        1088 B         4 KB     26.56%
+    m_interrupts:          1 KB         1 KB    100.00%
+          m_text:      378440 B      8183 KB      4.52%
+          m_data:         12 KB       128 KB      9.38%
+         m_data2:      177888 B       768 KB     22.62%
+[1211/1211] cd /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK/build/app && /home/xxbykowm/.vcpkg/d...efault/compilers.arm.gcc/2020.10.0/bin/arm-none-eabi-objcopy -Oihex mimxrt1060_azure_iot.elf mimxrt1060_azure_iot.hex
+```
 
 
 ### Zephyr
