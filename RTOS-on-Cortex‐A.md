@@ -10,10 +10,8 @@ https://github.com/eclipse-threadx
 ~ThreadX and at al. are available as extention to `MCUXpresso IDE` https://nxp.flexnetoperations.com/control/frse/download?agree=Accept&element=6642171~
 
 #### Try to run a sample project
-
 - git clone --recursive https://github.com/azure-rtos/getting-started.git  
   `cd ~; git clone --recursive https://github.com/azure-rtos/getting-started.git`
-
 - Use `vcpkg`, an open source package manager by Microsoft https://learn.arm.com/learning-paths/embedded-and-microcontrollers/vcpkg-tool-installation/. 
   - Do not follow the `vcpkg` howto from `threadx` as these are unprecise and won't work. Follow `vcpkg` the arm link above. Steps are:
   - Install  
