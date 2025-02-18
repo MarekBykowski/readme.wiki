@@ -106,4 +106,8 @@ https://github.com/zephyrproject-rtos
 
 #### Run Zephyr on Cortex-A FVP simulator
 
-https://docs.zephyrproject.org/latest/develop/getting_started/index.html#  
+`Zephyr` is thourought documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html#
+
+In the docs the steps are `Installing the Host Dependencies`, using `west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK`  amd `Build & Run`
+
+Note you can run an app built with `Zephyr` not only on `FVP_Base_RevC-2xAEMvA` but also on `QEMU` (`~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386`) packaged in the `Zephyr's SDK`
