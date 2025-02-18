@@ -16,11 +16,11 @@ https://github.com/eclipse-threadx
 
 - Use `vcpkg`, an open source package manager by Microsoft https://learn.arm.com/learning-paths/embedded-and-microcontrollers/vcpkg-tool-installation/. 
   - Do not follow the `vcpkg` howto from `threadx` as these are unprecise and won't work. Follow `vcpkg` the arm link above. Steps are:
-  - Install
+  - Install  
   `. <(curl https://aka.ms/vcpkg-init.sh -L)`
-  - Init vcpkg
+  - Init vcpkg  
   `. ~/.vcpkg/vcpkg-init`
-  - Go to `cd getting-started/NXP/MIMXRT1060-EVK` and use `vcpkg` against `vcpkg-configuration.json` there. This activates all tools specified by the configuration file
+  - Go to `cd getting-started/NXP/MIMXRT1060-EVK` and use `vcpkg` against `vcpkg-configuration.json` there. This activates all tools specified by the configuration file  
   `vcpkg-shell activate`
 
 ```
