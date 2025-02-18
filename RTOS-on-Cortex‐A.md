@@ -20,7 +20,9 @@ https://github.com/eclipse-threadx
   `. <(curl https://aka.ms/vcpkg-init.sh -L)`
   - Init vcpkg  
   `. ~/.vcpkg/vcpkg-init`
-  - Go to `cd getting-started/NXP/MIMXRT1060-EVK` and use `vcpkg` against `vcpkg-configuration.json` there. This activates all tools specified by the configuration file  
+  - Go to the git repo cloned  
+  `cd getting-started/NXP/MIMXRT1060-EVK` 
+  - and use `vcpkg` against `vcpkg-configuration.json` there. This activates and downloads all tools specified by the configuration file  
   `vcpkg-shell activate`
 
 ```
