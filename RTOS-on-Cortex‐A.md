@@ -139,7 +139,7 @@ thread_a: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 ```
 
-### QEMU
+#### Run Zephyr on QEMU simulator
 
 In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` shipped with the `Zephyr SDK`.
 
