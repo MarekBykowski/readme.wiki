@@ -108,14 +108,14 @@ https://github.com/zephyrproject-rtos
 
 `Zephyr` is thourought documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html#
 
-In the doc the steps decribe `Install the Host Dependencies`, run `west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
+In the doc the steps describe `Install the Host Dependencies`, `Run west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
 
-In addtition of running `Zephyr` on `FVP` you can run it on `QEMU` as well shipped along with the `Zephyr SDK`.
+In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` as well shipped along with the `Zephyr SDK`.
 
-`QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386`
+`QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386`  
 `FVP` -> `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
 
-Create two files facilitating running "Hello World" on QEMU and FVP/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA
+Create two files facilitating running _Hello World_ on `QEMU` and `FVP`
 
 ```
 cat << 'EOF' >> run_hello_on_qemu.sh
