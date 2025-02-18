@@ -108,6 +108,33 @@ https://github.com/zephyrproject-rtos
 
 `Zephyr` is thourought documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html#
 
-In the docs the steps are `Installing the Host Dependencies`, using `west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK`  amd `Build & Run`
+In the doc the steps decribe `Install the Host Dependencies`, run `west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
 
-Note you can run an app built with `Zephyr` not only on `FVP_Base_RevC-2xAEMvA` but also on `QEMU` (`~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386`) packaged in the `Zephyr's SDK`
+In addtition of running `Zephyr` on `FVP` you can run it on `QEMU` as well shipped along with the `Zephyr SDK`.
+
+`QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386`
+`FVP` -> `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
+
+Create two files facilitating running "Hello World" on QEMU and FVP/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA
+
+```
+cat << 'EOF' >> run_hello_on_qemu.sh
+export ZEPHYR_TOOLCHAIN_VARIANT=zephyr              
+west build -p always -b qemu_x86 samples/hello_world
+west -v build -t run                                
+EOF
+chmod +x run_hello_on_qemu.sh
+```
+
+```
+cat << 'EOF' >> run_hello_fvp_cortex-a.sh
+export ARMFVP_BIN_PATH=~/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3
+export ZEPHYR_TOOLCHAIN_VARIANT=zephyr                                          
+west build -p always -b fvp_base_revc_2xaemv8a samples/synchronization          
+west -v build -t run
+EOF
+chmod +x run_hello_fvp_cortex-a.sh
+```
+
+
+
