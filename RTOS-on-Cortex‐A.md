@@ -115,7 +115,7 @@ In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` as well shipp
 `QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386`  
 `FVP` -> `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
 
-Create two files facilitating running _Hello World_ on `QEMU` and `FVP`
+Upon installation switch to `~/zephyrproject/zephyr`, then create two files, `run_hello_on_qemu.sh` and `run_hello_fvp_cortex-a.sh` respectively (copying/pasting below) facilitating running _Hello World_ on `QEMU` and `FVP`
 
 ```
 cat << 'EOF' >> run_hello_on_qemu.sh
@@ -125,6 +125,17 @@ west -v build -t run
 EOF
 chmod +x run_hello_on_qemu.sh
 ```
+```
+$ ./run_hello_on_qemu.sh
+[0/1] cd /home/xxbykowm/zephyrproject/zephyr/build && /home/xxbykowm/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386 -m 32 -cpu qemu32,+nx,+pae -machine q35 -device isa-debug-exit,iobase=0xf4,iosize=0x04 -no-rebo
+ot -nographic -machine acpi=off -net none -pidfile qemu.pid -chardev stdio,id=con,mux=on -serial chardev:con -mon chardev=con,mode=readline -icount shift=5,align=off,sleep=off -rtc clock=vm -kernel /home/xxbykowm/zephyrproject/zephyr/bui
+ld/zephyr/zephyr.elf
+SeaBIOS (version zephyr-v1.0.0-0-g31d4e0e-dirty-20200714_234759-fv-az50-zephyr)
+Booting from ROM..
+*** Booting Zephyr OS build v4.1.0-rc1-57-g50c21f159143 ***
+Hello World! qemu_x86/atom
+```
+
 
 ```
 cat << 'EOF' >> run_hello_fvp_cortex-a.sh
@@ -134,6 +145,24 @@ west build -p always -b fvp_base_revc_2xaemv8a samples/synchronization
 west -v build -t run
 EOF
 chmod +x run_hello_fvp_cortex-a.sh
+```
+
+
+```
+$ ./run_hello_fvp_cortex-a.sh
+[0/1] cd /home/xxbykowm/zephyrproject/zephyr/build && /home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA -C bp.secure_memory=0 -C cluster0.NUM_CORES=1 -C bp.refcounte
+r.non_arch_start_at_default=1 -C bp.pl011_uart0.out_file=- -C bp.pl011_uart0.unbuffered_output=1 -C bp.terminal_0.start_telnet=0 -C bp.pl011_uart1.out_file=- -C bp.pl011_uart1.unbuffered_output=1 -C bp.terminal_1.start_telnet=0 -C bp.pl0
+11_uart2.out_file=- -C bp.pl011_uart2.unbuffered_output=1 -C bp.terminal_2.start_telnet=0 -C bp.pl011_uart3.out_file=- -C bp.pl011_uart3.unbuffered_output=1 -C bp.terminal_3.start_telnet=0 -C bp.vis.disable_visualisation=1 -C bp.vis.rate
+_limit-enable=0 -C gic_distributor.ARE-fixed-to-one=1 -C gic_distributor.ITS-device-bits=16 -C cache_state_modelled=0 -a /home/xxbykowm/zephyrproject/zephyr/build/zephyr/zephyr.elf
+terminal_0: Listening for serial connection on port 5000
+terminal_1: Listening for serial connection on port 5001
+terminal_3: Listening for serial connection on port 5002
+terminal_2: Listening for serial connection on port 5003
+*** Booting Zephyr OS build v4.1.0-rc1-57-g50c21f159143 ***
+thread_a: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
+thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
+thread_a: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
+thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 ```
 
 
