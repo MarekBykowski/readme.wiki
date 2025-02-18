@@ -11,7 +11,9 @@ https://github.com/eclipse-threadx
 
 ## Try to run a sample project
 
+git clone --recursive https://github.com/azure-rtos/getting-started.git  
 https://github.com/eclipse-threadx/getting-started/blob/master/NXP/MIMXRT1060-EVK/vscode.md  
+
 
 
 
