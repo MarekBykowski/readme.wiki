@@ -37,14 +37,9 @@ microsoft:tools/kitware/cmake 3.20.1    will install            Kitware's cmake 
 microsoft:tools/ninja-build/ninja 1.10.2    will install            Ninja is a small build system with a focus on speed.           
 
 warning: microsoft:compilers/arm/gcc - Ensure libncurses5 is installed with your system package manager before running arm-none-eabi-gdb.
-                                         [0/4] microsoft:compilers/arm/gcc
-*          (progress unknown)           * unpacking /home/xxbykowm/.vcpkg/downloads/compilers.arm.gcc-2020.10.0-(21134CAA478BBF5352E239FBC6E2DA3038F8D2207E089EFC96C3B55F1EDCD618).tar
-
+Deactivating: /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK
+Activating: /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK
 ```
-
-- Requires the json file defining all the tools required by the project
-
-
 
 
 ### Zephyr
