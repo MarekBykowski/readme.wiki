@@ -106,37 +106,11 @@ https://github.com/zephyrproject-rtos
 
 #### Run Zephyr on Cortex-A FVP simulator
 
-`Zephyr` is thourought documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html#
+`Zephyr` is thourought documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html# describing `Install the Host Dependencies`, `Run west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
 
-In the doc the steps describe `Install the Host Dependencies`, `Run west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
-
-In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` as well shipped along with the `Zephyr SDK`.
-
-`QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386`  
 `FVP` -> `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
 
-Upon installation switch to `~/zephyrproject/zephyr`, then create two files, `run_hello_on_qemu.sh` and `run_hello_fvp_cortex-a.sh` respectively (copying/pasting below) facilitating running _Hello World_ on `QEMU` and `FVP`
-
-```
-cat << 'EOF' >> run_hello_on_qemu.sh
-export ZEPHYR_TOOLCHAIN_VARIANT=zephyr              
-west build -p always -b qemu_x86 samples/hello_world
-west -v build -t run                                
-EOF
-chmod +x run_hello_on_qemu.sh
-```
-```
-$ ./run_hello_on_qemu.sh
-[0/1] cd /home/xxbykowm/zephyrproject/zephyr/build && /home/xxbykowm/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386 -m 32 -cpu qemu32,+nx,+pae -machine q35 -device isa-debug-exit,iobase=0xf4,iosize=0x04 -no-rebo
-ot -nographic -machine acpi=off -net none -pidfile qemu.pid -chardev stdio,id=con,mux=on -serial chardev:con -mon chardev=con,mode=readline -icount shift=5,align=off,sleep=off -rtc clock=vm -kernel /home/xxbykowm/zephyrproject/zephyr/bui
-ld/zephyr/zephyr.elf
-SeaBIOS (version zephyr-v1.0.0-0-g31d4e0e-dirty-20200714_234759-fv-az50-zephyr)
-Booting from ROM..
-*** Booting Zephyr OS build v4.1.0-rc1-57-g50c21f159143 ***
-Hello World! qemu_x86/atom
-```
-
-
+Switch to `~/zephyrproject/zephyr`, create `run_hello_on_qemu.sh`
 ```
 cat << 'EOF' >> run_hello_fvp_cortex-a.sh
 export ARMFVP_BIN_PATH=~/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3
@@ -147,7 +121,7 @@ EOF
 chmod +x run_hello_fvp_cortex-a.sh
 ```
 
-
+and run it
 ```
 $ ./run_hello_fvp_cortex-a.sh
 [0/1] cd /home/xxbykowm/zephyrproject/zephyr/build && /home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA -C bp.secure_memory=0 -C cluster0.NUM_CORES=1 -C bp.refcounte
@@ -165,5 +139,32 @@ thread_a: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 ```
 
+### QEMU
 
+In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` as well shipped along with the `Zephyr SDK`.
 
+`QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386` 
+
+Switch to `~/zephyrproject/zephyr`, and run
+
+```
+cat << 'EOF' >> run_hello_on_qemu.sh
+export ZEPHYR_TOOLCHAIN_VARIANT=zephyr              
+west build -p always -b qemu_x86 samples/hello_world
+west -v build -t run                                
+EOF
+chmod +x run_hello_on_qemu.sh
+```
+
+Then run the script created to see _Hello World_ from `QEMU`
+
+```
+$ ./run_hello_on_qemu.sh
+[0/1] cd /home/xxbykowm/zephyrproject/zephyr/build && /home/xxbykowm/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386 -m 32 -cpu qemu32,+nx,+pae -machine q35 -device isa-debug-exit,iobase=0xf4,iosize=0x04 -no-rebo
+ot -nographic -machine acpi=off -net none -pidfile qemu.pid -chardev stdio,id=con,mux=on -serial chardev:con -mon chardev=con,mode=readline -icount shift=5,align=off,sleep=off -rtc clock=vm -kernel /home/xxbykowm/zephyrproject/zephyr/bui
+ld/zephyr/zephyr.elf
+SeaBIOS (version zephyr-v1.0.0-0-g31d4e0e-dirty-20200714_234759-fv-az50-zephyr)
+Booting from ROM..
+*** Booting Zephyr OS build v4.1.0-rc1-57-g50c21f159143 ***
+Hello World! qemu_x86/atom
+```
