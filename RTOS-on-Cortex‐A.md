@@ -93,7 +93,6 @@ Memory region         Used Size  Region Size  %age Used
 [1211/1211] cd /home/xxbykowm/eclipse-threadx/getting-started/NXP/MIMXRT1060-EVK/build/app && /home/xxbykowm/.vcpkg/d...efault/compilers.arm.gcc/2020.10.0/bin/arm-none-eabi-objcopy -Oihex mimxrt1060_azure_iot.elf mimxrt1060_azure_iot.hex
 ```
 
-
 ### Zephyr
 
 https://github.com/zephyrproject-rtos
@@ -106,7 +105,7 @@ https://github.com/zephyrproject-rtos
 
 #### Run Zephyr on Cortex-A FVP simulator
 
-`Zephyr` is thourought documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html# describing `Install the Host Dependencies`, `Run west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
+`Zephyr` is thorough documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html# describing `Install the Host Dependencies`, `Run west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
 
 `FVP` -> `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
 
@@ -141,7 +140,7 @@ thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 
 #### Run Zephyr on QEMU simulator
 
-In addtition to running `Zephyr` on `FVP` you can run it on `QEMU` shipped with the `Zephyr SDK`.
+In addition to running `Zephyr` on `FVP` you can run it on `QEMU` shipped with the `Zephyr SDK`.
 
 `QEMU` -> `~/zephyr-sdk-0.17.0/sysroots/x86_64-pokysdk-linux/usr/bin/qemu-system-i386` 
 
