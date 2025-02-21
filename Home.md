@@ -1,5 +1,6 @@
 Welcome to the readme wiki!
 
+[[md to pdf]]
 [[Linux Kernel facilities]]  
 [[Bit manipulation]]  
 [[Yocto]]   
