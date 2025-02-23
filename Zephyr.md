@@ -11,7 +11,7 @@ What it does under-the-hood is described here https://docs.zephyrproject.org/lat
 
 ### .config
 
-Get the .config, Linux like Kconfig
+Get the .config (Linux like)
 ```
 cd build
 west build -t menuconfig
