@@ -122,9 +122,7 @@ cd ~/zephyrproject/zephyr
 west sdk install
 ```
 
-
-
-`FVP` -> `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
+`FVP` path is `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
 
 Switch to `~/zephyrproject/zephyr`, create `run_hello_on_qemu.sh`
 ```
