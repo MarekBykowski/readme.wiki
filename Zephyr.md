@@ -16,3 +16,9 @@ Get the .config (Linux like)
 cd build
 west build -t menuconfig
 ```
+
+### Linker script
+
+include/zephyr/arch/arm64/scripts/linker.ld
+
+
