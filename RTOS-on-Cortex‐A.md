@@ -107,7 +107,7 @@ https://github.com/zephyrproject-rtos
 
 `Zephyr` is thorough documentation that you can rely on. Start off [Getting Started Guide](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)
 
-I goes through `Install the Host Dependencies`, `Run west` (managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`. For convience I pasted the steps that should auto it
+It covers `Installation of the Host Dependencies`, `Running west` (managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Installation of the Zephyr SDK/toolchain` and `Building & Running a Sample app/s`. For convience I pasted the steps into here
 
 ```
 python3 -m venv ~/zephyrproject/.venv
