@@ -105,7 +105,24 @@ https://github.com/zephyrproject-rtos
 
 #### Run Zephyr on Cortex-A FVP simulator
 
-`Zephyr` is thorough documentation that you can rely on. Follow `Getting Started Guide` https://docs.zephyrproject.org/latest/develop/getting_started/index.html# describing `Install the Host Dependencies`, `Run west` (for managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`
+`Zephyr` is thorough documentation that you can rely on. Start off [Getting Started Guide](https://docs.zephyrproject.org/latest/develop/getting_started/index.html)
+
+I goes through `Install the Host Dependencies`, `Run west` (managing multiple Git repositories under a single directory using a single file, called the `west manifest`), `Install the Zephyr SDK` and `Build & Run`. For convience I pasted the steps that should auto it
+
+```
+python3 -m venv ~/zephyrproject/.venv
+source ~/zephyrproject/.venv/bin/activate
+pip install west
+west init ~/zephyrproject
+cd ~/zephyrproject
+west update
+west zephyr-export
+west packages pip --install
+cd ~/zephyrproject/zephyr
+west sdk install
+```
+
+
 
 `FVP` -> `/home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA`
 
