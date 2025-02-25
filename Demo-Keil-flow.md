@@ -13,7 +13,7 @@ However architecturally correct software **cannot tell between running on hardwa
 * Correctly execute architecturally-correct code
 
 `Fast Models` cannot:
-* Model timing sensitive behavior, real HW can retire instruction if speculation was unseccesful
+* Model timing sensitive behavior, real HW can retire instruction if speculation was unsuccessful
 * Model bus traffic, do not support bus contention, QoS
 * As a result you cannot measure software performance
 
