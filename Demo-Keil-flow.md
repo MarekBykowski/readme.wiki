@@ -7,11 +7,11 @@ Architecturally correct software **cannot tell between running on hardware and r
 
 For example it is possible to detect differences in the exact timings of instructions and bus transactions, effects of speculative prefetch and cache victim selection. SW that relies on it can detect the differences.
 
-Fast Models can:
+`Fast Models` can:
 * Accurately model instructions.
 * Correctly execute architecturally-correct code.
 
-Fast Models cannot:
+`Fast Models` cannot:
 * Validate the hardware
 * Model cycle counting
 * Model timing sensitive behavior
