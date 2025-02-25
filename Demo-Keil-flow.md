@@ -1,6 +1,7 @@
-### Fast Model FVP (Fized-Virtual-Platform)
+### Fast Model FVP (Fixed-Virtual-Platform)
 
-* `Programmer’s View` (PV) models of processors and devices are **equivalent** to what a programmer would see using the hardware
+* They utilize `Programmer’s View` (PV) models of processors and devices
+* These are **equivalent** to what a programmer would see using the hardware
 * you can use the `PV` models for confirming software functionality, but you must not rely on the accuracy of `cycle counts`, `bus traffic`, `execution timing`
 
 Eg. re-ordering and buffering of memory accesses, out-of-order execution, speculative prefetch and drain-buffers can cause timing differences. They are not modeled, since they are not visible to the programmer.
