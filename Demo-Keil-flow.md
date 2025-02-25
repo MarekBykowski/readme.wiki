@@ -30,6 +30,6 @@ Modify the source code for cortex-m, see `Hello World`, build and then run on `F
 
 ### Connect with ARM-DS
 
-Ica connect to any CPUs on the system. See below I'm connected to cortex-m3.
+I can connect to any CPU on the system. See below I'm connected to `cortex-m3`.
 
 ![image](https://github.com/user-attachments/assets/61441c68-b082-49d2-b81b-875fa2bcc9bf)
