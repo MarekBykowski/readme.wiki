@@ -3,7 +3,7 @@
 * `Programmer’s View` (PV) models of processors and devices work at a level where functional behavior is **equivalent** to what a programmer would see using the hardware
 * you can use the `PV` models for confirming software functionality, but you must not rely on the accuracy of cycle counts, low-level component interactions, or other hardware-specific behavior
 
-Architecturally correct software cannot tell between running on hardware and running on the model.
+Architecturally correct software **cannot tell between running on hardware and running on the model**.
 
 For example it is possible to detect differences in the exact timings of instructions and bus transactions, effects of speculative prefetch and cache victim selection. SW that relies on it can detect the differences.
 
