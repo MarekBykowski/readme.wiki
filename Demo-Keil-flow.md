@@ -19,7 +19,7 @@ Bootom line: ☝ architecturally correct software **cannot tell between running 
 
 ### BSP (board-support-package)/SW stack for `Corstone-1000 FVP` and `FPGA-based implementation on MPS3`
 
-My platform is `Arm Corstone-1000 Ecosystem FVP (Fixed Virtual Platform)`
+My platform is `Arm Corstone-1000 Ecosystem FVP (Fixed Virtual Platform)`  
 My BSP is built for it but it is prepared with differences to work on MPS3
 
 ### Modify, build and run
