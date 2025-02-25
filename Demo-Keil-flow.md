@@ -6,8 +6,6 @@
 
 Eg. re-ordering and buffering of memory accesses, out-of-order execution, speculative prefetch and drain-buffers can cause timing differences. They are not modeled, since they are not visible to the programmer.
 
-However architecturally correct software **cannot tell between running on hardware and running on the model**.
-
 `Fast Models` can:
 * Accurately model instructions
 * Correctly execute architecturally-correct code
