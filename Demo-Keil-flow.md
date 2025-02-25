@@ -18,11 +18,15 @@ For example it is possible to detect differences in the exact timings of instruc
 * Measure software performance
 * Model bus traffic
 
-### BSP (board-support-package)/SW stack for Corstone-1000 FVP and FPGA-based implementation on MPS3
+### BSP (board-support-package)/SW stack for `Corstone-1000 FVP` and `FPGA-based implementation on MPS3`
 
 My platform is `Arm Corstone-1000 Ecosystem FVP (Fixed Virtual Platform)`
-My BSP is Cosrtone-1000 
+My BSP is built for it but it is prepared with differences to work on MPS3
 
 ### Modify, build and run
 
+Let us see
+
 ### Connect with ARM-DS
+
+Let us see
