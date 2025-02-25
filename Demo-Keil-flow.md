@@ -1,22 +1,20 @@
 ### Fast Model FVP (Fized-Virtual-Platform)
 
 * `Programmer’s View` (PV) models of processors and devices are **equivalent** to what a programmer would see using the hardware
-* you can use the `PV` models for confirming software functionality, but you must not rely on the accuracy of `cycle counts`, `bus traffic`
+* you can use the `PV` models for confirming software functionality, but you must not rely on the accuracy of `cycle counts`, `bus traffic`, `execution timing`
 
-Architecturally correct software **cannot tell between running on hardware and running on the model**.
+Eg. re-ordering and buffering of memory accesses, out-of-order execution, speculative prefetch and drain-buffers can cause timing differences. They are not modeled, since they are not visible to the programmer.
 
-For example it is possible to detect differences in the exact timings of instructions and bus transactions, effects of speculative prefetch and cache victim selection. SW that relies on it can detect the differences.
+However architecturally correct software **cannot tell between running on hardware and running on the model**.
 
 `Fast Models` can:
 * Accurately model instructions
 * Correctly execute architecturally-correct code
 
 `Fast Models` cannot:
-* Validate the hardware
-* Model cycle counting
-* Model timing sensitive behavior
-* Measure software performance
-* Model bus traffic
+* Model timing sensitive behavior, real HW can retire instruction if speculation was unseccesful
+* Model bus traffic, do not support bus contention, QoS
+* As a result you cannot measure software performance
 
 ### BSP (board-support-package)/SW stack for `Corstone-1000 FVP` and `FPGA-based implementation on MPS3`
 
