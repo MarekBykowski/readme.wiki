@@ -17,6 +17,8 @@ However architecturally correct software **cannot tell between running on hardwa
 * Model bus traffic, do not support bus contention, QoS
 * As a result you cannot measure software performance
 
+Bootom line: ☝ architecturally correct software **cannot tell between running on hardware and running on the model**.
+
 ### BSP (board-support-package)/SW stack for `Corstone-1000 FVP` and `FPGA-based implementation on MPS3`
 
 My platform is `Arm Corstone-1000 Ecosystem FVP (Fixed Virtual Platform)`
