@@ -8,14 +8,6 @@ Cortex-A55 is ARMv8.2-A
 
 ## BSP for i.XM93
 
-### Cortex-A55
-
-Typical boot sequence: BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel -> rootfs
-
-If Trusted Zone than there is OPTEE-OS and Trusted Apps.
-
-![image](https://github.com/user-attachments/assets/36eec0fe-dc13-4055-927f-1488fedb9879)
-
 ### i.XM supports Yocto building
 
 ```
@@ -28,6 +20,14 @@ DISTRO=fsl-imx-xwayland MACHINE=imx93evk-lpddr4-evk source imx-setup-release.sh 
 
 ![image](https://github.com/user-attachments/assets/27034247-5abe-43d7-81f6-695db7584d7f)
 
+
+### Cortex-A55
+
+Typical boot sequence: BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel -> rootfs
+
+If Trusted Zone than there is OPTEE-OS and Trusted Apps.
+
+![image](https://github.com/user-attachments/assets/36eec0fe-dc13-4055-927f-1488fedb9879)
 
 ### But we want RTOS on A55
 
