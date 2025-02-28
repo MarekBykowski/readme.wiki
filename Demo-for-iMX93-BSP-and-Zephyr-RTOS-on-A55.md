@@ -30,7 +30,7 @@ If Trusted Zone than there is `OPTEE-OS` and `Trusted Apps`.
 
 ### Boot up/image for Cortex-M33
 
-Image for Cortex-M33 isn't built. It is downloaded as a binary artifact and integrated.
+Image for Cortex-M33 isn't built by Yocto. It is downloaded as a binary artifact and integrated.
 
 ```
 $ pwd
