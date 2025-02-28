@@ -8,9 +8,9 @@ Cortex-A55 is ARMv8.2-A
 
 ## BSP for i.XM93
 
-### Typical boot sequence for Cortex-A55
+### Cortex-A55
 
-BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel -> rootfs
+Typical boot sequence: BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel -> rootfs
 
 If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 
