@@ -50,4 +50,6 @@ Typically Zephyr has the code to bring A55 up. It can though integrate some, eg.
 
 ![image](https://github.com/user-attachments/assets/46c06187-4103-4178-a925-7aa449de3ec7)
 
-## Run Zephyr on FVP 
+## Run Zephyr on FVP
+
+`FVP` is `FVP_Base_RevC-2xAEMvA`
