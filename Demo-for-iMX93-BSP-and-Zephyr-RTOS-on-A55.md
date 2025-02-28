@@ -54,6 +54,25 @@ Typically Zephyr has the code to bring A55 up. It can though integrate some, eg.
 
 `FVP` is `FVP_Base_RevC-2xAEMvA`
 
+### Fast Model FVP (Fixed-Virtual-Platform)
+
+* They utilize `Programmer’s View` (PV) models of processors and devices
+* These are **equivalent** to what a programmer would see using the hardware
+* you can use the `PV` models for confirming software functionality, but you must not rely on the accuracy of `cycle counts`, `bus traffic`, `execution timing`
+
+Eg. re-ordering and buffering of memory accesses, out-of-order execution, speculative prefetch and drain-buffers can cause timing differences. They are not modeled, since they are not visible to the programmer.
+
+`Fast Models` can:
+* Accurately model instructions
+* Correctly execute architecturally-correct code
+
+`Fast Models` cannot:
+* Model timing sensitive behavior, real HW can retire instruction if speculation was unsuccessful
+* Model bus traffic, do not support bus contention, QoS
+* As a result you cannot measure software performance
+
+Bootom line: ☝ architecturally correct software **cannot tell between running on hardware and running on the model**.
+
 ```
 $ ./run_hello_fvp_cortex-a.sh
 [0/1] cd /home/xxbykowm/zephyrproject/zephyr/build && /home/xxbykowm/Downloads/Base_RevC_AEM_Fast_Models_11.26/Base_RevC_AEMvA_pkg/models/Linux64_GCC-9.3/FVP_Base_RevC-2xAEMvA -C bp.secure_memory=0 -C cluster0.NUM_CORES=1 -C bp.refcounte
