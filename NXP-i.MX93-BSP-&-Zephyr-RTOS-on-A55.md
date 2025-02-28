@@ -15,3 +15,5 @@ BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u
 If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 
 ![image](https://github.com/user-attachments/assets/36eec0fe-dc13-4055-927f-1488fedb9879)
+
+### But we want RTOS on A55
