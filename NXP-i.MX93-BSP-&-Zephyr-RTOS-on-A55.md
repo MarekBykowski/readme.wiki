@@ -40,6 +40,10 @@ $ pwd
 ../sources/meta-imx/meta-imx-bsp/recipes-fsl/mcore-demos/imx-m33-demos_2.16.000.bb
 ```
 
+SRC_URI="https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bin;fsl-eula=true;name=imx93"
+
+Click here https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bin
+
 ### But we want RTOS on A55
 
 All the boot-up is done in Zephyr. It doesn't use typically any external BSP component.
