@@ -49,3 +49,5 @@ Click here https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bi
 Typically Zephyr doesn't use any BSP components from above to boot A55. It brnngs the CPU by itself.
 
 ![image](https://github.com/user-attachments/assets/46c06187-4103-4178-a925-7aa449de3ec7)
+
+## Run Zephyr on FVP 
