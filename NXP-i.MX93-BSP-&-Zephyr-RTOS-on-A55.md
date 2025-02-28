@@ -44,7 +44,7 @@ SRC_URI="https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bin;
 
 Click here https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bin
 
-#### RTOS on A55 in i.XM93
+## RTOS on A55 in i.XM93
 
 All the boot-up flow is done in Zephyr. It doesn't use typically any external BSP component.
 
