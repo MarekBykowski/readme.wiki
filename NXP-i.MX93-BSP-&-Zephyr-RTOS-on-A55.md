@@ -7,3 +7,9 @@
 Cortex-A55 is ARMv8.2-A
 
 ### BSP
+
+Typical boot sequence for Cortex-A55
+
+BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel
+
+![image](https://github.com/user-attachments/assets/8a79d6da-e0f9-42da-845d-81e5696599f1)
