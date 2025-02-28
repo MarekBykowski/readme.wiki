@@ -17,3 +17,5 @@ If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 ![image](https://github.com/user-attachments/assets/36eec0fe-dc13-4055-927f-1488fedb9879)
 
 ### But we want RTOS on A55
+
+![image](https://github.com/user-attachments/assets/46c06187-4103-4178-a925-7aa449de3ec7)
