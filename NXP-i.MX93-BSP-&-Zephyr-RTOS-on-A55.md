@@ -13,3 +13,5 @@ Typical boot sequence for Cortex-A55
 BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel
 
 ![image](https://github.com/user-attachments/assets/afecc454-7ea7-4365-ba28-9c990093a614)
+
+![image](https://github.com/user-attachments/assets/36eec0fe-dc13-4055-927f-1488fedb9879)
