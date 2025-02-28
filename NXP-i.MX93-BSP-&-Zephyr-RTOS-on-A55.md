@@ -22,7 +22,7 @@ DISTRO=fsl-imx-xwayland MACHINE=imx93evk-lpddr4-evk source imx-setup-release.sh 
 
 ### Typical boot sequence for Cortex-A55
 
-BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel -> rootfs
+`BL0` (`BootROM`) –> `BL1` (`SPL u-boot`) –> `BL31` ( from `arm-trusted-firmware`) –> `BL33` (`u-boot`) –> `Linux kernel` -> `rootfs`
 
 If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 
@@ -46,7 +46,7 @@ Click here https://www.nxp.com/lgfiles/NMG/MAD/YOCTO//imx93-m33-demo-2.16.000.bi
 
 ## RTOS on A55 in i.XM93 on Zephyr example
 
-Typically Zephyr doesn't use any BSP components from above to boot A55. It brnngs the CPU by itself.
+Typically Zephyr has the code to bring A55 up. It can though integrate some, eg. `bl31`.
 
 ![image](https://github.com/user-attachments/assets/46c06187-4103-4178-a925-7aa449de3ec7)
 
