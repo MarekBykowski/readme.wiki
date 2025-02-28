@@ -18,4 +18,6 @@ If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 
 ### But we want RTOS on A55
 
+All the boot-up is done in Zephyr. It doesn't use typically any external BSP component.
+
 ![image](https://github.com/user-attachments/assets/46c06187-4103-4178-a925-7aa449de3ec7)
