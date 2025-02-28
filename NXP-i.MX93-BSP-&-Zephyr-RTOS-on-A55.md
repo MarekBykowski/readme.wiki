@@ -20,14 +20,25 @@ DISTRO=fsl-imx-xwayland MACHINE=imx93evk-lpddr4-evk source imx-setup-release.sh 
 
 ![image](https://github.com/user-attachments/assets/27034247-5abe-43d7-81f6-695db7584d7f)
 
+### Typical boot sequence for Cortex-A55
 
-### Cortex-A55
-
-Typical boot sequence: BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel -> rootfs
+BL0 (BootROM) –> BL1 (SPL u-boot) –> BL31 (arm-trusted-firmware) –> BL33(u-boot) –> Linux kernel -> rootfs
 
 If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 
 ![image](https://github.com/user-attachments/assets/36eec0fe-dc13-4055-927f-1488fedb9879)
+
+### Image for Cortex-M33
+
+Image for Cortex-M33 is taken as binary 
+
+```
+$ pwd
+/yocto/yocto-team/mbykowsx/imx-yocto-bsp/build_imx93evk
+[mbykowsx@GNR-JF04-5350 build_imx93evk]$ find ../sources/ -name "*imx-m33-demos*"
+../sources/meta-freescale/recipes-fsl/mcore-demos/imx-m33-demos_2.16.000.bb
+../sources/meta-imx/meta-imx-bsp/recipes-fsl/mcore-demos/imx-m33-demos_2.16.000.bb
+```
 
 ### But we want RTOS on A55
 
