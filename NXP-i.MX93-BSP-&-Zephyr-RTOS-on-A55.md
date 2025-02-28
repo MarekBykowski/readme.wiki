@@ -70,3 +70,7 @@ thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 thread_a: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 thread_b: Hello World from cpu 0 on fvp_base_revc_2xaemv8a!
 ```
+
+## Debug Zephyr on A55 with arm ds
+
+![image](https://github.com/user-attachments/assets/5707e46a-1a0a-4ec1-910b-32b41936dbc1)
