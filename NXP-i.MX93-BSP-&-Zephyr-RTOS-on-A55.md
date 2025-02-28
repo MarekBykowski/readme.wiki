@@ -16,7 +16,7 @@ If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 
 ![image](https://github.com/user-attachments/assets/36eec0fe-dc13-4055-927f-1488fedb9879)
 
-### i.xm supports Yocto building
+### i.XM supports Yocto building
 
 ```
 git clone https://gerrit.googlesource.com/git-repo
@@ -26,7 +26,8 @@ git clone https://gerrit.googlesource.com/git-repo
 DISTRO=fsl-imx-xwayland MACHINE=imx93evk-lpddr4-evk source imx-setup-release.sh -b build_imx93evk
 ```
 
-```
+![image](https://github.com/user-attachments/assets/27034247-5abe-43d7-81f6-695db7584d7f)
+
 
 ### But we want RTOS on A55
 
