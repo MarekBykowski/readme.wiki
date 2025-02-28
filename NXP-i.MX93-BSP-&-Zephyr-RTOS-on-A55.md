@@ -30,7 +30,7 @@ If Trusted Zone than there is OPTEE-OS and Trusted Apps.
 
 ### Image for Cortex-M33
 
-Image for Cortex-M33 is taken as binary 
+Image for Cortex-M33 is built but Yocto but it is taken as binary 
 
 ```
 $ pwd
