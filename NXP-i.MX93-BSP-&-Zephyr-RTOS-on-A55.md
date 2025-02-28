@@ -4,4 +4,6 @@
 
 ![image](https://github.com/user-attachments/assets/09902daf-83f1-4039-99d0-f8b5ed123ecc)
 
-###
+Cortex-A55 is ARMv8.2-A
+
+### BSP
