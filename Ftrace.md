@@ -5,3 +5,31 @@
 # echo function > current_tracer
 # cat trace
 ```
+
+### Stack trace
+
+#### Genuine
+
+https://jasoncc.github.io/kernel/ftrace-stack-tracer.html
+
+
+The stack tracer is built form the function tracer infrastructure. It does not uses the Ftrace ring buffer, but it does use the function tracer to hook into every function call.
+
+```
+echo 1 > /proc/sys/kernel/stack_tracer_enabled
+```
+
+#### With `trace-cmd` wrapper
+
+```
+root@fvp-base:~# trace-cmd stack --help
+
+trace-cmd version 3.1.5 (18233e4c32857cb7ddd4960beeec8360ed834fc5+)
+
+usage:
+ trace-cmd stack [--start][--stop][--reset]
+          --start  enable the stack tracer
+          --stop   disable the stack tracer
+          --reset  reset the maximum stack found
+          --verbose 'level' Set the desired log level
+```
