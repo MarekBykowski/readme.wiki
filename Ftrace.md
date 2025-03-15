@@ -19,6 +19,13 @@ The stack tracer is built form the function tracer infrastructure. It does not u
 echo 1 > /proc/sys/kernel/stack_tracer_enabled
 ```
 
+See the max size used through the run
+```
+# cat /sys/kernel/debug/tracing/stack_max_size
+3848
+```
+
+
 #### With `trace-cmd` wrapper
 
 ```
