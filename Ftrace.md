@@ -6,6 +6,19 @@
 # cat trace
 ```
 
+### trace-cmd
+
+List available tracers
+```
+$ trace-cmd list -t
+blk function_graph function nop
+``` 
+
+Enable one from the list, eg. `function` tracer 
+```
+trace-cmd start -p function
+```
+
 ### Stack trace
 
 #### Genuine
@@ -40,3 +53,5 @@ usage:
           --reset  reset the maximum stack found
           --verbose 'level' Set the desired log level
 ```
+
+
