@@ -19,6 +19,13 @@ Enable one from the list, eg. `function` tracer
 trace-cmd start -p function
 ```
 
+Show only 50 lines of the trace output, then `stop` and `clear`
+```
+trace-cmd show | head -n 50
+trace-cmd stop
+trace-cmd clear
+```
+
 ### Stack trace
 
 #### Genuine
