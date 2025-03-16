@@ -42,6 +42,23 @@ trace-cmd stop
 trace-cmd clear
 ```
 
+#### Trace specific function
+
+Show all available functions to trace
+```
+trace-cmd list -f
+```
+
+Show starting `ext4_`
+```
+trace-cmd list -f | grep ^ext4_
+```
+
+Trace all `ext4_` and play back
+```
+trace-cmd record -l ext4_* -p function_graph
+trace-cmd report | head -20
+```
 
 ### Stack trace
 
