@@ -26,6 +26,23 @@ trace-cmd stop
 trace-cmd clear
 ```
 
+Pick another `tracer`, `function_graph`
+```
+trace-cmd start -p function_graph
+trace-cmd show | head -n 50
+trace-cmd stop
+trace-cmd clear
+```
+
+If you want to see more depth
+```
+trace-cmd start -p function_graph --max-graph-depth 5
+trace-cmd show | head -n 50
+trace-cmd stop
+trace-cmd clear
+```
+
+
 ### Stack trace
 
 #### Genuine
