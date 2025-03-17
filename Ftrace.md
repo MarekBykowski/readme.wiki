@@ -62,10 +62,9 @@ trace-cmd report | head -20
 
 ### Stack trace
 
-#### Genuine
+#### Raw aka use files in `/sys/kernel/debug/tracing`
 
 https://jasoncc.github.io/kernel/ftrace-stack-tracer.html
-
 
 The stack tracer is built form the function tracer infrastructure. It does not uses the Ftrace ring buffer, but it does use the function tracer to hook into every function call.
 
@@ -73,12 +72,16 @@ The stack tracer is built form the function tracer infrastructure. It does not u
 echo 1 > /proc/sys/kernel/stack_tracer_enabled
 ```
 
+See the stack back trace of the largest stack that was encountered when the stack tracer is activated
+```
+cat /sys/kernel/debug/tracing/stack_trace
+```
+
 See the max size used through the run
 ```
 # cat /sys/kernel/debug/tracing/stack_max_size
 3848
 ```
-
 
 #### With `trace-cmd` wrapper
 
