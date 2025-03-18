@@ -8,6 +8,31 @@
 
 ## Perf
 
+```
+root@fvp-base:~# perf stat wget http://downloads.yoctoproject.org/mirror/sources/linux-2.6.19.2.tar.bz2
+Connecting to downloads.yoctoproject.org (37.27.135.249:80)
+saving to 'linux-2.6.19.2.tar.bz2'
+linux-2.6.19.2.tar.b 100% |***************************************************************************************| 40.7M  0:00:00 ETA
+'linux-2.6.19.2.tar.bz2' saved
+
+ Performance counter stats for 'wget http://downloads.yoctoproject.org/mirror/sources/linux-2.6.19.2.tar.bz2':
+
+           1400.08 msec task-clock                       #    0.202 CPUs utilized             
+               221      context-switches                 #  157.848 /sec                      
+                 0      cpu-migrations                   #    0.000 /sec                      
+                80      page-faults                      #   57.140 /sec                      
+         138323644      cycles                           #    0.099 GHz                       
+         138323644      instructions                     #    1.00  insn per cycle            
+          13721653      branches                         #    9.801 M/sec                     
+                 0      branch-misses                                                         
+
+       6.934882790 seconds time elapsed
+
+       0.035931000 seconds user
+       1.373390000 seconds sys
+```
+
+
 ## Ftrace
 
 ### trace-cmd
