@@ -6,6 +6,10 @@
 # cat trace
 ```
 
+## Perf
+
+## Ftrace
+
 ### trace-cmd
 
 List available tracers
