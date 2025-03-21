@@ -14,5 +14,7 @@ To list processes from a certain user, press ‘u’ when top is running
 ```
 
 ```
-press ‘t’ and ‘m’ to change the style of the CPU and memory
+Press ‘t’ and ‘m’ to change the style of the CPU and memory
 ```
+
+Press `F` to change the Fields Management screen, eg. column1 -> cpu, column2 -> mem, then press `V`
