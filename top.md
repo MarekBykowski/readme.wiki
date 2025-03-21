@@ -6,8 +6,8 @@ Sorting:
 
 `V` to see the child-parent hierarchy of processes  
 
-To list processes from a certain user, press `u` and type user name
+`u` to list processes from a certain user, then type user name
 
-Press multiple times `t` then multiple ‘m’ to change the style of the CPU and memory  
+Multiple times `t` then multiple times ‘m’ to change the style of the CPU and memory  
 
-`F` to change the Fields Management screen, eg. column1 -> cpu, column2 -> mem, then press `V`
+`F` to change the Fields Management screen, eg. column1 -> cpu, column2 -> mem, then press `V` to see their usage
