@@ -8,3 +8,7 @@
 ```
 ‘V’ to see the child-parent hierarchy of processes
 ```
+
+```
+To list processes from a certain user, press ‘u’ when top is running
+```
