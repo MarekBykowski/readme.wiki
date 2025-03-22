@@ -23,7 +23,10 @@ while [[ : ]]; do
                 -r | --run) RUN=true; shift ;;        
                 --) shift; break ;;                   
         esac                                          
-done                                                  
+done   
 
+[[ $BUILD == true ]] && echo BUILD is true   
+[[ $RUN == true ]] && echo RUN is true       
+                                             
 echo "Remaining arguments: $@"
 ```
