@@ -91,11 +91,10 @@ trace-cmd report | head -20
 
 ### Stack trace
 
-#### Raw aka use files in `/sys/kernel/debug/tracing`
-
-https://jasoncc.github.io/kernel/ftrace-stack-tracer.html
+#### Using `/sys/kernel/debug/tracing`
 
 The stack tracer is built form the function tracer infrastructure. It does not uses the Ftrace ring buffer, but it does use the function tracer to hook into every function call.
+
 
 ```
 echo 1 > /proc/sys/kernel/stack_tracer_enabled
