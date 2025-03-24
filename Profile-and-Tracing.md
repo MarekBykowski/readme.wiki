@@ -27,7 +27,7 @@ linux-2.6.19.2.tar.b 100% |*****************************************************
 
 ## Ftrace
 
-`ftrace` essentially refers to everything included in the /sys/kernel/debug/tracing directory of the mounted debugfs filesystem
+`ftrace` essentially refers to everything included in the `/sys/kernel/debug/tracing` directory of the mounted debugfs filesystem
 
 ```
 # mount -t debugfs nodev /sys/kernel/debug
