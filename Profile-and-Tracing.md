@@ -55,7 +55,7 @@ trace-cmd stop
 trace-cmd clear
 ```
 
-Pick another `tracer`, `function_graph`
+Pick another `tracer `function_graph`
 ```
 trace-cmd start -p function_graph
 trace-cmd show | head -n 50
