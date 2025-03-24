@@ -39,6 +39,8 @@ linux-2.6.19.2.tar.b 100% |*****************************************************
 
 ### trace-cmd
 
+`trace-cmd` is an extensive command-line “wrapper” interface that hides the details of all the individual files in `/sys/kernel/debug/tracing`.
+
 List available tracers
 ```
 $ trace-cmd list -t
