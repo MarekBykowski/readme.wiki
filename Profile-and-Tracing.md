@@ -1,11 +1,3 @@
-```
-# mount -t debugfs nodev /sys/kernel/debug
-# cd /sys/kernel/debug/tracing
-# echo <pid-of-berserk-task> > set_ftrace_pid
-# echo function > current_tracer
-# cat trace
-```
-
 ## Perf
 
 ```
@@ -34,6 +26,16 @@ linux-2.6.19.2.tar.b 100% |*****************************************************
 
 
 ## Ftrace
+
+`ftrace` essentially refers to everything included in the /sys/kernel/debug/tracing directory of the mounted debugfs filesystem
+
+```
+# mount -t debugfs nodev /sys/kernel/debug
+# cd /sys/kernel/debug/tracing
+# echo <pid-of-berserk-task> > set_ftrace_pid
+# echo function > current_tracer
+# cat trace
+```
 
 ### trace-cmd
 
