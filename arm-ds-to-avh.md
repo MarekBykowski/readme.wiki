@@ -39,3 +39,20 @@ The Release notes for the product can be found here: file:///opt/arm/development
 ```
 
 But configs/license settings go to `/home/xxbykowm/.arm/`
+
+
+### arm ds can connect to iris server
+
+```
+xxbykowm@ubuntu:~/arm-aem-sim-scarthgap/poky/arm-aem-build$ /home/xxbykowm/arm-aem-sim-scarthgap/poky/arm-aem-build/tmp/sysroots-components/x86_64/fvp-base-a-aem-native/usr/bin/FVP_Base_RevC-2xAEMvA --help
+Usage: FVP_Base_RevC-2xAEMvA [OPTION]... [APPLICATION]...
+                                                                                                                      
+-L, --cadi-log                 log all CADI calls into an XML logfile
+-S, --cadi-server              start CADI server allowing debuggers to connect to targets in the simulation
+-I, --iris-server              Start Iris server allowing debuggers to connect to targets in the simulation
+-i, --iris-log                 Iris log level (may be specified multiple times), example: -ii for level 2
+-A, --iris-allow-remote        Allow remote connections from other machine to Iris server (default: disabled)
+    --iris-connect CONSPEC     Start Iris server according to connection specification CONSPEC. Use "--iris-connect help" to get a list of supported connection types. --iris-server, --iris-allow-remote, --iris-port and --iris-port-range
+are ignored when using --iris-connect. Please use "--iris-connect tcpserver,allowRemote,port=X,endport=Y" to set these connection parameters.
+    --cpulimit N               number of host active CPU seconds for the simulation to run, excluding simulation startup and shutdown.
+```
