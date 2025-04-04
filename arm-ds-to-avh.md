@@ -1,4 +1,10 @@
-### Install arm ds
+## Install arm ds
+
+### arm ds license
+
+https://developer.arm.com/support/licensing/user-based
+
+### arm ds Linux installation
 
 Try removing the previou sinstallations.
 
