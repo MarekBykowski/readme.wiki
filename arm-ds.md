@@ -69,4 +69,10 @@ are ignored when using --iris-connect. Please use "--iris-connect tcpserver,allo
 
 ### Connect arm ds to the Model
 
+While configuring connection
+
 ![image](https://github.com/user-attachments/assets/8780f556-74ad-4667-aaaa-383f3a96b41c)
+
+After connection to the `Model`
+
+![image](https://github.com/user-attachments/assets/9d125751-1f46-47ed-bd9d-0433bec6daf1)
