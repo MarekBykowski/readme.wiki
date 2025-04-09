@@ -47,7 +47,9 @@ The Release notes for the product can be found here: file:///opt/arm/development
 But configs/license settings go to `/home/xxbykowm/.arm/`
 
 
-### arm ds can connect to iris server
+### arm ds connection to IRIS server
+
+Example for fvp aem `FVP_Base_RevC-2xAEMvA`. Start the model with the `IRIS`
 
 ```
 xxbykowm@ubuntu:~/arm-aem-sim-scarthgap/poky/arm-aem-build$ /home/xxbykowm/arm-aem-sim-scarthgap/poky/arm-aem-build/tmp/sysroots-components/x86_64/fvp-base-a-aem-native/usr/bin/FVP_Base_RevC-2xAEMvA --help
