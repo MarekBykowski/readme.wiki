@@ -79,8 +79,6 @@ While configuring connection
 
 ![image](https://github.com/user-attachments/assets/35f5795e-8210-4681-b3db-0d05e476cd96)
 
--> 
-
-After connection to the `Model`
+-> `Finish and Connect to the Model  (see below)`
 
 ![image](https://github.com/user-attachments/assets/9d125751-1f46-47ed-bd9d-0433bec6daf1)
