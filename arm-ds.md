@@ -71,7 +71,7 @@ are ignored when using --iris-connect. Please use "--iris-connect tcpserver,allo
 
 While configuring connection
 
-`Debug Control` -> `New Debug Connection` -> `Model Connection` -> 
+`Debug Control` -> `New Debug Connection` -> `Model Connection` -> `Debug Connection Name: <your name>` ->
 
 ![image](https://github.com/user-attachments/assets/8780f556-74ad-4667-aaaa-383f3a96b41c)
 
