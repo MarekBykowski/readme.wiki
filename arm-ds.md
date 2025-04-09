@@ -64,3 +64,5 @@ Usage: FVP_Base_RevC-2xAEMvA [OPTION]... [APPLICATION]...
 are ignored when using --iris-connect. Please use "--iris-connect tcpserver,allowRemote,port=X,endport=Y" to set these connection parameters.
     --cpulimit N               number of host active CPU seconds for the simulation to run, excluding simulation startup and shutdown.
 ```
+
+![image](https://github.com/user-attachments/assets/8780f556-74ad-4667-aaaa-383f3a96b41c)
