@@ -71,15 +71,15 @@ are ignored when using --iris-connect. Please use "--iris-connect tcpserver,allo
 
 While configuring connection
 
-`Debug Control` -> `New Debug Connection` -> `Model Connection` -> `Debug Connection Name: <your name>` -> `Add a new model` -> `_then seeing the below, select iris_`  
+`Debug Control` -> `New Debug Connection` -> `Model Connection` -> `Debug Connection Name: <your name>` -> `Add a new model` -> `Select IRIS (see below)`  
 
 ![image](https://github.com/user-attachments/assets/8780f556-74ad-4667-aaaa-383f3a96b41c)
 
 -> `Connect to model running on either local or remote host` -> `Set IP and Port (see below)`  
 
-
 ![image](https://github.com/user-attachments/assets/35f5795e-8210-4681-b3db-0d05e476cd96)
 
+-> 
 
 After connection to the `Model`
 
