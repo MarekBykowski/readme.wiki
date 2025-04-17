@@ -117,4 +117,4 @@ https://github.com/nxp-imx
 
 ## Take-out for Cortex-M33 in i.XM system
 
-`Yocto` enables building and integration for all the SW for `i.mx` from source but `mcore` which it takes as a binary. The `mcore` image is built outside.
+`Yocto` enables building and integration for all the SW for `i.mx` from source but `mcore` is taken as a binary, that is the `mcore` image is built outside.
