@@ -7,3 +7,6 @@ Is not permitted to implement features from Armv8.4-A and later extensions
 ```
 
 https://www.vlsiguru.com/arm-architecture-training/
+
+The PC can be read using:  
+ADR Xd, .
