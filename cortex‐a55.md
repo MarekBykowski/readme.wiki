@@ -10,3 +10,8 @@ https://www.vlsiguru.com/arm-architecture-training/
 
 The PC can be read using:  
 ADR Xd, .
+
+https://arm.fuseuniversal.com/
+
+https://thinkingeek.com/categories/aarch64/
+
