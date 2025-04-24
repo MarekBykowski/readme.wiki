@@ -10,6 +10,7 @@
 We may have a few docker images:
 
 1. `Docker image` with yocto for building artifacts (SW stack)
+  * we will build SW stack there for imx93
   * docker with yocto is "large", typically 50G
   * will we have arm ds licenses for each user?
 
