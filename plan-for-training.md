@@ -1,7 +1,7 @@
 ### Labs
 
 Docker image is cheap, typically you create one per task and then delete:
-  * it can be downloaded on any OS (Linux, Windows, Mac), best to have it on Linux 
+  * it can be downloaded on any OS (Linux, Windows, Mac), best to have it on Linux OS, never worked with Docker on Windows
   * docker image can be hosted/versioned on the docker hub (like git repos on github)
 
 We may have a few docker images:
