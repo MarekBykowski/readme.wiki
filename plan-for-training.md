@@ -9,11 +9,11 @@
 
 We may have a few docker images:
 
-1. Docker image containing yocto for building
+1. `Docker image` with yocto for building artifacts (SW stack)
   * docker with yocto is "large", typically 50G
   * will we have arm ds licenses for each user?
 
-2. Docker image with the labs containing arm ds
-  * could be the same image
+2. `Docker image` with the labs, arm ds
+  * or it could be the one large composite image
 
-We need a (Ubuntu Linux) server to host the docker images.
+Will we have a Linux sever to run the labs?
