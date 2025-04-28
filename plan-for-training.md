@@ -36,6 +36,7 @@ Thwn you can skip and then skip
 ![image](https://github.com/user-attachments/assets/ed1ba4df-b544-4af0-8cdf-1f6ea7a81d93)
 
 
+![image](https://github.com/user-attachments/assets/d0ef68da-2396-4ea7-afb8-8beca6e6e717)
 
 
 
