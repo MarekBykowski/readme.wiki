@@ -33,6 +33,8 @@ https://docs.docker.com/desktop/setup/install/windows-install/#install-docker-de
 Thwn you can skip and then skip    
 ![image](https://github.com/user-attachments/assets/a282c079-d115-4372-9229-67c0307e99d8)
 ![image](https://github.com/user-attachments/assets/6ac351f9-28dd-451a-a921-39c32788b79d)
+![image](https://github.com/user-attachments/assets/ed1ba4df-b544-4af0-8cdf-1f6ea7a81d93)
+
 
 
 
