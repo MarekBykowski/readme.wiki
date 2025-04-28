@@ -18,3 +18,9 @@ We may have a few docker images:
   * or it could be the one large composite image
 
 Will we have a Linux sever to run the labs?
+
+###
+
+Docker Desktop installation under Windows
+
+![image](https://github.com/user-attachments/assets/a9bc29ec-74b9-4667-bb03-bbe6a5108aaa)
