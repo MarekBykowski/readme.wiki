@@ -30,6 +30,8 @@ https://docs.docker.com/desktop/setup/install/windows-install/#install-docker-de
 ![image](https://github.com/user-attachments/assets/38acd1c0-14bd-47ae-b9c7-93977d2bdcba)
 ![image](https://github.com/user-attachments/assets/0da60c31-9f47-4d69-81cb-bfd4aea3a454)
 ![image](https://github.com/user-attachments/assets/39f5002d-010c-4c19-812a-5a2e7ea7ac48)
+skip  
+![image](https://github.com/user-attachments/assets/24e0216d-9f98-4ddd-84c9-290dbb448d30)
 
 
 
