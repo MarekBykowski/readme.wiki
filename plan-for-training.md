@@ -26,5 +26,6 @@ Will we have a Linux sever to run the labs?
 https://docs.docker.com/desktop/setup/install/windows-install/  
 https://docs.docker.com/desktop/setup/install/windows-install/#install-docker-desktop-on-windows
 
+![image](https://github.com/user-attachments/assets/2d572a41-f88b-4029-9142-48bb93be7b1c)
 
 ![image](https://github.com/user-attachments/assets/a9bc29ec-74b9-4667-bb03-bbe6a5108aaa)
