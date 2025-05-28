@@ -10,8 +10,13 @@ Cortex-A55 is ARMv8.2-A
 
 ### i.XM supports Yocto building
 
+Install `repo` tool
 ```
 git clone https://gerrit.googlesource.com/git-repo
+```
+
+Clone manifest using the `repo` tool
+```
 ./git-repo/repo init -u https://github.com/nxp-imx/imx-manifest -b imx-linux-scarthgap -m imx-6.6.52-2.2.0.xml
 ./git-repo/repo sync
 
