@@ -27,6 +27,10 @@ DISTRO=fsl-imx-xwayland MACHINE=imx93evk source imx-setup-release.sh -b build
 
 ![image](https://github.com/user-attachments/assets/27034247-5abe-43d7-81f6-695db7584d7f)
 
+### You can test/run it on AVH
+
+https://app.avh.corellium.com/login
+
 ### Typical boot sequence for Cortex-A55
 
 `BL0` (`BootROM`) –> `BL1` (`SPL u-boot`) –> `BL31` ( from `arm-trusted-firmware`) –> `BL33` (`u-boot`) –> `Linux kernel` -> `rootfs`
