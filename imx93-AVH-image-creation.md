@@ -15,11 +15,15 @@ unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 
 #### Use `losetup` to replace the artifacts
 
-The zip contains `nand`. It is storage containing the artifacts to replace
-> `losetup` is a tool for creating and managing loopback devices  
->   losetup -P /dev/<loop device> /path/to/your/img  
->   mount /dev/<loop device><partitionX> /dir_partitionX  
->   mount /dev/<loop device><partitionY> /dir_partitionY  
+The zip contains `nand`. It is storage containing the artifacts to replace. `losetup` is a tool for creating and managing loopback devices. You typically work cycle as  
+```
+losetup -P /dev/<loop device> /path/to/your/img  
+mount /dev/<loop device><partitionX> <dir_partitionX>
+<modify here>
+umount /dev/<loop device><partitionX>
+rm -rf <dir_partitionX>    
+losetup -d /dev/<loop device>
+```
 
 #### Mount the boot partion
 ```
