@@ -48,6 +48,9 @@ losetup -d <loop device from step #1>
 ```
                                                                                
 #### Create the Info plist that describes the model image
+
+...
+
 #### Zip image and its ready for use
 ```
 zip -r <file.zip> Info.plist nand devicetree kernel
