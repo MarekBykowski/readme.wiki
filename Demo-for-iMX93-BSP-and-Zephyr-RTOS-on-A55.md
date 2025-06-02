@@ -27,9 +27,12 @@ DISTRO=fsl-imx-xwayland MACHINE=imx93evk source imx-setup-release.sh -b build
 
 ![image](https://github.com/user-attachments/assets/27034247-5abe-43d7-81f6-695db7584d7f)
 
-### You can test/run it on AVH
+### You can test-run it on AVH
 
-https://app.avh.corellium.com/login
+Login to Corellium: https://app.avh.corellium.com/login  
+[[imx93 AVH image creation]]
+
+
 
 ### Typical boot sequence for Cortex-A55
 
