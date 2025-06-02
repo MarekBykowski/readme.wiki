@@ -26,32 +26,23 @@ rm -rf <dir_partitionX>
 losetup -d /dev/<loop device>
 ```
 
-#### Mount the boot partion
+#### Mount the boot and rootfs partions
 ```
-LO="$(losetup -f)"                                                             
-mkdir boot                                                                     
-losetup -P "${LO}" nand                                                        
-mount "${LO}p1" boot                                                           
-                  
-#### Mount the rootfs partition
+LO="$(losetup -f)"
+losetup -P "${LO}" nand
+mkdir boot; mount "${LO}p1" boot
+mkdir rootfs; mount "${LO}p2" rootfs
 ```
-mkdir rootfs
-mount "${LO}p2" rootfs
-```
-```
-echo "cp <dtb> devicetree"                                                     
-echo "Not needed for imx: zcat <kernel.img> > kernel"                          
 
-echo "run any changes to rootfs"                                               
-                                                                               
-cat << 'EOF'                                                                   
-# List all loop devices                                                        
-sudo losetup -l                                                                
-mount                                                                          
-sudo umount <mountpoitns>                                                      
-sudo rm -rf <dirs>                                                             
+#### Replace what ever you want
+#### Umount the remove the loop device
+```
+losetup -l
+mount
+umount boot; 
+sudo rm -rf <dirs>
 sudo losetup -d <loop device>                                                  
-EOF                                                                            
+```
                                                                                
 # create the Info plist that describes the model image                         
                                                                                
