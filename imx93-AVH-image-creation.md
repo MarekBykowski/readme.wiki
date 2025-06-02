@@ -1,4 +1,4 @@
-The way I managed to use my image was to uncompress, replace and compress back. Probably Yocto WIC can do it auto but had no time to investigate into it.
+The way I managed to boot my image with AVH was to uncompress, replace and compress back. Probably Yocto WIC can do it auto but had no time to investigate into it.
 
 * Download image from correlium. The Image I have at the time of this write-up is `imx-image-full-imx93evk-5.15.52-2.1.0.zip`                                                           
 
@@ -11,7 +11,7 @@ unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 ```
        
 
-* The `nand` within the image has to partitions. Use `losetup` 
+* The `nand` within the image is partitioned. Use `losetup` 
 > losetup is a tool for creating and managing loopback devices
 >   losetup -P /dev/<loop device> /path/to/your/img
 >   mount /dev/<loop device><partitionX> /dir_partitionX
