@@ -1,6 +1,6 @@
 The way I managed to boot my image with AVH was to uncompress, replace and compress back. Probably Yocto WIC can do it auto but had no time to investigate into it.
 
-### Download image from correlium
+### Download an image from `Correlium`
 
 The Image I have at the time of this write-up is `imx-image-full-imx93evk-5.15.52-2.1.0.zip`                                                           
 
@@ -13,23 +13,28 @@ unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 ```
        
 
-### The `nand` within the image is partitioned. Use `losetup` 
+### The zip contains `nand`. It is the storage you're to tinker in. Use `losetup` 
 > losetup is a tool for creating and managing loopback devices  
 >   losetup -P /dev/<loop device> /path/to/your/img  
 >   mount /dev/<loop device><partitionX> /dir_partitionX  
 >   mount /dev/<loop device><partitionY> /dir_partitionY  
 
-* Mount the firmware image and extract the kernel and device tree
-
+### Mount the boot partion
+```
 LO="$(losetup -f)"                                                             
 mkdir boot                                                                     
 losetup -P "${LO}" nand                                                        
 mount "${LO}p1" boot                                                           
+                  
+### Mount the rootfs partition
+```
+mkdir rootfs
+mount "${LO}p2" rootfs
+```
+```
 echo "cp <dtb> devicetree"                                                     
 echo "Not needed for imx: zcat <kernel.img> > kernel"                          
-                                                                               
-mkdir rootfs                                                                   
-mount "${LO}p2" rootfs                                                         
+
 echo "run any changes to rootfs"                                               
                                                                                
 cat << 'EOF'                                                                   
