@@ -4,10 +4,11 @@ The way I managed to use my image was to uncompress, replace and compress back. 
 
 ```
 <create dir>
-[ -d pi ] || mkdir imx93                                                       
-cd imx93; rm -rf *                                                             
-cp ../imx-image-full-imx93evk-5.15.52-2.1.0.zip .                              
-unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip                                
+[ -d pi ] || mkdir imx93
+cd imx93; rm -rf *
+cp ../imx-image-full-imx93evk-5.15.52-2.1.0.zip .
+unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
+```
        
 
 * The `nand` within the image has to partitions. Use `losetup` 
