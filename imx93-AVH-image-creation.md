@@ -34,17 +34,22 @@ mkdir rootfs; mount "${LO}p2" rootfs
 ```
 
 #### Replace what ever you want
-#### Umount the remove the loop device
+
+...
+
+#### Umount and remove the loop device
 ```
+# find where is your device
 losetup -l
-mount
-umount boot; 
-sudo rm -rf <dirs>
-sudo losetup -d <loop device>                                                  
+mount #to know what to umount
+umount boot; umount rootfs
+rm -rf boot rootfs
+losetup -d <loop device from step #1>
 ```
                                                                                
-# create the Info plist that describes the model image                         
-                                                                               
-# zip image and its ready for use                                              
-zip -r ../rpi4b-11.2-desktop.zip Info.plist nand devicetree kernel ramdisk.img 
+#### Create the Info plist that describes the model image
+#### Zip image and its ready for use
+```
+zip -r <file.zip> Info.plist nand devicetree kernel
+```
 
