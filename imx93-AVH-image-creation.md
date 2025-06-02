@@ -17,7 +17,8 @@ unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 
 The zip contains `nand`. It is storage containing the artifacts to replace. `losetup` is a tool for creating and managing loopback devices. You typically work cycle as  
 ```
-losetup -P /dev/<loop device> /path/to/your/img  
+losetup -P /dev/<loop device> /path/to/your/img
+mkdir <dir_partitionX>
 mount /dev/<loop device><partitionX> <dir_partitionX>
 <modify here>
 umount /dev/<loop device><partitionX>
