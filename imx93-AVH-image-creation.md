@@ -15,8 +15,8 @@ unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 
 #### Use `losetup` to replace the artifacts
 
-The zip contains `nand`. It is storage containing the artifacts. Use `losetup` to manipulate
-> losetup is a tool for creating and managing loopback devices  
+The zip contains `nand`. It is storage containing the artifacts to replace
+> `losetup` is a tool for creating and managing loopback devices  
 >   losetup -P /dev/<loop device> /path/to/your/img  
 >   mount /dev/<loop device><partitionX> /dir_partitionX  
 >   mount /dev/<loop device><partitionY> /dir_partitionY  
