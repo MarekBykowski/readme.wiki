@@ -2,7 +2,7 @@ The way I managed to boot my image with AVH was to uncompress, replace and compr
 
 #### Download an image from `Correlium`
 
-The Image I have at the time of this write-up is `imx-image-full-imx93evk-5.15.52-2.1.0.zip`                                                           
+The Image I have at the time of the write-up is `imx-image-full-imx93evk-5.15.52-2.1.0.zip`                                                           
 
 ```
 <create dir>
@@ -13,7 +13,9 @@ unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 ```
        
 
-#### The zip contains `nand`. It is the storage you're to tinker in. Use `losetup` 
+#### Use `losetup` to replace the artifacts
+
+The zip contains `nand`. It is storage containing the artifacts. Use `losetup` to manipulate
 > losetup is a tool for creating and managing loopback devices  
 >   losetup -P /dev/<loop device> /path/to/your/img  
 >   mount /dev/<loop device><partitionX> /dir_partitionX  
