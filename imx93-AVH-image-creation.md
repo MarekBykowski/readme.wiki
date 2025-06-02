@@ -5,13 +5,12 @@ The way I managed to boot my image with AVH was to uncompress, replace and compr
 The Image I have at the time of the write-up is `imx-image-full-imx93evk-5.15.52-2.1.0.zip`                                                           
 
 ```
-<create dir>
+mkdir -p $HOME/imx93-components; cd !$
 [ -d pi ] || mkdir imx93
 cd imx93; rm -rf *
 cp ../imx-image-full-imx93evk-5.15.52-2.1.0.zip .
 unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 ```
-       
 
 #### Use `losetup` to replace the artifacts
 
