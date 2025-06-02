@@ -1,6 +1,6 @@
 The way I managed to boot my image with AVH was to uncompress, replace and compress back. Probably Yocto WIC can do it auto but had no time to investigate into it.
 
-* Download image from correlium. The Image I have at the time of this write-up is `imx-image-full-imx93evk-5.15.52-2.1.0.zip`                                                           
+### Download image from correlium. The Image I have at the time of this write-up is `imx-image-full-imx93evk-5.15.52-2.1.0.zip`                                                           
 
 ```
 <create dir>
@@ -11,14 +11,14 @@ unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
 ```
        
 
-* The `nand` within the image is partitioned. Use `losetup` 
-> losetup is a tool for creating and managing loopback devices
->   losetup -P /dev/<loop device> /path/to/your/img
->   mount /dev/<loop device><partitionX> /dir_partitionX
->   mount /dev/<loop device><partitionY> /dir_partitionY
+### The `nand` within the image is partitioned. Use `losetup` 
+> losetup is a tool for creating and managing loopback devices  
+>   losetup -P /dev/<loop device> /path/to/your/img  
+>   mount /dev/<loop device><partitionX> /dir_partitionX  
+>   mount /dev/<loop device><partitionY> /dir_partitionY  
 
+* Mount the firmware image and extract the kernel and device tree
 
-# Mount the firmware image and extract the kernel and device tree              
 LO="$(losetup -f)"                                                             
 mkdir boot                                                                     
 losetup -P "${LO}" nand                                                        
