@@ -1,4 +1,4 @@
-One of the ways to boot my image on AVH is to download pre-built image, uncompress, replace and compress back. Probably Yocto WIC can do it as well but had no time to investigate into it.
+One of the ways to boot your image on AVH is to download pre-built image from Correlium, uncompress, replace and compress back. Probably Yocto WIC can create such an image but I had no time to investigate into it.
 
 #### Download an image from `Correlium`
 
