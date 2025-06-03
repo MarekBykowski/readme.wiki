@@ -11,7 +11,7 @@ By default it should get downloaded to `~/Downloads`
 
 ```
 cd ~/Downloads
-chmod
+chmod +x armds-2024.1-1.sh
 ```
 
 
