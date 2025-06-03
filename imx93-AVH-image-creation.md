@@ -1,4 +1,4 @@
-The way I managed to boot my image with AVH was to uncompress, replace and compress back. Probably Yocto WIC can do it auto but had no time to investigate into it.
+One of the ways to boot my image on AVH is to download pre-built image, uncompress, replace and compress back. Probably Yocto WIC can do it as well but had no time to investigate into it.
 
 #### Download an image from `Correlium`
 
@@ -39,7 +39,7 @@ mkdir rootfs; mount "${LO}p2" rootfs
 
 #### Umount and remove the loop device
 ```
-# find where is your device
+# find where your device is
 losetup -l
 mount #to know what to umount
 umount boot; umount rootfs
