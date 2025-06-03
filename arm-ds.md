@@ -10,6 +10,22 @@ Try removing previous installations.
 
 Download Linux version from https://developer.arm.com/Tools%20and%20Software/Arm%20Development%20Studio. By default it should get downloaded to `~/Downloads`
 
+While running you may fail running dependency check, eg.
+
+```
+Running dependency check [failed]
+*** WARNING ***
+One or more of the Arm Development Studio system dependencies are not installed, see below for a list of the missing libraries.
+
+ libGLU.so.1 (64-bit)
+ libncurses.so.5 (64-bit)
+ libusb-1.0.so.0 (64-bit)
+ libc.so.6 (32-bit)
+ libgcc_s.so.1 (32-bit)
+ libstdc++.so.6 (32-bit)
+ libz.so.1 (32-bit)
+```
+
 ```
 cd ~/Downloads
 chmod +x armds-2024.1-1.sh
@@ -20,6 +36,8 @@ chmod +x armds-2024.1-1.sh
 ```
 sudo ./armds-2024.1-1.sh 
 ```
+
+
 
 ```
 Where would you like to install to? [default: /opt/arm/developmentstudio-2024.1-1] 
