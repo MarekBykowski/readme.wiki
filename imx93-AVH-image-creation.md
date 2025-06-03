@@ -27,7 +27,7 @@ losetup -d /dev/<loop device>
 
 #### Mount the boot and rootfs partions
 ```
-LO="$(losetup -f)"
+LO="$(losetup -f)"; echo $LO
 losetup -P "${LO}" nand
 mkdir boot; mount "${LO}p1" boot
 mkdir rootfs; mount "${LO}p2" rootfs
