@@ -10,6 +10,7 @@ mkdir -p $HOME/imx93-components; cd !$
 cd imx93; rm -rf *
 cp ../imx-image-full-imx93evk-5.15.52-2.1.0.zip .
 unzip imx-image-full-imx93evk-5.15.52-2.1.0.zip
+mv imx-image-full-imx93evk-5.15.52-2.1.0.zip imx-image-full-imx93evk-5.15.52-2.1.0.zip.orig
 ```
 
 #### Use `losetup` to replace the artifacts
