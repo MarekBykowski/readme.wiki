@@ -6,16 +6,14 @@ https://developer.arm.com/support/licensing/user-based
 
 ### arm ds Linux installation
 
-Download Linux version from https://developer.arm.com/Tools%20and%20Software/Arm%20Development%20Studio
-By default it should get downloaded to `~/Downloads`
+Try removing previous installations.
+
+Download Linux version from https://developer.arm.com/Tools%20and%20Software/Arm%20Development%20Studio. By default it should get downloaded to `~/Downloads`
 
 ```
 cd ~/Downloads
 chmod +x armds-2024.1-1.sh
 ```
-
-
-Try removing previous installations.
 
 ```
 Where would you like to install to? [default: /opt/arm/developmentstudio-2024.1-1] 
