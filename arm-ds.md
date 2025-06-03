@@ -13,7 +13,11 @@ Download Linux version from https://developer.arm.com/Tools%20and%20Software/Arm
 ```
 cd ~/Downloads
 chmod +x armds-2024.1-1.sh
-./armds-2024.1-1.sh 
+
+`sudo` is preferred
+
+```
+sudo ./armds-2024.1-1.sh 
 ```
 
 ```
