@@ -28,23 +28,23 @@ losetup -d /dev/<loop device>
 #### Mount the boot and rootfs partions
 ```
 LO="$(losetup -f)"; echo $LO
-losetup -P "${LO}" nand
-mkdir boot; mount "${LO}p1" boot
-mkdir rootfs; mount "${LO}p2" rootfs
+sudo losetup -P "${LO}" nand
+mkdir boot; sudo mount "${LO}p1" boot
+mkdir rootfs; sudo mount "${LO}p2" rootfs
 ```
 
 #### Replace what ever you want
-
 ...
 
 #### Umount and remove the loop device
 ```
 # find where your device is
 losetup -l
-mount #to know what to umount
-umount boot; umount rootfs
+#to see what to umount
+mount 
+sudo umount "${LO}p1"; sudo umount "${LO}p2"
 rm -rf boot rootfs
-losetup -d <loop device from step #1>
+sudo losetup -d ${LO}
 ```
                                                                                
 #### Create the Info plist that describes the model image
