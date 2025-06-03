@@ -7,7 +7,7 @@ To serve the purpose you need a simulator and SW stack/ARM BSP to put on the sim
 - ARM BSP/SW components, namely bl1 (ROM bootloader), bl2 (SPL U-Boot), bl3-1 (Secure Monitor), bl3-3 (U-Boot), Linux Kernel, device-tree, and rootfs and/or along. For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
 
 Free-of-charge FVPs are:
-- AEM (Architecture Envelope Models)
+- AEM ([Architecture Envelope Models](https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms))
   - AEMs are generic FVPs suitable for early Arm Architecture exploration
 - `Corstone Ecosystem FVP`, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
   - `Corstone-1000`:
