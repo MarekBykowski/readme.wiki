@@ -6,7 +6,7 @@ https://developer.arm.com/support/licensing/user-based
 
 ### arm ds Linux installation
 
-Try removing the previou sinstallations.
+Try removing previous installations.
 
 ```
 Where would you like to install to? [default: /opt/arm/developmentstudio-2024.1-1] 
