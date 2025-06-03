@@ -7,6 +7,13 @@ https://developer.arm.com/support/licensing/user-based
 ### arm ds Linux installation
 
 Download Linux version from https://developer.arm.com/Tools%20and%20Software/Arm%20Development%20Studio
+By default it should get downloaded to `~/Downloads`
+
+```
+cd ~/Downloads
+chmod
+```
+
 
 Try removing previous installations.
 
