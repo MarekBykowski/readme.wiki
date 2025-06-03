@@ -53,6 +53,6 @@ sudo losetup -d ${LO}
 
 #### Zip image and its ready for use
 ```
-zip -r <file.zip> Info.plist nand devicetree kernel
+zip -r imx-image-full-imx93evk-5.15.52-2.1.0.zip Info.plist nand devicetree kernel
 ```
 
