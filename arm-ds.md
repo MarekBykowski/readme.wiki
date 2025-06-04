@@ -38,7 +38,7 @@ To install 64-bit dependency run:
 ```
 sudo dpkg --add-architecture i386
 sudo apt-get update
-sudo apt=get -y install libc6:i386 zlib1g:i386 libstdc++6:i386
+sudo apt-get -y install libc6:i386 zlib1g:i386 libstdc++6:i386
 ```
 
 #### Run installer
