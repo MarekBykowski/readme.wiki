@@ -10,8 +10,6 @@ Free-of-charge FVPs are:
 - AEM (Architecture Envelope Models)
   - AEMs are generic FVPs suitable for early Arm Architecture exploration
   - see details [here](#ARM-AEM)
-
-### My Multi Word Header
 - `Corstone Ecosystem FVP`, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
   - `Corstone-1000`:
     - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator
