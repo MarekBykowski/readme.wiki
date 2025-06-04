@@ -120,7 +120,6 @@ Build
 ```
 cd <your_path>/poky
 source oe-init-build-env arm-aem-build
-cd ./arm-aem-build/
 bitbake core-image-minimal
 ```
 
