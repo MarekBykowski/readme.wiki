@@ -8,9 +8,11 @@ https://developer.arm.com/support/licensing/user-based
 
 Try removing previous installations.
 
-Download Linux version from https://developer.arm.com/Tools%20and%20Software/Arm%20Development%20Studio. By default it should get downloaded to `~/Downloads`
+Download arm ds Linux version from https://developer.arm.com/Tools%20and%20Software/Arm%20Development%20Studio. By default it should get downloaded to `~/Downloads`
 
-While running you may fail running dependency check, eg.
+#### Installing arm ds dependencies
+
+You may have dependencies uninstalled, eg.
 
 ```
 Running dependency check [failed]
@@ -25,6 +27,21 @@ One or more of the Arm Development Studio system dependencies are not installed,
  libstdc++.so.6 (32-bit)
  libz.so.1 (32-bit)
 ```
+
+To install 64-bit dependency run
+```
+sudo apt-get update
+sudo apt-get -y install libglu1-mesa libncurses-dev libusb-1.0-0
+```
+
+To install 64-bit dependency run:
+```
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt=get -y install libc6:i386 zlib1g:i386 libstdc++6:i386
+```
+
+#### Run installer
 
 ```
 cd ~/Downloads
