@@ -31,7 +31,7 @@ One or more of the Arm Development Studio system dependencies are not installed,
 To install 64-bit dependency run
 ```
 sudo apt-get update
-sudo apt-get -y install libglu1-mesa libncurses-dev libusb-1.0-0
+sudo apt-get -y install libglu1-mesa libncurses-dev libncurses5 libusb-1.0-0
 ```
 
 To install 64-bit dependency run:
