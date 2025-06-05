@@ -10,3 +10,11 @@ Or manually
 1. Break pane into a separate window `<prefix> !`
 2. `<prefix>:` then type `:join-pane -s 2:0 -t 0.1`
 
+This assumes tmux has 3x windows
+- `0:first` with 2x panes (see pane number 0 and 1 below),
+- `1:second` with 1x pane
+- `2:[tmux]` with 1x pane in it that will be moved to window 0
+
+![image](https://github.com/user-attachments/assets/c22a64e0-b6ae-4677-9140-54c317d834d8)
+
+
