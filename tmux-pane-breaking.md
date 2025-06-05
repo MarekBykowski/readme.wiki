@@ -8,9 +8,9 @@ bind-key s command-prompt -p "send pane to:"  "join-pane -t '%%'"
 Or manually
 
 1. Break pane into a separate window `<prefix> !`
-2. `<prefix> :` then type `join-pane -s 2.0 -t 0.1` where 
-`-s` is move from `window.pane` `2.0`
-`-t` is move to `window` `0` after `pane` `1`
+2. `<prefix> :` then type `join-pane -s 2.0 -t 0.1` where  
+`-s` is move from `window.pane` `2.0`  
+`-t` is move to `window` `0` after `pane` `1`  
 
 This assumes tmux has 3x windows (numbered from 0)
 - `0:first` with 2x panes (see pane number 0 and 1 below, panes are also numbered from 0),
