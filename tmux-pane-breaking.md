@@ -11,8 +11,9 @@ Or manually
 2. `<prefix> :` then type `join-pane -s 2.0 -t 0.1` where  
 `-s` is move from `window.pane` `2.0`  
 `-t` is move to `window` `0` after `pane` `1`  
+> windows and panes are numbered from 0
 
-This assumes tmux has 3x windows (numbered from 0)
+This assumes tmux has 3 windows (numbered from 0)
 - `0:first` with 2x panes (see pane number 0 and 1 below, panes are also numbered from 0),
 - `1:second` with 1x pane
 - `2:[tmux]` with 1x pane in it that will be moved to window 0
