@@ -8,13 +8,15 @@ bind-key s command-prompt -p "send pane to:"  "join-pane -t '%%'"
 Or manually
 
 1. Break pane into a separate window `<prefix> !`
-2. `<prefix>:` then type `:join-pane -s 2:0 -t 0.1`
+2. `<prefix> :` then type `join-pane -s 2:0 -t 0.1`
 
-This assumes tmux has 3x windows
-- `0:first` with 2x panes (see pane number 0 and 1 below),
+This assumes tmux has 3x windows (numbered from 0)
+- `0:first` with 2x panes (see pane number 0 and 1 below, panes are also numbered from 0),
 - `1:second` with 1x pane
 - `2:[tmux]` with 1x pane in it that will be moved to window 0
 
 ![image](https://github.com/user-attachments/assets/c22a64e0-b6ae-4677-9140-54c317d834d8)
 
-
+In the end you will have 2x windows:
+- `0:first` with 3x panes (pane 3rd moved from window.pane 2.0)
+- `1:second` with 1x pane
