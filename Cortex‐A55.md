@@ -23,3 +23,11 @@ graph TD;
     C-->D;
 ```
 
+```mermaid
+graph TD
+    A[web-app-1] -- uses -- B[web-network]
+    C[db-app-1] -- uses -- B
+    D[docker-host] -- manages -- B
+    E[web-app-2] -- uses -- B
+    F[docker-image] -- creates -- A
+```
