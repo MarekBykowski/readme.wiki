@@ -25,9 +25,9 @@ graph TD;
 
 ```mermaid
 graph TD;
-    A[web-app-1] -- uses -- B[web-network]
-    C[db-app-1] -- uses -- B
-    D[docker-host] -- manages -- B
-    E[web-app-2] -- uses -- B
-    F[docker-image] -- creates -- A
+    A[web-app-1]-->B[web-network];
+    C[db-app-1]-->B;
+    D[docker-host]-->B;
+    E[web-app-2]-->B;
+    F[docker-image]-->A;
 ```
