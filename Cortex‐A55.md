@@ -24,7 +24,7 @@ graph TD;
 ```
 
 ```mermaid
-graph TD
+graph TD;
     A[web-app-1] -- uses -- B[web-network]
     C[db-app-1] -- uses -- B
     D[docker-host] -- manages -- B
