@@ -15,3 +15,5 @@ https://arm.fuseuniversal.com/
 
 https://thinkingeek.com/categories/aarch64/
 
+https://learn.arm.com/learning-paths/embedded-and-microcontrollers/bare-metal/
+
