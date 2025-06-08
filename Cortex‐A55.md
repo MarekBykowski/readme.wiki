@@ -17,3 +17,5 @@ https://thinkingeek.com/categories/aarch64/
 
 https://learn.arm.com/learning-paths/embedded-and-microcontrollers/bare-metal/
 
+https://www.arm.com/architecture/learn-the-architecture/a-profile
+
