@@ -37,7 +37,9 @@ source oe-init-build-env arm-aem-build
 
 ![image](https://github.com/user-attachments/assets/f46b520a-efbc-47f5-98bc-1697034002dc)
 
-### 
+### See all the params of the model
+
+file
 
 ### Migration of the SW stack of fvp-base to support armv9
 
