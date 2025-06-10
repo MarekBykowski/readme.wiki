@@ -91,58 +91,6 @@ https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
 ![image](https://github.com/user-attachments/assets/33d880be-231b-4474-b38d-b50e021ee8ff)
 
 
-## ARM AEM
-
-### Download and install ARM AEM
-
-Download the ARM AEM from https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms#Downloads. At the time of this write-up the available latest version was 11.27_19
-```
-cd ~/Downloads
-wget https://developer.arm.com/-/cdn-downloads/permalink/FVPs-Architecture/FM-11.27/FVP_Base_RevC-2xAEMvA_11.27_19_Linux64.tgz
-```
-
-Extract and install
-```
-cd ~/Downloads
-mkdir ./Base_RevC_AEM_Fast_Models_11.26/; tar xzvf FVP_Base_RevC-2xAEMvA_11.27_19_Linux64.tgz -C ~/Downloads/Base_RevC_AEM_Fast_Models_11.26/
-```
-
-### Build and run BSP on ARM AEM
-
-Clone `meta-arm` and `poky`
-```
-cd <your_path>
-git clone -b arm-aem-scarthgap https://github.com/MarekBykowski/meta-arm.git
-git clone -b arm-aem-scarthgap https://github.com/MarekBykowski/poky.git
-```
-
-Build
-```
-cd <your_path>/poky
-source oe-init-build-env arm-aem-build
-bitbake core-image-minimal
-```
-
-Run
-```
-cd <your_path>/poky
-source oe-init-build-env arm-aem-build
-./run.sh
-```
-
-![image](https://github.com/user-attachments/assets/f46b520a-efbc-47f5-98bc-1697034002dc)
-
-### Migration of the SW stack of fvp-base to support armv9
-
-As of now the Yocto folks do not support armv9. And have no plans as of now.
-
-https://lists.yoctoproject.org/g/meta-arm/topic/107945635#msg5965
-
-My off work project is to add it in.
-
-### Building for other FastModels platforms.
-
-To build the SW components for fvp_base and/or foundation_armv8 (jointly reffered to as FastModels) follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md). It is been bit obsolete now, so not sure what works, doesn't, is isn't available from there.
 
 ### Sample BootUp flow for Cortex-A53
 
