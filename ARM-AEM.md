@@ -39,7 +39,7 @@ source oe-init-build-env arm-aem-build
 
 ### See all the params of the model
 
-file [file](files/FVP_Base_RevC-2xAEMvA_params)
+`FVP_Base_RevC-2xAEMvA --list-params` yields the [all the params of the model](files/FVP_Base_RevC-2xAEMvA_params)
 
 ### Migration of the SW stack of fvp-base to support armv9
 
