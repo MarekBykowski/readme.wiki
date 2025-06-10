@@ -39,7 +39,7 @@ source oe-init-build-env arm-aem-build
 
 ### See all the params of the model
 
-file
+file [file](files/tmux
 
 ### Migration of the SW stack of fvp-base to support armv9
 
