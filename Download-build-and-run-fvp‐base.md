@@ -52,8 +52,3 @@ My off work project is to add it in.
 ### Building for other FastModels platforms.
 
 To build the SW components for fvp_base and/or foundation_armv8 (jointly reffered to as FastModels) follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md). It is been bit obsolete now, so not sure what works, doesn't, is isn't available from there.
-
-
-### References
-
-https://arm-reference-solutions-docs.readthedocs.io/en/tc2-2022.08.12/docs/aemfvp-a/index.html
