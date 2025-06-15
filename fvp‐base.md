@@ -4,4 +4,4 @@
 
 ### References
 
-https://arm-reference-solutions-docs.readthedocs.io/en/tc2-2022.08.12/docs/aemfvp-a/index.html
+https://arm-reference-solutions-docs.readthedocs.io/en/tc2-2022.12.07/
