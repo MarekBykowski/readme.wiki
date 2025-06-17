@@ -6,4 +6,4 @@
 ### References
 
 https://arm-reference-solutions-docs.readthedocs.io/en/tc2-2022.12.07/  
-a64 instruction set rehesal ARMv8_InstructionSetOverview.pdf  
+a64 instruction set rehearsal ARMv8_InstructionSetOverview.pdf  
