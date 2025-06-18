@@ -1,3 +1,5 @@
+`info memory` from u-boot (el2ns)
+
 ```
 info memory
 1:  y   SP:0x0000000000000000   SP:0xFFFFFFFFFFFFFFFF   rw, nocache, verify Memory accessed using secure world physical addresses
