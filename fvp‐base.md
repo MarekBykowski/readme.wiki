@@ -5,7 +5,9 @@
 
 ### References
 
-https://arm-reference-solutions-docs.readthedocs.io/en/tc2-2022.12.07/  
-a64 instruction set
-- rehearsal ARMv8_InstructionSetOverview.pdf 
-- GNU assembler https://sourceware.org/binutils/docs/as/index.html
+- https://arm-reference-solutions-docs.readthedocs.io/en/tc2-2022.12.07/  
+- a64 instruction set
+  - rehearsal ARMv8_InstructionSetOverview.pdf 
+  - GNU assembler https://sourceware.org/binutils/docs/as/index.html
+- assembly in C
+  - https://developer.arm.com/documentation/100748/0613/using-assembly-and-intrinsics-in-c-or-c---code 
