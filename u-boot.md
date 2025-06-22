@@ -22,13 +22,16 @@ Break at vectors
 hbreak -p mb_vectors
 ```
                                                             
-Our u-boot relocated itself. Find relocation `offset` from u-boot printout and add the `symbols` with the `offset` again. No need to tell the debugger where the sources are as they remained in the same location.
+Our `u-boot` relocated itself. Find a relocation `offset` from `u-boot` printout and add the `symbols` with the `offset` again. No need to tell the debugger where the sources are as they remained in same.
 ```                    
 add-symbol-file /home/ubuntu/yocto/poky/arm-aem-build/tmp/work/fvp_base-poky-linux/u-boot/2024.01/build/u-boot 0x76f73000
 ```
 
+I set a `stop` after relocation so again advance to the next instruction (instructions are always 32 bit long)
 ```
 set var $aarch64::$core::$pc += 4                           
+```
 
+```
 hbreak -p cache_v8.c:setup_all_pgtables
-
+```
