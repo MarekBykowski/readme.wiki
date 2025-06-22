@@ -3,7 +3,7 @@ Break at vectors
 hbreak -p mb_vectors
 ```
 
-`vectors` is a global variable. It is written to `X0` (`adr X0, vectors`). Read it on
+`vectors` is a global variable. It is written to `X0` (`adr X0, vectors`). Make sure the instruction got executed and then read on the `X0`
 ```
 info registers x0
 print /x $x0
