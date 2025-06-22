@@ -1,5 +1,3 @@
-### u-boot
-
 ### What to see in there
 
 - vectors
