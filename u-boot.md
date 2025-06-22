@@ -1,5 +1,12 @@
 ### u-boot
 
+### What to see in there
+
+- vectors
+- mmu
+
+### Execution
+
 I set a `stop` (branching to itself "0: b 0b") at reset vector
 ```
 interrupt
