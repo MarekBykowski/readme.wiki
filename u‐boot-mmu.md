@@ -9,8 +9,7 @@ watch *0xfeff0000
 x /4g 0xfeff0000
 ```
 
-
-
+Print translation table at `EL2N` pointed to from `TTBR0_EL2`
 ```
-mmu print
+mmu print EL2N_S1_TTBR0_EL2
 ```
