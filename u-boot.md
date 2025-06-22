@@ -6,15 +6,15 @@ interrupt
 delete breakpoints
 ```
 
-If `stop` advance to next instruction
-```
-set var $aarch64::$core::$pc += 4
-```
-
 Add `u-boot` symbols and tell the debugger where the sources are
 ```
 add-symbol-file /home/ubuntu/yocto/poky/arm-aem-build/tmp/work/fvp_base-poky-linux/u-boot/2024.01/build/u-boot
 directory /home/ubuntu/yocto/poky/arm-aem-build/tmp/work/fvp_base-poky-linux/u-boot/2024.01/git
+```
+
+If `stop` advance to next instruction
+```
+set var $aarch64::$core::$pc += 4
 ```
 
 Break at vectors
