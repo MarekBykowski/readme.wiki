@@ -25,7 +25,7 @@ set var $aarch64::$core::$pc += 4
 
 #
 
-[[learn-vectors]]
+[[u‐boot-vectors]]
 
 Continue running the target post `interrupt`
 ```
