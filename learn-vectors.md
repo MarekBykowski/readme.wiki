@@ -22,7 +22,7 @@ newvar $lower_el_using_aarch64 = $vectors +0x400
 newvar $lower_el_using_aarch32 = $vectors +0x600
 ```
 
-Show assembly
+Show assembly at each of the four sets
 ```
 disassemble $current_el_with_sp0 +0x200
 disassemble $current_el_with_spx +0x200
