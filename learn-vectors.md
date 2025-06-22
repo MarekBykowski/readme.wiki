@@ -18,8 +18,8 @@ newvar $lower_el_using_aarch32 = $vectors +0x600
 
 Show assembly
 ```
-disassemble $current_el_with_sp0
-disassemble $current_el_with_sp1 
-disassemble $lower_el_using_aarch64
-disassemble $lower_el_using_aarch32 
+disassemble $current_el_with_sp0 +0x200
+disassemble $current_el_with_sp1 +0x200
+disassemble $lower_el_using_aarch64 +0x200
+disassemble $lower_el_using_aarch32 +0x200
 ```
