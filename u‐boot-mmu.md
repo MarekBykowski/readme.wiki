@@ -15,7 +15,7 @@ Upon filling in the translation tables `x /4g 0xfeff0000` should return
 EL2N:0x00000000FEFF0000:  0x0060000000000401	0x0060000040000401	0x0000000080000711	0x00000000C0000711
 ```
 
-`0x0060000000000401` is a block descriptor. Let us decipher it. Bits [54], [53], [10], [0] are set. OA (Output Address) noted below is on bits [47:42]. These are 0 so that `VA` 0 translates to `PA` 0 with the attributes XN=1, Contiguous=0, DBM=0, AF=1, SH=0x0, AP=0x0, Indx=0x0. What we have got left is to read the `MAIR_EL2` to which the `Indx`=0x0 points to. 
+`0x0060000000000401` is a block descriptor. Let us decipher it. Bits [54], [53], [10], [0] are set. OA (Output Address) noted below is on bits [47:42]. These are 0 so that `VA` 0 translates to `PA` 0 with the attributes XN=1, AF=1, SH=0x0, AP=0x0, Indx=0x0. What we have got left is to read the `MAIR_EL2` to which the `Indx`=0x0 points to. 
 ```
 print /x $MAIR_EL2
 ```
