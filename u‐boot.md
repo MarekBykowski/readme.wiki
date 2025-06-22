@@ -2,7 +2,7 @@
 
 - vectors
 - mmu
-- [[u‐boot-commands]]
+- commands
 
 ### Execution
 
