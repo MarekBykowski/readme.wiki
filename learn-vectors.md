@@ -14,9 +14,10 @@ Save the x0 as it will get clobbered soon.
 newvar $vectors = $x0 
 ```
 
+`vectors` has 16 entries, with each entry being 128 bytes (32 instructions) in size. The table effectively consists of 4 sets of 4 entries. The four entries are at
 ```
 newvar $current_el_with_sp0 = $vectors
-newvar $current_el_with_sp1 = $vectors +0x200
+newvar $current_el_with_spx = $vectors +0x200
 newvar $lower_el_using_aarch64 = $vectors +0x400
 newvar $lower_el_using_aarch32 = $vectors +0x600
 ```
@@ -24,7 +25,7 @@ newvar $lower_el_using_aarch32 = $vectors +0x600
 Show assembly
 ```
 disassemble $current_el_with_sp0 +0x200
-disassemble $current_el_with_sp1 +0x200
+disassemble $current_el_with_spx +0x200
 disassemble $lower_el_using_aarch64 +0x200
 disassemble $lower_el_using_aarch32 +0x200
 ```
