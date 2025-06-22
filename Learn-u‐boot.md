@@ -22,11 +22,6 @@ If `stop` advance to next instruction
 set var $aarch64::$core::$pc += 4
 ```
 
-Break at vectors
-```
-hbreak -p mb_vectors
-```
-
 [[learn-vectors]]
 
 Continue running the target post `interrupt`
