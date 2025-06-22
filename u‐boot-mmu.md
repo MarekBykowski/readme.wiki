@@ -7,8 +7,14 @@ Read the page table address, set a `watchpoint` there and print the memory after
 ```
 watch *0xfeff0000
 x /4g 0xfeff0000
-# may return EL2N:0x00000000FEFF0000:  0x0060000000000401	0x0060000040000401	0x0000000080000711	0x00000000C0000711
 ```
+Upon filling in the translation tables `x /4g 0xfeff0000` may return
+```
+EL2N:0x00000000FEFF0000:  0x0060000000000401	0x0060000040000401	0x0000000080000711	0x00000000C0000711
+```
+
+`0x0060000000000401` it is a block descriptor
+
 
 Print translation table at `EL2N` pointed to from `TTBR0_EL2`
 ```
