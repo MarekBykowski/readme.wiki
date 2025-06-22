@@ -1,7 +1,7 @@
 ### What to see in there
 
-- vectors
-- [mmu](W)
+- [vectors](learn-vectors)
+- mmu
 - [[learn-u‐boot-commands]]
 
 ### Execution
