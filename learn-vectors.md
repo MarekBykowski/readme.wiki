@@ -30,8 +30,15 @@ disassemble $lower_el_using_aarch64 +0x200
 disassemble $lower_el_using_aarch32 +0x200
 ```
 
-eg show assembly at set 1, entry 2 `current EL with SP0 -> IRQ`
+eg 
+- show assembly at set 1, entry 2 `current EL with SP0 -> IRQ`
 ```
 newvar $current_el_with_sp0_irq = $current_el_with_sp0 + 0x80
-disassemble $current_el_with_irq +128
+disassemble $current_el_with_sp0_irq +128
+```
+
+- show assembly at set 1, entry 2 `current EL with SP0 -> IRQ`
+```
+newvar $current_el_with_spx_irq = $current_el_with_spx + 0x80
+disassemble $current_el_with_spx_irq +128
 ```
