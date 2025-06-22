@@ -1,12 +1,12 @@
 ### u-boot
 
-# We assume u-boot was stopped "0: b 0b" at reset vector
+We assume u-boot was stopped "0: b 0b" at reset vector
 ```
 interrupt
 delete breakpoints
 ```
 
-# If branching to itself advance to next instruction
+If branching to itself advance to next instruction
 ```
 set var $aarch64::$core::$pc += 4
 ```
