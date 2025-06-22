@@ -40,6 +40,8 @@ I set a `stop` after relocation so again advance to the next instruction (instru
 set var $aarch64::$core::$pc += 4                           
 ```
 
+From here you can go to [[u‐boot-mmu]]
+
 ```
 hbreak -p cache_v8.c:setup_all_pgtables
 ```
