@@ -29,6 +29,8 @@ Break at vectors
 hbreak -p mb_vectors
 ```
 
+[[vectors]]
+
 Continue running the target post `interrupt`
 ```
 continue
