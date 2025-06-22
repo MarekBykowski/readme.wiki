@@ -1,8 +1,8 @@
 ### What to see in there
 
-- [vectors](learn-vectors)
+- vectors
 - mmu
-- [[learn-u‐boot-commands]]
+- [[u‐boot-commands]]
 
 ### Execution
 
@@ -22,6 +22,8 @@ If `stop` advance to next instruction
 ```
 set var $aarch64::$core::$pc += 4
 ```
+
+#
 
 [[learn-vectors]]
 
