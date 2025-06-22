@@ -1,6 +1,6 @@
 ### u-boot
 
-We assume u-boot was stopped "0: b 0b" at reset vector
+I set a `stop` (branching to itself "0: b 0b") at reset vector
 ```
 interrupt
 delete breakpoints
