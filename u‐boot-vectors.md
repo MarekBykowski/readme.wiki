@@ -46,3 +46,8 @@ disassemble $current_el_with_sp0_irq +128
 newvar $current_el_with_spx_irq = $current_el_with_spx + 0x80
 disassemble $current_el_with_spx_irq +128
 ```
+
+TODO:
+- add `smc` call to generate Sync Excpetion.
+
+
