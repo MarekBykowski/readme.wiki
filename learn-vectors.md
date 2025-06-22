@@ -14,6 +14,10 @@ Save the x0 as it will get clobbered soon.
 newvar $vectors = $x0 
 ```
 
+
+![image](https://github.com/user-attachments/assets/8213b496-7f8c-43c2-aea0-ed0764859ab7)
+
+
 `vectors` has 16 entries, with each entry being 128 bytes (32 instructions) in size. The table effectively consists of 4 sets of 4 entries. The four entries are at
 ```
 newvar $current_el_with_sp0 = $vectors
