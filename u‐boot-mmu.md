@@ -41,5 +41,5 @@ print /x $MAIR_EL2
 Print translation table at `EL2N` pointed to from `TTBR0_EL2`
 ```
 mmu print EL2N_S1_TTBR0_EL2
-mmu memory-map
+mmu memory-map EL2N_S1
 ```
