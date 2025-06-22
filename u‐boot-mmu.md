@@ -6,8 +6,12 @@ cont
 
 Print translation table at `EL2N` pointed to from `TTBR0_EL2`
 ```
+mmu list tables
 mmu print EL2N_S1_TTBR0_EL2
-mmu memory-map
+```
+```
+mmu list memory-maps
+mmu memory-map EL2N_S1
 ```
 
 Should be invalid as the translation tables haven't been set yet.
