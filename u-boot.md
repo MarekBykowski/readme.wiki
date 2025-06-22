@@ -6,7 +6,7 @@ interrupt
 delete breakpoints
 ```
 
-If branching to itself advance to next instruction
+If `stop` advance to next instruction
 ```
 set var $aarch64::$core::$pc += 4
 ```
