@@ -1,4 +1,4 @@
-[[Learn u-boot]]
+[[Learn-u‐boot]]
 
 Add extra training layer to `conf/bblayers.conf` in your build dir
 ```
