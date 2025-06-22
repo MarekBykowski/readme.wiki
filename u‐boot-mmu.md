@@ -1,3 +1,5 @@
+### How it works
+
 Set breakpoint, then run to it
 ```
 hbreak -p cache_v8.c:setup_all_pgtables
@@ -17,7 +19,7 @@ mmu memory-map EL2N_S1
 Should be invalid as the translation tables haven't been set yet.
 
 
-Read the page table address from u-boot ptintout, set a `watchpoint` there and print the memory afterwards
+Read the page table address from u-boot printout, set a `watchpoint` there and print the memory afterwards
 ```
 watch *0xfeff0000
 x /4g 0xfeff0000
@@ -43,3 +45,7 @@ Print translation table at `EL2N` pointed to from `TTBR0_EL2`
 mmu print EL2N_S1_TTBR0_EL2
 mmu memory-map EL2N_S1
 ```
+
+### Use u-boot's API
+
+U-boot defines a static mapping of the translation tables with the desired mapping and attributes. See here `board/armltd/vexpress64/vexpress64.c`
