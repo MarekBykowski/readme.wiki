@@ -49,3 +49,36 @@ mmu memory-map EL2N_S1
 ### Use u-boot's API
 
 U-boot defines a static mapping of the translation tables with the desired mapping and attributes. See here `board/armltd/vexpress64/vexpress64.c`
+
+```
+static struct mm_region vexpress64_mem_map[] = {                                
+        {                                                                       
+                .virt = V2M_PA_BASE,                                            
+                .phys = V2M_PA_BASE,                                            
+                .size = SZ_2G,                                                  
+                .attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |                  
+                         PTE_BLOCK_NON_SHARE |                                  
+                         PTE_BLOCK_PXN | PTE_BLOCK_UXN                          
+        }, {                                                                    
+                .virt = V2M_DRAM_BASE,                                          
+                .phys = V2M_DRAM_BASE,                                          
+                .size = SZ_2G,                                                  
+                .attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |                         
+                         PTE_BLOCK_INNER_SHARE                                  
+        }, {                                                                    
+                /*                                                              
+                 * DRAM beyond 2 GiB is located high. Let's map just some       
+                 * of it, although U-Boot won't realistically use it, and       
+                 * the actual available amount might be smaller on the model.   
+                 */                                                             
+                .virt = 0x880000000UL,          /* 32 + 2 GiB */                
+                .phys = 0x880000000UL,                                          
+                .size = 6UL * SZ_1G,                                            
+                .attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |                         
+                         PTE_BLOCK_INNER_SHARE                                  
+        }, {                                                                    
+                /* List terminator */                                           
+                0,                                                              
+        }                                                                       
+};
+```
