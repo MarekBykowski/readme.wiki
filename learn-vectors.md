@@ -9,7 +9,17 @@ Save the x0 as it will get clobbered soon.
 newvar $vectors = $x0 
 ```
 
+```
+newvar $current_el_with_sp0 = $vectors
+newvar $current_el_with_sp1 = $vectors +0x200
+newvar $lower_el_using_aarch64 = $vectors +0x400
+newvar $lower_el_using_aarch32 = $vectors +0x600
+```
+
 Show assembly
 ```
-disassemble $vectors +0x200
+disassemble $current_el_with_sp0
+disassemble $current_el_with_sp1 
+disassemble $lower_el_using_aarch64
+disassemble $lower_el_using_aarch32 
 ```
