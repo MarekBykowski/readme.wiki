@@ -23,9 +23,7 @@ If `stop` advance to next instruction
 set var $aarch64::$core::$pc += 4
 ```
 
-#
-
-[[u‐boot-vectors]]
+From here you can to [[u‐boot-vectors]]  
 
 Continue running the target post `interrupt`
 ```
