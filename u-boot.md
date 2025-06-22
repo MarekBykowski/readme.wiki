@@ -21,6 +21,11 @@ Break at vectors
 ```
 hbreak -p mb_vectors
 ```
+
+Continue running the target post `interrupt`
+```
+continue
+```
                                                             
 Our `u-boot` relocated itself. Find a relocation `offset` from `u-boot` printout and add the `symbols` with the `offset` again. No need to tell the debugger where the sources are as they remained in same.
 ```                    
