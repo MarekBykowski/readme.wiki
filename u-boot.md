@@ -1,0 +1,31 @@
+### u-boot
+
+# We assume u-boot was stopped "0: b 0b" at reset vector
+```
+interrupt
+delete breakpoints
+```
+
+# If branching to itself advance to next instruction
+```
+set var $aarch64::$core::$pc += 4
+```
+
+Add u-boot symbols and tell the debugger where the sources are
+```
+add-symbol-file /home/ubuntu/yocto/poky/arm-aem-build/tmp/work/fvp_base-poky-linux/u-boot/2024.01/build/u-boot
+directory /home/ubuntu/yocto/poky/arm-aem-build/tmp/work/fvp_base-poky-linux/u-boot/2024.01/git
+```
+hbreak -p mb_vectors
+```
+                                                            
+Our u-boot relocated itself. Find relocation `offset` from u-boot printout and add the `symbols` with the `offset` again. No need to tell the debugger where the sources are as they remained in the same location.
+```                    
+add-symbol-file /home/ubuntu/yocto/poky/arm-aem-build/tmp/work/fvp_base-poky-linux/u-boot/2024.01/build/u-boot 0x76f73000
+```
+
+```
+set var $aarch64::$core::$pc += 4                           
+
+hbreak -p cache_v8.c:setup_all_pgtables
+
