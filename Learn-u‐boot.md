@@ -27,7 +27,7 @@ Break at vectors
 hbreak -p mb_vectors
 ```
 
-[[learn vectors]]
+[[earn-vectors]]
 
 Continue running the target post `interrupt`
 ```
