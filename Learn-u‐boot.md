@@ -2,6 +2,7 @@
 
 - vectors
 - mmu
+- u-boot commands
 
 ### Execution
 
