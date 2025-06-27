@@ -13,5 +13,5 @@
 - assembly in C
   - https://developer.arm.com/documentation/100748/0613/using-assembly-and-intrinsics-in-c-or-c---code 
 - good from the perspective atf https://trustedfirmware-a.readthedocs.io/en/latest/plat/arm/index.html
-- the instanaces of FVP_Base_RevC-2xAEMv8A https://developer.arm.com/documentation/100966/1111-00/Base-Platform-FVPs/FVP-Base-RevC-2xAEMv8A  
+- instanaces of FVP_Base_RevC-2xAEMv8A https://developer.arm.com/documentation/100966/1111-00/Base-Platform-FVPs/FVP-Base-RevC-2xAEMv8A  
 - 
