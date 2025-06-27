@@ -1,7 +1,8 @@
 [[ARM Fast Models]]  
 [[Cortex‐A55]]  
 [[Download-build-and-run-fvp‐base]]  
-[[Modify SW stack for fvp-base]]
+[[Modify SW stack for fvp-base]]  
+[[fvp-base Linux kernel build from sdk]]  
 
 ### References
 
