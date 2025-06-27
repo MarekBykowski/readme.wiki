@@ -4,7 +4,12 @@
 cmake -DCMAKE_BUILD_TYPE=Release -S /path/to/source-dir -B /path/to/build-dir
 ```
 
-Then you can go to `/path/to/build-dir` and run `make` or run `make` from the top dir using `cmake`
+Then you can either invoke directly `make` or run `make` from `cmake`  and run `make` or run `make` from the top dir using `cmake`
+```
+cd </path/to/build-dir>; make
+```
+
+or
 ```
 cmake --build /path/to/build-dir
 ```
