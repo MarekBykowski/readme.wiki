@@ -12,3 +12,4 @@
   - GNU assembler https://sourceware.org/binutils/docs/as/index.html
 - assembly in C
   - https://developer.arm.com/documentation/100748/0613/using-assembly-and-intrinsics-in-c-or-c---code 
+- good from the perspective atf https://trustedfirmware-a.readthedocs.io/en/latest/plat/arm/index.html
