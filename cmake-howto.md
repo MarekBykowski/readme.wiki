@@ -44,3 +44,10 @@ project(HelloWorld)
 cmake_minimum_required(VERSION 3.0)
 add_executable(hello_world main.cpp)
 ```
+
+Build and run
+```
+cmake -G "UNix Makefiles" -DCMAKE_BUILD_TYPE=Release -S . -B ./build
+cmake --build ./build
+cd ./build; ./hello_world
+```
