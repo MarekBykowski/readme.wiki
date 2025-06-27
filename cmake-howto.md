@@ -19,7 +19,10 @@ cmake --build <build-path>
 ```
 cmake -G "Ninja" -DCMAKE_BUILD_TYPE=Release -S <source-path> -B <build-path>
 ```
-or
+Then build
+```
+cd <build-path>; ninja
+```
 ```
 cmake --build <build-path>
 ```
