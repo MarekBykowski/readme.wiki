@@ -8,23 +8,23 @@ cmake -G "UNix Makefiles" -DCMAKE_BUILD_TYPE=Release -S <source_path> -B <build_
 
 Then you can either run `make` from the `build_path` or from the top dir using `cmake`
 ```
-cd <build-path>; make
+cd <build_path>; make
 ```
 or 
 ```
-cmake --build <build-path>
+cmake --build <build_path>
 ```
 
 #### Use `Ninja` generator
 ```
-cmake -G "Ninja" -DCMAKE_BUILD_TYPE=Release -S <source-path> -B <build-path>
+cmake -G "Ninja" -DCMAKE_BUILD_TYPE=Release -S <source-path> -B <build_path>
 ```
 Then build
 ```
-cd <build-path>; ninja
+cd <build_path>; ninja
 ```
 ```
-cmake --build <build-path>
+cmake --build <build_path>
 ```
 
 ### Complete `hello world` example
