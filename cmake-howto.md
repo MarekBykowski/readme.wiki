@@ -1,7 +1,14 @@
 ### Invoking cmake
 
+
+Using `make` generator
 ```
-cmake -DCMAKE_BUILD_TYPE=Release -S /path/to/source-dir -B /path/to/build-dir
+cmake -G "UNix Makefiles" -DCMAKE_BUILD_TYPE=Release -S /path/to/source-dir -B /path/to/build-dir
+```
+
+or `Ninja` generator
+```
+cmake -G "Ninja" -S /path/to/source-dir -B /path/to/build-dir
 ```
 
 Then you can either run `make` from the build dir or from the top dir using `cmake`
