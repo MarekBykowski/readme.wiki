@@ -1,7 +1,8 @@
 
 ### BSP components
 
-[[u‐boot]]
+[[u‐boot]]  
+[Linux kernel]]  
 
 
 ### Extra test/training layer
