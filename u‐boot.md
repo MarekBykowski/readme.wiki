@@ -1,4 +1,4 @@
-[[Building u-boot with yocto sdk]]  
+[[fvp‐base-u‐boot-build-from-sdk]]  
 
 ### What to see in there
 
