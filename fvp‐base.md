@@ -2,7 +2,6 @@
 [[Cortex‐A55]]  
 [[Download-build-and-run-fvp‐base]]  
 [[fvp‐base-SW-stack]]  
-[[fvp-base Linux kernel build from sdk]]  
 
 ### References
 
