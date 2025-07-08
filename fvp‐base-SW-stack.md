@@ -5,7 +5,7 @@
 * by default Yocto supports `fvp-base` in `aarch64`. Whenever referenced `fvp-base` it is silently `fvp-base-arm64`
 * however Yocto has a machine `fvp-base-arm32` in which it builds and runs the model in `aarch32`. I have it up and running
 
-### Build and run BSP on fvp-base
+### Quickly build and run BSP on fvp-base
 
 Clone `meta-arm` and `poky`
 ```
