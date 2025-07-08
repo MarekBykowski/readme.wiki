@@ -1,6 +1,6 @@
 [[ARM Fast Models]]  
 [[Cortex‐A55]]  
-[[Download-build-and-run-fvp‐base]]  
+[[Download-and-run-fvp‐base-platform-model]]  
 [[fvp‐base-SW-stack]]  
 
 ### References
