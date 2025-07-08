@@ -3,7 +3,7 @@
 * by default Yocto builds SW stack and runs it on `fvp-base` platform model in `armv8.4-a`
 * I have a variant, see the branches, in which Yocto builds and starts for `armv8.2-a`
 * by default Yocto supports `fvp-base` in `aarch64`. Whenever referenced `fvp-base` it is silently `fvp-base-arm64`
-* however Yocto has a machine `fvp-base-arm32` in which it builds and runs the model in `aarch32`
+* however Yocto has a machine `fvp-base-arm32` in which it builds and runs the model in `aarch32`. I have it up and running
 
 ### Build and run BSP on fvp-base
 
