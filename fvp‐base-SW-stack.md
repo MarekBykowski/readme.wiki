@@ -1,6 +1,6 @@
 ### Build and run BSP on fvp-base
 
-By default Yocto builds SW stack and runs for `fvp-base` `armv8.4-a`.
+By default Yocto builds SW stack and runs for `fvp-base armv8.4-a`.
 
 Clone `meta-arm` and `poky`
 ```
