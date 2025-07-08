@@ -64,7 +64,7 @@ bitbake -c listtasks u-boot
 bitbake u-boot -c showconfig
 ```
 
-Other config plays are described here https://github.com/MarekBykowski/meta-cxl/wiki/kernel-.config-in-Yocto
+Other .config plays are described here https://github.com/MarekBykowski/meta-cxl/wiki/kernel-.config-in-Yocto
 
 ### BSP components
 
