@@ -69,7 +69,7 @@ bitbake u-boot -c showconfig
 
 Other .config plays are described here https://github.com/MarekBykowski/meta-cxl/wiki/kernel-.config-in-Yocto
 
-### BSP components
+### BSP components for armv8.2-a arm64
 
 [[u‐boot]]  
 [[Linux kernel]]  
