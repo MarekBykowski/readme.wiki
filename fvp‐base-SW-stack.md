@@ -2,6 +2,8 @@
 
 * by default Yocto builds SW stack and runs it on `fvp-base` compliant to `armv8.4-a`
 * I have a variant, see the branches, in which Yocto builds and starts the stack on `fvp-base` `armv8.2-a` complaint.
+* by default Yocto supports `fvp-base` in `aarch64`
+* however Yocto has a machine `fvp-base-arm32` in which it builds and runs the model in `aarch32`
 
 Clone `meta-arm` and `poky`
 ```
