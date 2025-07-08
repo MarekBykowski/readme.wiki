@@ -41,19 +41,12 @@ My off work project is to add it in.
 
 To build the SW components for foundation_armv8 (jointly reffered to as FastModels) follow [README](https://github.com/MarekBykowski/landing-teams-working-arm-arm-reference-platforms-manifest/blob/master/README.md). It is been bit obsolete now, so not sure what works, doesn't, is isn't available from there.
 
-### BSP components
-
-[[u‐boot]]  
-[[Linux kernel]]  
-
-
 ### Extra test/training layer
 
 Add extra training layer to `conf/bblayers.conf` in your build dir
 ```
 ${YOCTOROOT}/../meta-arm-training
 ```
-
 
 When you make any changes to BSP components and want to rebuild it is enough to
 ```
@@ -67,3 +60,8 @@ bitbake u-boot -c showconfig
 ```
 
 Other config plays are described here https://github.com/MarekBykowski/meta-cxl/wiki/kernel-.config-in-Yocto
+
+### BSP components
+
+[[u‐boot]]  
+[[Linux kernel]]  
