@@ -1,6 +1,6 @@
 ### Build and run BSP on fvp-base
 
-* by default Yocto builds and runs SW stack runing `fvp-base` complient to `armv8.4-a`
+* by default Yocto builds and runs SW stack runing `fvp-base` compliant to `armv8.4-a`
 * I have a variant, see the branches, in which `fvp-base` builds and runs runs `armv8.2-a`
 
 Clone `meta-arm` and `poky`
