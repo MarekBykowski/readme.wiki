@@ -14,4 +14,4 @@ add-symbol-file /home/ubuntu/yocto/poky/arm32-aem-build/tmp/work/fvp_base_arm32-
 
 First, find out how to write/read on the c15 system/control registers. Look up for `VMSA CP15 c15 register summary, IMPLEMENTATION DEFINED registers`
 
-
+For short descriptor `c2 0 c0 2 TTBCR 32-bit Translation Table Base Control Register` decided if ttbr0 or ttbr1
