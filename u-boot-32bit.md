@@ -7,5 +7,5 @@ directory /home/ubuntu/yocto/poky/arm-aem-build/tmp/work/fvp_base-poky-linux/u-b
 
 If u-boot relocated add relocation offset to the symbols. Read it from the console.
 ```
-add-symbol-file /home/ubuntu/yocto/poky/arm32-aem-build/tmp/work/fvp_base_arm32-poky-linux-gnueabi/u-boot/1_2022.04-r0/build/u-boot 76fb5000
+add-symbol-file /home/ubuntu/yocto/poky/arm32-aem-build/tmp/work/fvp_base_arm32-poky-linux-gnueabi/u-boot/1_2022.04-r0/build/u-boot 0x76fb5000
 ```
