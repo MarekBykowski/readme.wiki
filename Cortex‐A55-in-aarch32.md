@@ -2,7 +2,7 @@
 
 * `fvp-base` platform model `FVP_Base_RevC-2xAEMvA` is ARM FastModels https://github.com/MarekBykowski/readme/wiki/ARM-Fast-Models
 * It is free of charge and can be downloaded form https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/Arm%20Architecture%20FVPs
-* `Yocto` (`meta-arm` layers) supports for building and running for the `fvp-base` platform model for `armv8.4-a` in `aarch64`. Whenever referenced `fvp-base` it silently refers to `fvp-base-arm64` (see `cluster0.has_arm_v8-4=1` for the version support below)
+* `Yocto` (`meta-arm` layers) supports out-of-the-box for building and running for the `fvp-base` platform model for `armv8.4-a` in `aarch64`. See the version we request the model to simulate with `--parameter cluster0.has_arm_v8-4=1`
 
 ```
 FVP_Base_RevC-2xAEMvA
@@ -13,7 +13,7 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.has_arm_v8-4=1
 ```
 
-* When `fvp-base` in `aarch32` requested then we build for `armv7` and run it on `fvp=base-arm32`. Note `--parameter cluster0.cpu2.CONFIG64=0`
+* When `fvp-base` in `aarch32` requested then we build for `armv7a` and run it on `fvp-base-arm32` platform model. Note `--parameter cluster0.cpu2.CONFIG64=0` zeros `CONFIG64` so that `CONFIG32` comes to effect.
 
 ```
 FVP_Base_RevC-2xAEMvA
@@ -25,9 +25,11 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.cpu2.CONFIG64=0
 ```
 
-* I have a variant, different branches on the git repo, in which Yocto supports for `armv8.2-a`
+* I have a variant, managing in branches on the git repo, in which Yocto supports for `armv8.2-a`
 
-### You are just a few commands away from running for `fvp-base`
+The take-away is we have a model ready-for-use that supports development for `armv8.2-a` that `Cortex-A55` is.
+
+### You are just a few commands away from having the `fvp-base` up and running
 
 Clone `meta-arm` and `poky`
 ```
