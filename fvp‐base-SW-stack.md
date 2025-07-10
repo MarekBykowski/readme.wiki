@@ -89,4 +89,5 @@ Other .config plays are described here https://github.com/MarekBykowski/meta-cxl
 ### BSP components for armv8.2-a arm64
 
 [[u‐boot]]  
+[[u-boot-32bit]]  
 [[Linux kernel]]  
