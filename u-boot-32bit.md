@@ -12,6 +12,6 @@ add-symbol-file /home/ubuntu/yocto/poky/arm32-aem-build/tmp/work/fvp_base_arm32-
 
 ### Fix mmu translations in u-boot
 
-First, find out how to write/read on the c15 system/control registers `B3.17 Organization of the CP15 registers in a VMSA implementation`
+First, find out how to write/read on the c15 system/control registers. Look up for `VMSA CP15 c15 register summary, IMPLEMENTATION DEFINED registers`
 
 
