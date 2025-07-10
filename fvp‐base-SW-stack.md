@@ -1,6 +1,7 @@
 ### Intro
 
 * by default `Yocto` (`meta-arm`) for the `fvp-base` platform model builds the SW for `fvp-base` `armv8.4-a` supporting `aarch64`. Whenever referenced `fvp-base` it is silently `fvp-base-arm64` (see `cluster0.has_arm_v8-4=1` for the version support below)
+
 ```
 FVP_Base_RevC-2xAEMvA
 ...
@@ -9,8 +10,9 @@ FVP_Base_RevC-2xAEMvA
 --parameter bp.virtioblockdevice.image_path=core-image-minimal-fvp-base-arm32-20250630100348.rootfs.wic
 --parameter cluster0.has_arm_v8-4=1
 ```
+
 * if `fvp-base` in `aarch32` requested then we build for `armv7` and run it on `fvp=base-arm32`. Note `--parameter cluster0.cpu2.CONFIG64=0`
-```
+
 ```
 FVP_Base_RevC-2xAEMvA
 ...
@@ -18,9 +20,9 @@ FVP_Base_RevC-2xAEMvA
 --parameter bp.flashloader0.fname=fip-fvp.bin
 --parameter bp.virtioblockdevice.image_path=core-image-minimal-fvp-base-arm32-20250630100348.rootfs.wic
 --parameter cluster0.has_arm_v8-4=1
-```
 --parameter cluster0.cpu2.CONFIG64=0
 ```
+
 * I have a variant, see the branches, in which Yocto supports for `armv8.2-a`
 * however Yocto has a machine `fvp-base-arm32` in which it builds and runs the model in `aarch32`. I have it up and running. When `fvp-base armv8.2-a` model requests `aarch32` it may request it per-CPU:
 ```
