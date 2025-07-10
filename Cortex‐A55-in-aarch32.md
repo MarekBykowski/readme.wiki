@@ -1,6 +1,8 @@
 ### Intro
 
-* by default `Yocto` (`meta-arm`) for the `fvp-base` platform model builds the SW for `fvp-base` `armv8.4-a` supporting `aarch64`. Whenever referenced `fvp-base` it is silently `fvp-base-arm64` (see `cluster0.has_arm_v8-4=1` for the version support below)
+* `fvp-base` platform model `FVP_Base_RevC-2xAEMvA` is ARM FastModels https://github.com/MarekBykowski/readme/wiki/ARM-Fast-Models
+* It is free of charge and can be downloaded form https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/Arm%20Architecture%20FVPs
+* `Yocto` (`meta-arm` layers) supports for building and running for the `fvp-base` platform model for `armv8.4-a` in `aarch64`. Whenever referenced `fvp-base` it silently refers to `fvp-base-arm64` (see `cluster0.has_arm_v8-4=1` for the version support below)
 
 ```
 FVP_Base_RevC-2xAEMvA
@@ -11,7 +13,7 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.has_arm_v8-4=1
 ```
 
-* if `fvp-base` in `aarch32` requested then we build for `armv7` and run it on `fvp=base-arm32`. Note `--parameter cluster0.cpu2.CONFIG64=0`
+* When `fvp-base` in `aarch32` requested then we build for `armv7` and run it on `fvp=base-arm32`. Note `--parameter cluster0.cpu2.CONFIG64=0`
 
 ```
 FVP_Base_RevC-2xAEMvA
@@ -25,7 +27,7 @@ FVP_Base_RevC-2xAEMvA
 
 * I have a variant, different branches on the git repo, in which Yocto supports for `armv8.2-a`
 
-### Quickly build and run BSP on fvp-base
+### Building and running for `fvp-base` is just a few commands
 
 Clone `meta-arm` and `poky`
 ```
@@ -49,3 +51,13 @@ source oe-init-build-env arm-aem-build
 ```
 
 ![image](https://github.com/user-attachments/assets/f46b520a-efbc-47f5-98bc-1697034002dc)
+
+
+### Connect with `armds` to the model
+
+(armds is not free and requests licensing)
+
+To enable the fully fledged development for armv8a we can connect the armds to it. See an excerpt from it
+
+<img width="1766" height="940" alt="image" src="https://github.com/user-attachments/assets/9aa6201b-f684-4400-a031-26116f184f39" />
+
