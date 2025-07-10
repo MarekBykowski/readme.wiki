@@ -11,8 +11,14 @@ FVP_Base_RevC-2xAEMvA
 ```
 * if `fvp-base` in `aarch32` requested then we build for `armv7` and run it on `fvp=base-arm32`. Note `--parameter cluster0.cpu2.CONFIG64=0`
 ```
+```
 FVP_Base_RevC-2xAEMvA
 ...
+--parameter bp.secureflashloader.fname=bl1-fvp.bin
+--parameter bp.flashloader0.fname=fip-fvp.bin
+--parameter bp.virtioblockdevice.image_path=core-image-minimal-fvp-base-arm32-20250630100348.rootfs.wic
+--parameter cluster0.has_arm_v8-4=1
+```
 --parameter cluster0.cpu2.CONFIG64=0
 ```
 * I have a variant, see the branches, in which Yocto supports for `armv8.2-a`
