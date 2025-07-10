@@ -2,7 +2,7 @@
 
 * `fvp-base` platform model `FVP_Base_RevC-2xAEMvA` is ARM FastModels https://github.com/MarekBykowski/readme/wiki/ARM-Fast-Models
 * It is free of charge and can be downloaded form https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/Arm%20Architecture%20FVPs
-* `Yocto` (`meta-arm` layers) supports out-of-the-box for building and running for the `fvp-base` platform model for `armv8.4-a` in `aarch64`. See the version we request the model to simulate with `--parameter cluster0.has_arm_v8-4=1`
+* `Yocto` (`meta-arm` layers) supports out-of-the-box for building and running for the `fvp-base` platform model for `armv8.4-a` in `aarch64`
 
 ```
 FVP_Base_RevC-2xAEMvA
