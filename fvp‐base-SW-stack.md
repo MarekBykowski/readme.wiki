@@ -23,11 +23,7 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.cpu2.CONFIG64=0
 ```
 
-* I have a variant, see the branches, in which Yocto supports for `armv8.2-a`
-* however Yocto has a machine `fvp-base-arm32` in which it builds and runs the model in `aarch32`. I have it up and running. When `fvp-base armv8.2-a` model requests `aarch32` it may request it per-CPU:
-```
---parameter cluster0.cpu1.CONFIG64=0
-```
+* I have a variant, different branches on the git repo, in which Yocto supports for `armv8.2-a`
 
 ### Quickly build and run BSP on fvp-base
 
