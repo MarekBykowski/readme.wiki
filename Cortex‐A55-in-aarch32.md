@@ -13,7 +13,7 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.has_arm_v8-4=1
 ```
 
-* When `fvp-base` in `aarch32` requested then we build for `armv7a` and run it on `fvp-base-arm32` platform model. Note `--parameter cluster0.cpu2.CONFIG64=0` that zeros `CONFIG64` making the cpu2 coming out of reset to `aarch32`.
+* If `fvp-base` in `aarch32` is in request then we build for `armv7a` and run it on the `fvp-base` with CPUs coming out of reset in `aarch32`. See parameter `cluster0.cpu2.CONFIG64=0` passed to the model. You can also note from here an execution state is configured perCPU.
 
 ```
 FVP_Base_RevC-2xAEMvA
