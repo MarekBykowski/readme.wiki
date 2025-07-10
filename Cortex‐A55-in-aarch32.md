@@ -27,7 +27,7 @@ FVP_Base_RevC-2xAEMvA
 
 * I have a variant, different branches on the git repo, in which Yocto supports for `armv8.2-a`
 
-### Building and running for `fvp-base` is just a few commands
+### You are just a few commands away from running for `fvp-base`
 
 Clone `meta-arm` and `poky`
 ```
@@ -53,11 +53,11 @@ source oe-init-build-env arm-aem-build
 ![image](https://github.com/user-attachments/assets/f46b520a-efbc-47f5-98bc-1697034002dc)
 
 
-### Connect with `armds` to the model
+### Connect to the model with `armds` 
 
 (armds is not free and requests licensing)
 
-To enable the fully fledged development for armv8a we can connect the armds to it. See an excerpt from it
+To enable the fully fledged development for armv8a we can connect the armds to to the model. See an excerpt from it
 
 <img width="1766" height="940" alt="image" src="https://github.com/user-attachments/assets/9aa6201b-f684-4400-a031-26116f184f39" />
 
