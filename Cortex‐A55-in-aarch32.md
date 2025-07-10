@@ -28,6 +28,7 @@ FVP_Base_RevC-2xAEMvA
 * I have a variant, managing in branches on the git repo, in which Yocto supports for `armv8.2-a`
 
 The **take-away** here is we have a model ready-for-use that supports development for `armv8.2-a` `Cortex-A55` is based on.
+Also any change/PoC request to the system behavior to eg. `exception vectors`, `mmu`, etc. can be implemented and test-run on the model.
 
 ### You are just a few commands away from having the `fvp-base` up and running
 
@@ -57,9 +58,9 @@ source oe-init-build-env arm-aem-build
 
 ### Connect to the model with `armds` 
 
-(armds is not free and requests licensing)
+(`armds` is not free and requests licensing)
 
-To enable the fully fledged development for armv8a we can connect the armds to to the model. See an excerpt from it
+To enable the fully fledged development for `armv8a` in either `aarch64` or `aarch32` we can connect the armds to to the `fvp-model` model. See an excerpt from it below
 
 <img width="1766" height="940" alt="image" src="https://github.com/user-attachments/assets/9aa6201b-f684-4400-a031-26116f184f39" />
 
