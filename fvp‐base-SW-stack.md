@@ -1,10 +1,13 @@
 ### Intro
 
-* by default `Yocto` (`meta-arm`) for the `fvp-base` platform model builds the SW for `fvp-base` `armv8.4-a` that runs `arm64`
+* by default `Yocto` (`meta-arm`) for the `fvp-base` platform model builds the SW for `fvp-base` `armv8.4-a` that runs `arm64` (see  `cluster0.has_arm_v8-4=1` below)
 
 ```
 FVP_Base_RevC-2xAEMvA
 ...
+--parameter bp.secureflashloader.fname=bl1-fvp.bin
+--parameter bp.flashloader0.fname=fip-fvp.bin
+--parameter bp.virtioblockdevice.image_path=core-image-minimal-fvp-base-arm32-20250630100348.rootfs.wic
 --parameter cluster0.has_arm_v8-4=1
 ```
 
