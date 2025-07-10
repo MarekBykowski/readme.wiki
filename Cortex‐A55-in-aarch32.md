@@ -27,7 +27,7 @@ FVP_Base_RevC-2xAEMvA
 
 * I have a variant, managing in branches on the git repo, in which Yocto supports for `armv8.2-a`
 
-The take-away is we have a model ready-for-use that supports development for `armv8.2-a` that `Cortex-A55` is.
+The **take-away** here is we have a model ready-for-use that supports development for `armv8.2-a` `Cortex-A55` is based on.
 
 ### You are just a few commands away from having the `fvp-base` up and running
 
