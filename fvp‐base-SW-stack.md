@@ -11,7 +11,7 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.has_arm_v8-4=1
 ```
 
-* I have a variant, see the branches, in which Yocto builds and starts for `armv8.2-a`
+* I have a variant, see the branches, in which Yocto supports for `armv8.2-a`
 * by default Yocto supports `fvp-base` in `aarch64`. Whenever referenced `fvp-base` it is silently `fvp-base-arm64`
 * however Yocto has a machine `fvp-base-arm32` in which it builds and runs the model in `aarch32`. I have it up and running. When `fvp-base armv8.2-a` model requests `aarch32` it may request it per-CPU:
 ```
