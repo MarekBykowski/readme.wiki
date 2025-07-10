@@ -25,10 +25,11 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.cpu2.CONFIG64=0
 ```
 
-* I have a variant, managing in branches on the git repo, in which Yocto supports for `armv8.2-a`
+* Cortex-A55 is armv8.2-a. We have a variant, managing on the git branches, in which Yocto supports for `armv8.2-a`
 
-The **take-away** here is we have a model ready-for-use that supports development for `armv8.2-a` `Cortex-A55` is based on.
-Also any change/PoC request to the system behavior to eg. `exception vectors`, `mmu`, etc. can be implemented and test-run on the model.
+The **take-away** from here is we have a model ready-for-use that supports development for `armv8.2-a` `Cortex-A55` is compliant to.
+
+Note also any request-for-change/PoC to the system behavior, eg. `exception vectors`, `mmu`, etc. can be implemented and test-run on the model.
 
 ### You are just a few commands away from having the `fvp-base` up and running
 
