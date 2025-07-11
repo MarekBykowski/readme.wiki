@@ -17,3 +17,7 @@ add-symbol-file /home/ubuntu/yocto/poky/arm32-aem-build/tmp/work/fvp_base_arm32-
 ```
 print /x $ttbcr
 ```
+From C
+```
+asm volatile("mrc p15, 0, %0, c2, c0, 2" : "=r" (ttbcr) : : "memory");
+```
