@@ -22,3 +22,9 @@ From C
 asm volatile("mrc p15, 0, %0, c2, c0, 2" : "=r" (ttbcr) : : "memory");
 ```
 From `armds` check if `system control reg.M` is set `print /t $sctlr`
+```
+print /x $HTTBR
+print /x $HTCR
+print /x $HSCTLR
+```
+
