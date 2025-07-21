@@ -15,7 +15,7 @@ FVP_Base_RevC-2xAEMvA
 
 * `Cortex-A55` is `armv8.2-a`. We have added a support in Yocto for `armv8.2-a`
 
-A **take-away** from here is we have a system based on `Docker` Containerization ready-for-use that supports pre-development for `Cortex-A55` before the Silicon takes in. Any of such as proof-of-concept, request-for-change to the system behavior, eg. around `exception vectors`, `mmu`, etc. can be implemented and test-run on the model ad then easily populated onto the real HW.
+A **take-away** from here is we have a system based on `Docker` Containerization ready-for-use that supports pre-development for `Cortex-A55` before the Silicon takes in. Any of such as proof-of-concept, request-for-change to the system behavior, eg. around `exception vectors`, `mmu`, etc. can be implemented and test-run on the model ad then easily moved onto the real HW.
 
 ### You are just a few steps away from having the `fvp-base` up and running
 
