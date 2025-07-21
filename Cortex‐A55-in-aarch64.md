@@ -13,9 +13,9 @@ FVP_Base_RevC-2xAEMvA
 --parameter cluster0.has_arm_v8-4=1
 ```
 
-* `Cortex-A55` is `armv8.2-a`. We have added a support in Yocto for `armv8.2-a`
+* `Cortex-A55` is `armv8.2-a`. We have added support in Yocto for `armv8.2-a`
 
-A **take-away** from here is we have a system based on `Docker` Containerization ready-for-use that supports pre-development for `Cortex-A55` before the Silicon takes in. Any of such as proof-of-concept, request-for-change to the system behavior, eg. around `exception vectors`, `mmu`, etc. can be implemented and test-run on the model ad then easily moved onto the real HW.
+A **take-away** from here is we have a system based on `Docker` Containerization ready-for-use that supports pre-development for `Cortex-A55` before the Silicon takes in. Any of such as proof-of-concept, request-for-change to the system behavior, eg. around `exception vectors`, `mmu`, etc. can be implemented and test-run on the model and zero-effort moved onto the real HW.
 
 ### You are just a few steps away from having the `fvp-base` up and running
 
@@ -50,7 +50,6 @@ To enable the fully fledged development for we can connect the armds to to the `
 
 <img width="1275" height="891" alt="image" src="https://github.com/user-attachments/assets/6a51300a-ce02-44c5-beb0-2da8ee60d45e" />
 
-
 ### The environment is based on Docker containerization
 
-Read details in here https://github.com/MarekBykowski/docker/wiki/Docker-eco%E2%80%90system-for-ARM
+Read on here https://github.com/MarekBykowski/docker/wiki/Docker-eco%E2%80%90system-for-ARM
