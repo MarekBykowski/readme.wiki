@@ -10,3 +10,9 @@ gh-md-to-html yourfile.md -p \<name\>.pdf
 ```
 
 The `-p` option declares under which file name to save the resulting pdf file; the `"<name>"` is automatically replaced with the name of your input file.
+
+### Run with internal links
+
+```
+sudo wkhtmltopdf  --disable-smart-shrinking  --lowquality --enable-external-links --enable-internal-links --load-error-handling ignore <md file> <pdf file>
+```
