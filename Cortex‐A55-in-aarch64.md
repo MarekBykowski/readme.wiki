@@ -40,7 +40,7 @@ source oe-init-build-env arm-aem-build
 ./run.sh
 ```
 
-![image](https://github.com/user-attachments/assets/f46b520a-efbc-47f5-98bc-1697034002dc)
+<img width="1275" height="891" alt="image" src="https://github.com/user-attachments/assets/6a51300a-ce02-44c5-beb0-2da8ee60d45e" />
 
 
 ### Connect to the model with `armds` 
