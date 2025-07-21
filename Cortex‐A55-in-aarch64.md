@@ -49,3 +49,8 @@ source oe-init-build-env arm-aem-build
 To enable the fully fledged development for we can connect the armds to to the `fvp-model` model. See an excerpt from it below
 
 <img width="1275" height="891" alt="image" src="https://github.com/user-attachments/assets/6a51300a-ce02-44c5-beb0-2da8ee60d45e" />
+
+
+### The environment is based on Docker containerization
+
+Read details in here https://github.com/MarekBykowski/docker/wiki/Docker-eco%E2%80%90system-for-ARM
