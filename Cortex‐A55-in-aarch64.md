@@ -40,14 +40,10 @@ source oe-init-build-env arm-aem-build
 ./run.sh
 ```
 
-<img width="1275" height="891" alt="image" src="https://github.com/user-attachments/assets/6a51300a-ce02-44c5-beb0-2da8ee60d45e" />
-
-
 ### Connect to the model with `armds` 
 
 (`armds` is not free and requests licensing)
 
 To enable the fully fledged development for we can connect the armds to to the `fvp-model` model. See an excerpt from it below
 
-<img width="1766" height="940" alt="image" src="https://github.com/user-attachments/assets/9aa6201b-f684-4400-a031-26116f184f39" />
-
+<img width="1275" height="891" alt="image" src="https://github.com/user-attachments/assets/6a51300a-ce02-44c5-beb0-2da8ee60d45e" />
