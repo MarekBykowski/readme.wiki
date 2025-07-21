@@ -2,7 +2,7 @@
 
 * `fvp-base` platform model `FVP_Base_RevC-2xAEMvA` is ARM FastModels https://github.com/MarekBykowski/readme/wiki/ARM-Fast-Models
 * It is free of charge and can be downloaded form https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/Arm%20Architecture%20FVPs
-* `Yocto` (`meta-arm` layers) supports building and running for the `fvp-base` platform model for `armv8.4-a` in `aarch64`
+* `Yocto` (`meta-arm` layer) supports building and running for the `fvp-base` platform model for `armv8.4-a`
 
 ```
 FVP_Base_RevC-2xAEMvA
@@ -39,6 +39,8 @@ cd <your_path>/poky
 source oe-init-build-env arm-aem-build
 ./run.sh
 ```
+
+<img width="884" height="878" alt="image" src="https://github.com/user-attachments/assets/557f72fb-4f1e-4f54-88a2-7d272158aa76" />
 
 ### Connect to the model with `armds` 
 
