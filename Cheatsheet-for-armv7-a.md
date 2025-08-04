@@ -12,4 +12,6 @@
 
 Addresses two translations:
 - Sets up and manages its own translation tables, translates the virtual addresses to address physical memory
+  - HTTBR, HTCR
 - And creates and manages Stage-2 translation tables for each of its guests
+  - VTTBR, VTCR
