@@ -10,6 +10,6 @@
 
 ### Virtualization
 
-The PL2 MMU is used in Hyp mode to translate the virtual addresses that the Hypervisor uses
-to address physical memory. Apart from setting up and managing its own translation tables, a
-Hypervisor has to create and manage Stage 2 translation tables for each of its guests.
+Addresses two translations:
+- Translate the virtual addresses that the Hypervisor uses to address physical memory
+- Apart from setting up and managing its own translation tables, a Hypervisor has to create and manage Stage 2 translation tables for each of its guests
