@@ -1,6 +1,6 @@
 [**HOME**](Home) -> [Yocto](Yocto)
 
-### SW stack and simulator to run it on
+### SW stack and something to run it on
 
 The idea behind these undertakings is very simple: **facilitate BSP ARM{v8,v7} development without the ARM HW underneath** from reset/ROM bootloader all the way up to Linux OS.
 
