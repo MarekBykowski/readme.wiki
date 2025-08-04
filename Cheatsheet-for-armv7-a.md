@@ -8,7 +8,7 @@
 <img width="451" height="526" alt="image" src="https://github.com/user-attachments/assets/a6d6f9a0-8c99-40fa-bc9e-680a2798a5c4" />
 
 
-### Virtualization
+### Hypervisor/virtualization
 
 Addresses two translations:
 - Sets up and manages its own translation tables, translates the virtual addresses to address physical memory
