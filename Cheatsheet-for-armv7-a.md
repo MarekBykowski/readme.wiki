@@ -11,5 +11,5 @@
 ### Virtualization
 
 Addresses two translations:
-- Translate the virtual addresses that the Hypervisor uses to address physical memory
-- Apart from setting up and managing its own translation tables, a Hypervisor has to create and manage Stage 2 translation tables for each of its guests
+- Sets up and manages its own translation tables, translates the virtual addresses to address physical memory
+- And creates and manages Stage-2 translation tables for each of its guests
