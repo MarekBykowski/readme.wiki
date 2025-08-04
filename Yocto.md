@@ -1,6 +1,6 @@
 [**HOME**](Home) -> [Yocto](Yocto)
 
-The idea behind these undertakings is very simple: **facilitate BSP ARMv8 development without the ARM HW underneath** from reset/ROM bootloader all the way up to Linux OS.
+The idea behind these undertakings is very simple: **facilitate BSP ARM{v8,v7} development without the ARM HW underneath** from reset/ROM bootloader all the way up to Linux OS.
 
 To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the simulator:
 - FastModel/SystemC simulator/s https://developer.arm.com/documentation/100966/1127/Introduction-to-FVPs/Types-of-FVP?lang=en, license-managed FVPs, or free-of-charge FVPs. 
