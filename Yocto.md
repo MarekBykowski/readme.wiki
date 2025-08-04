@@ -1,5 +1,7 @@
 [**HOME**](Home) -> [Yocto](Yocto)
 
+### SW stack and simulator to run it on
+
 The idea behind these undertakings is very simple: **facilitate BSP ARM{v8,v7} development without the ARM HW underneath** from reset/ROM bootloader all the way up to Linux OS.
 
 To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the simulator:
@@ -8,9 +10,10 @@ To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the 
 - For arm32 (aarch34) - BL1 (Trusted ROM), BL2 (Trusted Boot Firmware), BL32 (EL3 Runtime Services), BL33 (Non-trusted Firmware/U-boot) 
 - For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
 
-Cheet
+### Cheetsheet for arm{v7,v8}-a
 
-Free-of-charge FVPs are:
+### Free-of-charge FVPs are:
+
 - `AEM` (`Architecture Envelope Models`)
   - AEMs are generic FVPs suitable for early Arm Architecture exploration
   - see details [[fvp‐base]]
