@@ -12,6 +12,8 @@ To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the 
 
 ### Cheetsheet for arm{v7,v8}-a
 
+[[cheatsheet for armv7-a]]  
+
 ### Free-of-charge FVPs are:
 
 - `AEM` (`Architecture Envelope Models`)
