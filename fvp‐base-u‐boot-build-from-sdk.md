@@ -2,6 +2,8 @@ First of all you have to meet host requrements for the tools installed. I'm list
 
 ```
 sudo apt-get -y update 
-sudo apt-get -y install u-boot-tools libssl-dev
+sudo apt-get -y install u-boot-tools libssl-dev 
+# fatal error: gnutls/gnutls.h: No such file or director
+sudo apt-get -y install libgnutls28-dev 
 ```
 
