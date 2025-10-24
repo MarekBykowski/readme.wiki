@@ -16,7 +16,7 @@ To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the 
 
 ### Free-of-charge FVPs are:
 
-- `AEM` (`Architecture Envelope Models`)
+- `FVP-AEM` (`Fixed-Virtual-Platform Architecture-Envelope-Models`)
   - AEMs are generic FVPs suitable for early Arm Architecture exploration
   - see details [[fvp‐base]]
 - `Corstone Ecosystem FVP`, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
