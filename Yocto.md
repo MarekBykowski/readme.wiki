@@ -22,6 +22,9 @@ To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the 
 - `Corstone Ecosystem FVP`, the IoT systems https://developer.arm.com/Tools%20and%20Software/Fixed%20Virtual%20Platforms/IoT%20FVPs
   - `Corstone-1000`:
     - provides a flexible compute architecture that combines Cortex-A and Cortex-M processors with the optional CryptoCell-312 cryptographic accelerator
+    - pre-verified Corstone SSE-710 subsystem that provides a flexible compute architecture that combines Cortex®‑A and Cortex®‑M processors
+    - support for Cortex®‑A32, Cortex®‑A35 and Cortex®‑A53 processors
+    - two expansion systems for M-Class (or other) processors for adding sensors, connectivity, video, audio and machine learning at the edge
     - supported from Yocto
     - [details](#arm-corstone-1000)
   - `Corstone-500`; discontinued support from Yocto
