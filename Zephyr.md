@@ -1,5 +1,25 @@
 ### Zephyr for Cortex-A
 
+### Install required dependencies
+```
+sudo apt install --no-install-recommends git cmake ninja-build gperf \
+  ccache dfu-util device-tree-compiler wget python3-dev python3-venv python3-tk \
+  xz-utils file make gcc gcc-multilib g++-multilib libsdl2-dev libmagic1
+```
+
+### Verify
+```
+cmake --version
+python3 --version
+dtc --version
+```
+
+### Install `west`
+```
+pip install west
+```
+
+
 ### Get the source code
 ```
 west init ~/zephyrproject
