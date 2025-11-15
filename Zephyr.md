@@ -14,6 +14,11 @@ python3 --version
 dtc --version
 ```
 
+### Upgrade pip. Old pips are slower at dependency resolution. Make sure you are using pip >= 23.x 
+```
+pip install --upgrade pip
+```
+
 ### Install `west`
 ```
 pip install west
