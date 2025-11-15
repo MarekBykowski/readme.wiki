@@ -27,6 +27,16 @@ cd ~/zephyrproject
 west update
 ```
 
+### Export a [Zephyr CMake package](https://docs.zephyrproject.org/latest/build/zephyr_cmake_package.html#cmake-pkg)
+```
+west zephyr-export
+```
+
+### Install Python dependencies using west packages.
+```
+west -v packages pip --install
+```
+
 What it does under-the-hood is described here https://docs.zephyrproject.org/latest/develop/west/basics.html#west-init-and-west-update
 
 ### .config
