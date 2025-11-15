@@ -14,7 +14,8 @@ python3 --version
 dtc --version
 ```
 
-### Upgrade pip. Old pips are slower at dependency resolution. Make sure you are using pip >= 23.x 
+### Upgrade pip
+Old pips are slower at dependency resolution. Make sure you are using pip >= 23.x 
 ```
 pip install --upgrade pip
 ```
@@ -24,13 +25,15 @@ pip install --upgrade pip
 pip install west
 ```
 
-
 ### Get the source code
 ```
 west init ~/zephyrproject
 cd ~/zephyrproject
 west update
 ```
+What it does under-the-hood is described here https://docs.zephyrproject.org/latest/develop/west/basics.html#west-init-and-west-update
+and here https://docs.zephyrproject.org/latest/develop/west/basics.html#
+
 
 ### Export a [Zephyr CMake package](https://docs.zephyrproject.org/latest/build/zephyr_cmake_package.html#cmake-pkg)
 ```
@@ -44,10 +47,7 @@ west -v packages pip --install
 west packages pip --install --pip-args="-vv"
 ```
 
-What it does under-the-hood is described here https://docs.zephyrproject.org/latest/develop/west/basics.html#west-init-and-west-update
-
 ### .config
-
 Get the .config (Linux like)
 ```
 cd build
