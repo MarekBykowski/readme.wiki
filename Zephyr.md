@@ -79,7 +79,7 @@ west build -p always -b qemu_cortex_a53 samples/basic/blinky
 
 The `blinky` app with `qemu_cortex_a53` didn't work with me so I run instead the `Helo World` from intel arch
 ```
-west build -p always -b qemu_x86 samples/hello_world
+west build -p always -b qemu_cortex_a53 samples/hello_world
 west build -t run
 ```
  
