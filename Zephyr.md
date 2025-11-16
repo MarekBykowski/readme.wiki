@@ -53,6 +53,10 @@ cd ~/zephyrproject/zephyr
 west sdk install
 ```
 
+You can specify the SDK installation destination and which architecture of toolchains to install. See command below for help:
+```
+west sdk install --help
+```
 
 ### .config
 Get the .config (Linux like)
