@@ -43,8 +43,8 @@ west zephyr-export
 ### Install Python dependencies using west packages.
 ```
 west -v packages pip --install
-# or may be better
-west packages pip --install --pip-args="-vv"
+# or may be better but does't work :)
+# west packages pip --install --pip-args="-vv"
 ```
 
 ### .config
