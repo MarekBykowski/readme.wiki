@@ -47,6 +47,13 @@ west -v packages pip --install
 # west packages pip --install --pip-args="-vv"
 ```
 
+### Install the Zephyr toolchain using the `west sdk install`
+```
+cd ~/zephyrproject/zephyr
+west sdk install
+```
+
+
 ### .config
 Get the .config (Linux like)
 ```
