@@ -60,6 +60,23 @@ west sdk install --help
 
 Run `west sdk` to see what and where got installed. Also run with help to see other options.
 
+### Run the `blinky` app
+See the boards supported
+```
+west boards
+```
+
+``` 
+cd ~/zephyrproject/zephyr
+west build -p always -b <your-board-name> samples/basic/blinky
+```
+
+eg. 
+```
+cd ~/zephyrproject/zephyr
+west build -p always -b qemu_cortex_a53 samples/basic/blinky
+```
+
 ### .config
 Get the .config (Linux like)
 ```
