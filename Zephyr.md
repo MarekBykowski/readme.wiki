@@ -58,6 +58,8 @@ You can specify the SDK installation destination and which architecture of toolc
 west sdk install --help
 ```
 
+Run `west sdk` to see what and where got installed. Also run with help to see other options.
+
 ### .config
 Get the .config (Linux like)
 ```
