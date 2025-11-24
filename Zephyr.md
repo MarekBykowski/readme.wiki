@@ -2,6 +2,9 @@
 
 Litarature:
 - https://docs.zephyrproject.org/latest/develop/getting_started/index.html#getting-started
+- https://docs.zephyrproject.org/latest/hardware/porting/board_porting.html
+
+
 
 ### Install required dependencies
 ```
