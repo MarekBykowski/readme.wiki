@@ -1,4 +1,7 @@
-### Zephyr for Cortex-A
+### Zephyr for Cortex-{A,M}
+
+Litarature:
+- https://docs.zephyrproject.org/latest/develop/getting_started/index.html#getting-started
 
 ### Install required dependencies
 ```
