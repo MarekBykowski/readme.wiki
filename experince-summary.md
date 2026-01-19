@@ -18,8 +18,11 @@
     - ARM FVP
     - ARM-DS
     - Yocto
-
 - Development for memory-controlled Address Span Extender around Linux kernel onIntel’s Agilex boards
   - page fault mechanism around Linux kernel arm64
   - implemented at EL1 and EL0
+- HW bring-up, Board Support Package for ARMv7/v8 (Cortex-A15, A53, A57, Cortex-M4), Board Customization, Drivers Development
+  - generally, my role is being around the SoC that can be wrapped up around
+
+
 
