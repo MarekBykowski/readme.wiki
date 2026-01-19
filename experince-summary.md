@@ -12,3 +12,10 @@
 - Docker/Singularity Containers
 
 ### ARM
+
+- ARM Fast Models/FVP base at Tieto. I have prepared and commissioned an ARM pre-silicon simulation environment https://github.com/MarekBykowski/readme/wiki/Yocto
+  - facilitate BSP ARM{v8,v7} development without the ARM HW underneath from reset/ROM bootloader all the way up to Linux OS
+    - ARM FVP
+    - ARM-DS
+    - Yocto
+
