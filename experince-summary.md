@@ -23,6 +23,10 @@
   - implemented at EL1 and EL0
 - HW bring-up, Board Support Package for ARMv7/v8 (Cortex-A15, A53, A57, Cortex-M4), Board Customization, Drivers Development
   - generally, my role is being around the SoC that can be wrapped up around
+  - bl (boot-loader) development 
+  - CPU speculation exploits and mitigations
+  - tf-a, tf-a-tests
+  - Cortex-A15, Cortex-A53 and A57
 
 
 
