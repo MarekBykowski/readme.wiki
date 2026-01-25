@@ -61,3 +61,13 @@ Cycle suggestions:
 
 
 (Some terminals use Ctrl-] / Ctrl-[.)
+
+### Useful commands
+
+```
+:Copilot enable
+:Copilot disable
+:Copilot status
+:Copilot panel
+:Copilot panel
+```
