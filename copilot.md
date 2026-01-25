@@ -1,7 +1,6 @@
 Copilot needs vim 9.1>
 
-### Vim 9.1
-
+### Install latest vim
 ```
 git clone https://github.com/vim/vim.git
 cd vim
