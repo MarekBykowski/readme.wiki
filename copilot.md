@@ -30,7 +30,17 @@ cd ~/.vim/bundle
 git clone https://github.com/github/copilot.vim.git
 ```
 
-https://github.com/github/copilot.vim
+### Run it
+
+Inside Vim:
+```
+:Copilot setup
+```
+Vim shows a GitHub login URL -> Open it in a browser -> Paste the code -> Done ✅
+
+```
+:Copilot status
+```
 
 ### Install `copilot CLI`
 
