@@ -77,7 +77,7 @@ Cycle suggestions:
 If Tab is already used for indent/completion, remap accept:
 ```
 imap <silent><script><expr> <C-J> copilot#Accept("\<CR>")
-``
+```
 
 Now accept suggestions with:
 ```
