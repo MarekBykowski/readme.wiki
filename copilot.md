@@ -1,3 +1,22 @@
+### Vim 9.1>
+
+```
+git clone https://github.com/vim/vim.git
+cd vim
+./configure \
+   --with-features=huge \
+   --enable-multibyte \
+   --enable-python3interp=yes \
+   --enable-luainterp=yes \
+   --enable-perlinterp=yes \
+   --enable-rubyinterp=yes \
+   --enable-cscope \
+   --enable-gui=no \
+   --prefix=/usr/local; \
+make -j"$(nproc)"
+sudo make install
+```
+
 ### Install copilot
 
 ```
