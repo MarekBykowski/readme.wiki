@@ -71,3 +71,15 @@ Cycle suggestions:
 :Copilot panel
 :Copilot panel
 ```
+
+### Tab Key Conflict Fix (very common)
+
+If Tab is already used for indent/completion, remap accept:
+```
+imap <silent><script><expr> <C-J> copilot#Accept("\<CR>")
+``
+
+Now accept suggestions with:
+```
+Ctrl + J
+```
