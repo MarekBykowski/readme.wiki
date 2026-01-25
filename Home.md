@@ -1,6 +1,7 @@
 Welcome to the readme wiki!
 
 [[git - move partial changes across commits]]  
+[[copilot]]  
 [[md to pdf]]  
 [[Linux Kernel facilities]]  
 [[Bit manipulation]]  
