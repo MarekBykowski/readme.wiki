@@ -47,3 +47,17 @@ Vim shows a GitHub login URL -> Open it in a browser -> Paste the code -> Done �
 ```
 curl -fsSL https://gh.io/copilot-install | bash
 ```
+
+### Basic Usage
+
+Copilot shows gray inline suggestions while you type.
+- Accept / Reject
+  - Accept suggestion → Tab
+  - Reject → Esc
+
+Cycle suggestions:
+- Alt-]   " next suggestion
+- Alt-[   " previous suggestion
+
+
+(Some terminals use Ctrl-] / Ctrl-[.)
