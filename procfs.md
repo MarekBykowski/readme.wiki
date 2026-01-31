@@ -1,3 +1,16 @@
+### What it provides
+```
+/proc/my_bool
+```
+
+```
+echo 1 > /proc/my_bool → set true
+
+echo 0 > /proc/my_bool → set false
+
+cat /proc/my_bool → prints 0 or 1
+```
+
 ```
 // my_bool.c
 #include <linux/module.h>
@@ -75,4 +88,14 @@ module_exit(my_bool_exit);
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("Simplest procfs boolean driver");
 MODULE_AUTHOR("you");
+```
+
+```
+obj-m += my_bool.o
+
+all:
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
+
+clean:
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
 ```
