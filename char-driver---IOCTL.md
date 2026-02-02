@@ -1,3 +1,4 @@
+```
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
@@ -198,3 +199,4 @@ module_exit(my_exit);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("example");
 MODULE_DESCRIPTION("Polished character device with ioctl (LKM)");
+```
