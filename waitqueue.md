@@ -1,3 +1,5 @@
+[Home](#wiki/Linux-kernel-rehearsal)
+
 ```
 static DECLARE_WAIT_QUEUE_HEAD(my_wq);
 static int data_ready;
