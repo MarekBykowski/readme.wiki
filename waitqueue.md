@@ -1,4 +1,5 @@
 [Home](#wiki/Linux-kernel-rehearsal)
+[Set up access to private repos](#set-up-access-to-private-repos)
 
 ```
 static DECLARE_WAIT_QUEUE_HEAD(my_wq);
