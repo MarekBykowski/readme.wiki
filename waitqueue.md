@@ -1,4 +1,4 @@
-[Home](#wiki/Linux-kernel-rehearsal)
+[Home](https://github.com/MarekBykowski/readme/wiki/Linux-kernel-rehearsal)
 
 ```
 static DECLARE_WAIT_QUEUE_HEAD(my_wq);
