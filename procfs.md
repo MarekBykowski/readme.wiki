@@ -5,10 +5,8 @@
 
 ```
 echo 1 > /proc/my_bool → set true
-
 echo 0 > /proc/my_bool → set false
-
-cat /proc/my_bool → prints 0 or 1
+cat /proc/my_bool # prints 0 or 1
 ```
 
 ```
