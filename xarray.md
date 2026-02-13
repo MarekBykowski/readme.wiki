@@ -1,6 +1,6 @@
 It’s a sparse, scalable, tree-backed `array of pointers`
 
-Eg. place `some_pointer1` at index `42`.
+Eg. place `some_pointer2` at index `1000000000`.
 
 Without allocating a billion elements.
 
@@ -20,7 +20,7 @@ void example(void)
     xa_store(&my, 1000000000, some_pointer3, GFP_KERNEL);
 
     ptr = xa_load(&my_xa, 42);
-    ptr = xa_load(&my_xa, 42);
-    ptr = xa_load(&my_xa, 42);
+    ptr = xa_load(&my_xa, 10);
+    ptr = xa_load(&my_xa, 1000000000);
 }
 ```
