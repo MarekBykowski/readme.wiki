@@ -1,5 +1,19 @@
 [Home](https://github.com/MarekBykowski/readme/wiki/Linux-kernel-rehearsal)
 
+`wait_event(my_wq, condition)` does:
+- Add current task to wait queue
+- Set state TASK_UNINTERRUPTIBLE
+- Schedule
+- Wakeup
+- Re-check condition
+- Exit when true
+
+`wake_up(&my_wq)`:
+- Iterates wait queue list
+- Marks tasks runnable
+- Moves them to runqueue
+- They resume after schedule()
+
 ```
 #include <linux/module.h>
 #include <linux/kernel.h>
