@@ -1,24 +1,61 @@
 [Home](https://github.com/MarekBykowski/readme/wiki/Linux-kernel-rehearsal)
 
 ```
+#include <linux/module.h>
+#include <linux/kernel.h>
+#include <linux/init.h>
+#include <linux/kthread.h>
+#include <linux/wait.h>
+#include <linux/delay.h>
+
 static DECLARE_WAIT_QUEUE_HEAD(my_wq);
 static int data_ready;
 
-int consumer(void)
+static struct task_struct *consumer_task;
+static struct task_struct *producer_task;
+
+static int consumer_thread(void *arg)
 {
-    pr_info("Waiting...\n");
+    pr_info("Consumer: waiting...\n");
 
-    wait_event(my_wq, data_ready);
+    wait_event(my_wq, data_ready != 0);
 
-    pr_info("Woken up!\n");
+    pr_info("Consumer: woken up!\n");
+
     return 0;
 }
 
-void producer(void)
+static int producer_thread(void *arg)
 {
     msleep(1000);
 
-    data_ready = 1;
+    pr_info("Producer: setting data_ready\n");
+
+    /* Important: condition first */
+    WRITE_ONCE(data_ready, 1);
+
+    /* Then wake */
     wake_up(&my_wq);
+
+    return 0;
 }
+
+static int __init my_init(void)
+{
+    data_ready = 0;
+
+    consumer_task = kthread_run(consumer_thread, NULL, "consumer");
+    producer_task = kthread_run(producer_thread, NULL, "producer");
+
+    return 0;
+}
+
+static void __exit my_exit(void)
+{
+    pr_info("Module exit\n");
+}
+
+module_init(my_init);
+module_exit(my_exit);
+MODULE_LICENSE("GPL");
 ```
