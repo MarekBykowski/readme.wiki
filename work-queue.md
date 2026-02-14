@@ -4,7 +4,7 @@ A `workqueue` is a kernel mechanism that lets you:
 
 Use it when:
 - You are in atomic context and cannot sleep
-- do_heavy_work(); You do: queue_work(...); return immediately;
+- `do_heavy_work()`; `queue_work(...)`; `return immediately`;
 - You need process context
 
 ```
