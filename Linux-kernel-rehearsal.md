@@ -1,5 +1,6 @@
 [[procfs]]  
 [[completion]]  
 [[waitqueue]]  
+[[work queue]]  
 [[CONFIG_DYNAMIC_DEBUG]]  
 [[xarray]]  
