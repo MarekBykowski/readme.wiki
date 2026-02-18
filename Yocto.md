@@ -2,6 +2,8 @@
 
 ### SW stack and something to run it on
 
+#### Cortex-A Profile CPU
+
 The idea behind these undertakings is very simple: **facilitate BSP ARM{v8,v7} development without the ARM HW underneath** from `reset/ROM bootloader` all the way up to `Linux OS`.
 
 To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the simulator:
@@ -9,6 +11,23 @@ To serve the purpose you need a simulator and SW stack/ARM BSP to be put on the 
 - For arm64 (aarch64) - BSP components/SW stack is: BL1 (ROM bootloader), BL2 (SPL U-Boot), BL31 (EL3 Runtime Services/Secure Monitor), BL33 (U-Boot), Linux Kernel, device-tree, and rootfs. And optionally BL32 (Secure-EL1 Payload) in secure state. BL32 runs at S-EL1
 - For arm32 (aarch34) - BL1 (Trusted ROM), BL2 (Trusted Boot Firmware), BL32 (EL3 Runtime Services), BL33 (Non-trusted Firmware/U-boot) 
 - For building the SW stack for ARM AEM we use Yocto meta layer meta-arm https://git.yoctoproject.org/meta-arm and poky distro https://git.yoctoproject.org/poky
+
+#### Cortex-M profile CPU
+
+```
+ROM boot (in chip)
+↓
+(optional) user bootloader
+↓
+startup.s
+↓
+SystemInit()
+↓
+RTOS (optional)
+↓
+Application
+
+```
 
 ### Cheetsheet for arm{v7,v8}-a
 
