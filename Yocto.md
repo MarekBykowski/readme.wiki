@@ -26,8 +26,9 @@ SystemInit()
 RTOS (optional)
 ↓
 Application
-
 ```
+
+[[Cortex-M7 sample boot up flow]]  
 
 ### Cheetsheet for arm{v7,v8}-a
 
