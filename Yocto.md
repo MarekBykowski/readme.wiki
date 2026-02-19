@@ -223,7 +223,7 @@ Core2 (L1 cache controller)  ← responds to snoop
 
 ### Interrconnects AHB (AMBA 2/3) AXI (AMBA 3/4/5)
 
-AHB, shared interconnect
+AHB, shared interconnect (addres and data)
 ```
 Master1 ─┐
 Master2 ─┼─── BUS ─── Slave1
