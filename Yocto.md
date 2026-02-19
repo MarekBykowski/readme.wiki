@@ -138,6 +138,36 @@ https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
 
 ![image](https://github.com/user-attachments/assets/03fd1f2d-5395-4547-b899-c5de07256f81)
 
+### Sample BootUp flow for Cortex-M
+```
++--------------------------------------------------+
+|                  Application                     |
+|         (Bare metal or RTOS tasks)              |
++--------------------------------------------------+
+|                    RTOS                          |
+|          (FreeRTOS, ThreadX, etc.)               |
++--------------------------------------------------+
+|              main() / C Runtime                  |
++--------------------------------------------------+
+|              SystemInit()                        |
+|       (Clock, FPU, memory setup)                 |
++--------------------------------------------------+
+|              Reset_Handler                       |
+|  - Copy .data                                    |
+|  - Zero .bss                                     |
+|  - Call SystemInit                               |
++--------------------------------------------------+
+|              Vector Table                        |
+|  SP value | Reset_Handler | ISRs ...             |
++--------------------------------------------------+
+|              Boot ROM (in chip)                  |
+|  - Loads initial SP                              |
+|  - Jumps to Reset_Handler                        |
++--------------------------------------------------+
+|                    Hardware                      |
++--------------------------------------------------+
+```
+
 ### SoC architecture
 
 ![image](https://github.com/user-attachments/assets/d3782cd4-2681-4273-85e0-4f84564fa763)
