@@ -65,22 +65,16 @@ If any of these is misconfigured:
 
 ## If your Cortex-M7 (ARMv7-M) crashes when executing code from HyperRAM, this is almost always a cache + MPU + memory attribute issue — not the CPU itself.
 
-MPU not configured for executable memory
+### MPU not configured for executable memory
 
 By default:
-
-External memory may be marked XN (Execute Never)
-
-Or as Device memory
-
-Or as Strongly Ordered
+* External memory may be marked XN (Execute Never)
+* Or as Device memory
+* Or as Strongly Ordered
 
 If MPU region is wrong → HardFault on first instruction fetch
 
 Check:
-
-CFSR
-
-HFSR
-
-MMFSR
+* CFSR
+* HFSR
+* MMFSR
