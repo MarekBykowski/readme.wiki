@@ -221,6 +221,26 @@ Core2 (L1 cache controller)  ← responds to snoop
 <img width="781" height="366" alt="image" src="https://github.com/user-attachments/assets/3e8d0696-e66d-4685-b397-4e9c7d9a0b89" />
 
 
+### AHB AXI
+
+AHB
+```
+Master1 ─┐
+Master2 ─┼─── BUS ─── Slave1
+DMA     ─┘           Slave2
+```
+
+AXI
+```
+            ──────────────┐
+CPU ──────▶│              │────▶ SRAM
+DMA ──────▶│ AXI          │────▶ SDRAM
+GPU ─────▶ │ Interconnect │────▶ Periph
+           |              │
+           └──────────────┘
+```
+
+
 
 Items:  
 
