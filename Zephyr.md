@@ -1,3 +1,12 @@
+### Zephyr for quick
+
+```
+cd ~/zephyrproject/zephyr
+west boards
+west build -p always -b qemu_cortex_a53 samples/hello_world
+west build -t run
+```
+
 ### Zephyr for Cortex-{A,M}
 
 Litarature:
