@@ -168,6 +168,19 @@ https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
 +--------------------------------------------------+
 ```
 
+### Cache coherency
+
+```
+Core0 (L1 cache controller)  ← responds to snoop
+Core1 (L1 cache controller)  ← responds to snoop
+Core2 (L1 cache controller)  ← responds to snoop
+         ↑
+   Coherent Interconnect
+   (SCU / CCI / CMN)
+         ↑
+       DRAM
+```
+
 ### SoC architecture
 
 ![image](https://github.com/user-attachments/assets/d3782cd4-2681-4273-85e0-4f84564fa763)
