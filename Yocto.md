@@ -171,6 +171,39 @@ https://github.com/Arm-Software/vscode-keil-studio-pack/blob/main/README.md
 ### Cache coherency
 
 ```
+                 ┌───────────────────────────────┐
+                 │        DRAM (Main Memory)     │
+                 └───────────────┬───────────────┘
+                                 │
+                         ┌───────▼────────┐
+                         │   L3 Cache     │   (optional)
+                         │  (Shared)      │
+                         └───────┬────────┘
+                                 │
+                         ┌───────▼────────┐
+                         │   L2 Cache     │   (Shared)
+                         │  + Snoop Logic │
+                         └───────┬────────┘
+                                 │
+                ┌────────────────┴────────────────┐
+                │     Coherent Interconnect       │
+                │   (CCI / CMN / SCU / ACE)       │
+                └───────────────┬─────────────────┘
+                                │
+         ┌──────────────────────┼──────────────────────┐
+         │                      │                      │
+ ┌───────▼───────┐      ┌───────▼───────┐      ┌───────▼───────┐
+ │    Core 0     │      │    Core 1     │      │    Core N     │
+ │               │      │               │      │               │
+ │  L1 I-Cache   │      │  L1 I-Cache   │      │  L1 I-Cache   │
+ │  L1 D-Cache   │      │  L1 D-Cache   │      │  L1 D-Cache   │
+ │ (MESI states) │      │ (MESI states) │      │ (MESI states) │
+ └───────────────┘      └───────────────┘      └───────────────┘
+
+```
+
+
+```
 Core0 (L1 cache controller)  ← responds to snoop
 Core1 (L1 cache controller)  ← responds to snoop
 Core2 (L1 cache controller)  ← responds to snoop
