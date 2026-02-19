@@ -25,3 +25,40 @@
                                                   (External)
 
 ```
+
+## Execution Paths Now Clear
+### If code in ITCM:
+Core → ITCM (direct, no cache, deterministic)
+
+### If code in MAIN RAM:
+Core → I-Cache → AXI → NoC → MAIN RAM
+
+### If code in HyperRAM:
+Core → I-Cache → AXI → NoC → qSPI → HyperBus → HyperRAM
+
+
+This path is:
+- Longer
+- Higher latency
+- Dependent on qSPI configuration
+- Dependent on burst mode
+- Dependent on dummy cycles
+
+Why This Matters For Your Crash
+
+Executing from HyperRAM means:
+* Instruction fetch goes through I-Cache
+* Cache miss triggers AXI burst
+* AXI request goes through NoC
+* Hits qSPI
+* qSPI translates to HyperBus transaction
+* HyperRAM returns data
+
+If any of these is misconfigured:
+* wrong latency
+* no burst
+* MPU region wrong
+* cache disabled
+* qSPI not in memory-mapped mode
+
+→ HardFault / IBUSERR / PRECISERR
