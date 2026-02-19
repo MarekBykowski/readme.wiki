@@ -214,9 +214,13 @@ Core2 (L1 cache controller)  ← responds to snoop
        DRAM
 ```
 
-### SoC architecture
+### SoC architecture/Block Diagram and Memory Map
 
 ![image](https://github.com/user-attachments/assets/d3782cd4-2681-4273-85e0-4f84564fa763)
+
+<img width="781" height="366" alt="image" src="https://github.com/user-attachments/assets/3e8d0696-e66d-4685-b397-4e9c7d9a0b89" />
+
+
 
 Items:  
 
