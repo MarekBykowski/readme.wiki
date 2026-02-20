@@ -105,10 +105,9 @@ CPU fetch → invalid instruction → crash.
 
 ### D-Cache coherence issue
 
-If
-* Code was copied to HyperRAM D-Cache was not cleaned then execution jumps there and CPU fetches stale data.
+If code was copied to HyperRAM D-Cache was not cleaned then execution jumps there and CPU fetches stale data.
 
-You MUST:
+You should:
 ```
 SCB_CleanDCache_by_Addr(...)
 SCB_InvalidateICache();
