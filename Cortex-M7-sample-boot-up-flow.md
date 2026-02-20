@@ -73,7 +73,7 @@ PPB access | System
 ITCM fetch | ITCM
 DTCM access | DTCM
 
-ARM recommends that you locate the vector table in either the `CODE, `SRAM`, `External RAM`, or `External Device` areas of the system memory map. 
+ARM recommends that you locate the vector table in either the `CODE`, `SRAM`, `External RAM`, or `External Device` areas of the system memory map. 
 
 Using the `Peripheral`, `Private peripheral bus`, or `Vendor-specific memory` areas can lead to unpredictable behavior in some systems.  
 This is because the processor uses different interfaces for load/store instructions and vector fetch in these memory areas.
