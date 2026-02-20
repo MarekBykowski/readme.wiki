@@ -13,7 +13,14 @@ west build -t run
 ```
 
 ### Quick walk over Cortex-M3
-Kconfig defines are here:
+
+Build
+```
+west build -p always -b qemu_cortex_m3 samples/hello_world
+west build -t run
+```
+
+Kconfigs go there:
 ```
 cd ~/zephyrproject/zephyr
 build/zephyr/include/generated/zephyr/autoconf.h
