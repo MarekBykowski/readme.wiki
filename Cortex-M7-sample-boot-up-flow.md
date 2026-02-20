@@ -26,7 +26,17 @@
 
 ```
 
-## Execution Paths Now Clear
+## Interupt handling
+
+* Thread mode: Unprivileged
+* Handler mode (Privileged)
+* Handler runs
+* Exception return
+* Back to Thread mode (Unprivileged)
+
+
+## Execution Paths
+
 ### If code in ITCM:
 Core → ITCM (direct, no cache, deterministic)
 
@@ -35,7 +45,6 @@ Core → I-Cache → AXI → NoC → MAIN RAM
 
 ### If code in HyperRAM:
 Core → I-Cache → AXI → NoC → qSPI → HyperBus → HyperRAM
-
 
 This path is:
 - Longer
