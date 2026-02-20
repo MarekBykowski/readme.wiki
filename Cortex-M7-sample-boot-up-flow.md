@@ -34,7 +34,7 @@ Address Range | Label
 0x20000000–0x3FFFFFFF | SRAM
 0x40000000–0x5FFFFFFF | Peripheral
 0x60000000–0x9FFFFFFF | External memory
-0xE0000000–0xE00FFFFF | Priv Peritheral Bus
+0xE0000000–0xE00FFFFF | Private Peripheral Bus
 0xE0100000–0xFFFFFFFF | Vendor-specific memory
 
 Use a DSB, followed by an ISB instruction or exception return to ensure that the new MPU configuration is used by subsequent instructions.
