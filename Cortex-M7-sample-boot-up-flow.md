@@ -60,6 +60,13 @@ The `data watchpoint function is provided by a Data Watchpoint
 
 ## Execution Paths
 
+ARM recommends that you locate the vector table in either the `CODE, `SRAM`, `External RAM`, or `External Device` areas of the system memory map. 
+
+Using the `Peripheral`, `Private peripheral bus`, or `Vendor-specific memory` areas can lead to unpredictable behavior in some systems.  
+This is because the processor uses different interfaces for load/store instructions and vector fetch in these memory areas.
+
+If the vector table is located in a region of memory that is cacheable, you must treat any load or store to the vector as self-modifying code and use cache maintenance instructions to synchronize the update to the data and instruction caches
+
 ### If code in ITCM:
 Core → ITCM (direct, no cache, deterministic)
 
