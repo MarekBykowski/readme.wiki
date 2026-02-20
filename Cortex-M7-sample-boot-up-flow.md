@@ -37,6 +37,9 @@ Address Range | Label
 0xE0000000–0xE00FFFFF | Priv Peritheral Bus
 0xE0100000–0xFFFFFFFF | Vendor-specific memory
 
+Use a DSB, followed by an ISB instruction or exception return to ensure that the new MPU configuration is used by subsequent instructions.
+
+
 ## Interupt handling
 
 * Thread mode: Unprivileged
