@@ -44,8 +44,6 @@ This path is:
 - Dependent on burst mode
 - Dependent on dummy cycles
 
-Why This Matters For Your Crash
-
 Executing from HyperRAM means:
 * Instruction fetch goes through I-Cache
 * Cache miss triggers AXI burst
@@ -82,65 +80,49 @@ Check:
 ### I-Cache enabled but memory marked non-cacheable
 
 If:
-
-I-Cache ON
-
-HyperRAM region is Normal memory but incorrectly configured
+* I-Cache ON
+* HyperRAM region is Normal memory but incorrectly configured
 
 You can get:
-
-Prefetch abort
-
-Bus fault
-
-Random crash
+* Prefetch abort
+* Bus fault
+* Random crash
 
 ### HyperRAM latency too slow for instruction fetch
 
 HyperRAM is:
-
-High latency
-
-External
-
-Variable latency (refresh inside device)
-
-Instruction fetch is very timing sensitive.
+* High latency
+* External
+* Variable latency (refresh inside device)
+* Instruction fetch is very timing sensitive.
 
 If:
-
-Controller not configured for burst
-
-Latency too low
-
-Wrong dummy cycles
+* Controller not configured for burst
+* Latency too low
+* Wrong dummy cycles
 
 CPU fetch → invalid instruction → crash.
 
 ### D-Cache coherence issue
 
-If:
-
-Code was copied to HyperRAM D-Cache was not cleaned then execution jumps there and CPU fetches stale data.
+If
+* Code was copied to HyperRAM D-Cache was not cleaned then execution jumps there and CPU fetches stale data.
 
 You MUST:
-
+```
 SCB_CleanDCache_by_Addr(...)
 SCB_InvalidateICache();
 __DSB();
 __ISB();
-
+```
 
 before jumping.
 
 ### HyperRAM controller not configured for memory-mapped mode
 
 Many OctoSPI/HyperBus controllers require:
-
-Memory-mapped mode enabled
-
-Proper wrap/burst configuration
-
-Linear addressing mode
+* Memory-mapped mode enabled
+* Proper wrap/burst configuration
+* Linear addressing mode
 
 If not → instruction fetch = garbage.
