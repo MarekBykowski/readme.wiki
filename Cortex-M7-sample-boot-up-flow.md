@@ -26,6 +26,11 @@
 
 ```
 
+## Memory map
+
+<img width="308" height="665" alt="image" src="https://github.com/user-attachments/assets/9f8f8bfa-d7d1-4e0d-8fd2-ff86b41af45e" />
+
+
 ## Interupt handling
 
 * Thread mode: Unprivileged
