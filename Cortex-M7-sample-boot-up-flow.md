@@ -28,6 +28,16 @@
 
 ## Memory map
 
+Address Range | Label
+-- | --
+0x00000000–0x1FFFFFFF | Code
+0x20000000–0x3FFFFFFF | SRAM
+0x40000000–0x5FFFFFFF | Peripheral
+0x60000000–0x9FFFFFFF | External memory
+0xE0000000– | PPB
+0xE0100000–0xFFFFFFFF | Vendor-specific
+
+
 <img width="308" height="665" alt="image" src="https://github.com/user-attachments/assets/9f8f8bfa-d7d1-4e0d-8fd2-ff86b41af45e" />
 
 
