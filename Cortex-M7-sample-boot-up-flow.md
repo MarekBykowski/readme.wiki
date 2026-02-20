@@ -54,6 +54,10 @@ The debugging hardware of the Cortex-M processor is based on�
 
 Unlike traditional ARM processors, the CPU core itself does not have a Joint Test Action Group (`JTAG`) interface. Instead, a debug interface module is decoupled from the core, and Debug Access Port (`DAP`) is provided at the core level. Through this bus interface, external debuggers can access control registers to debug hardware as well as system memory, even when the processor is running.
 
+Chip manufacturers can also include an Embedded Trace Macrocell (`ETM`) to allow instruction trace.
+
+The `data watchpoint function is provided by a Data Watchpoint and Trace (`DWT`).
+
 ## Execution Paths
 
 ### If code in ITCM:
