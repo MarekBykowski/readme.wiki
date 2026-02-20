@@ -30,6 +30,8 @@ Application
 
 [[Cortex-M7 sample boot up flow]]  
 
+https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/cortex-m-resources
+
 ### Cheetsheet for arm{v7,v8}-a
 
 [[Cheatsheet for armv7-a]]  
