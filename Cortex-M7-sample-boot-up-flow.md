@@ -55,7 +55,7 @@ Unlike traditional ARM processors, the CPU core itself does no
 
 Chip manufacturers can also include an Embedded Trace Macrocell (`ETM`) to allow instruction trace.
 
-The `data watchpoint function is provided by a Data Watchpoint and Trace (`DWT`).
+The data watchpoint function is provided by a Data Watchpoint and Trace (`DWT`).
 
 ## Execution Paths
 
