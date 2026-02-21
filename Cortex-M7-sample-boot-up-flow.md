@@ -3,8 +3,8 @@
                          Cortex-M7 (ARMv7-M, 500 MHz)
                           |──────────────────────|
                          AHB-S                   |
-                     _____|_________             |
-                     │             │             │
+                   _______|_______               |
+                   │             │               │
                I-TCM (32 KB)   D-TCM (32 KB)   AXIM (64-bit)
                 64-bit port     2x32-bit port          │
                                                        │
