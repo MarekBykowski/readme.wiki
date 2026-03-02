@@ -217,3 +217,147 @@ MODULE_LICENSE("GPL");
 MODULE_AUTHOR("DOE MITM Example");
 MODULE_DESCRIPTION("DOE A->B redirect using debugfs + RCU + static key");
 ```
+
+Refined
+
+```
+// doe_redirect.c
+
+#include <linux/module.h>
+#include <linux/pci.h>
+#include <linux/rcupdate.h>
+#include <linux/slab.h>
+
+#define DEV_A "0000:01:00.0"
+#define DEV_B "0000:02:00.0"
+
+/*
+ * Hook exported from modified PCI DOE core:
+ *
+ * extern int (*redirect_hook)(struct pci_doe_mb *,
+ *                              struct pci_doe_task *);
+ */
+extern int (*redirect_hook)(struct pci_doe_mb *,
+                            struct pci_doe_task *);
+
+extern int __pci_doe_submit_task(struct pci_doe_mb *,
+                                 struct pci_doe_task *);
+
+/* ============================= */
+
+struct redirect_ctx {
+	struct pci_dev *pdev_a;
+	struct pci_dev *pdev_b;
+};
+
+static struct redirect_ctx *ctx;
+
+/* ============================= */
+/* BDF helper                    */
+/* ============================= */
+
+static struct pci_dev *get_pdev_from_bdf(const char *bdf)
+{
+	unsigned int dom, bus, dev, fn;
+
+	if (sscanf(bdf, "%04x:%02x:%02x.%1x",
+		   &dom, &bus, &dev, &fn) != 4)
+		return NULL;
+
+	return pci_get_domain_bus_and_slot(dom, bus,
+					   PCI_DEVFN(dev, fn));
+}
+
+/* ============================= */
+/* Redirect hook                 */
+/* ============================= */
+
+static int doe_redirect_submit(struct pci_doe_mb *mb,
+			       struct pci_doe_task *task)
+{
+	struct pci_dev *pdev = mb->pdev;
+
+	/* Redirect A → B */
+	if (pdev == ctx->pdev_a) {
+		pr_info("DOE redirect: A -> B\n");
+		/* reuse original submit with different mailbox */
+		return __pci_doe_submit_task(
+			ctx->pdev_b->driver ?
+			task->doe_mb : mb,  /* safety fallback */
+			task);
+	}
+
+	/* Redirect B → A (optional) */
+	if (pdev == ctx->pdev_b) {
+		pr_info("DOE redirect: B -> A\n");
+		return __pci_doe_submit_task(
+			ctx->pdev_a->driver ?
+			task->doe_mb : mb,
+			task);
+	}
+
+	/* Otherwise normal path */
+	return __pci_doe_submit_task(mb, task);
+}
+
+/* ============================= */
+/* Module init                   */
+/* ============================= */
+
+static int __init doe_redirect_init(void)
+{
+	struct pci_dev *pdev_a;
+	struct pci_dev *pdev_b;
+
+	pr_info("DOE redirect init\n");
+
+	pdev_a = get_pdev_from_bdf(DEV_A);
+	pdev_b = get_pdev_from_bdf(DEV_B);
+
+	if (!pdev_a || !pdev_b) {
+		pr_err("Failed to locate PCI devices\n");
+		return -ENODEV;
+	}
+
+	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
+	if (!ctx)
+		return -ENOMEM;
+
+	ctx->pdev_a = pdev_a;
+	ctx->pdev_b = pdev_b;
+
+	/* Register redirect hook */
+	rcu_assign_pointer(redirect_hook, doe_redirect_submit);
+
+	pr_info("DOE redirect active\n");
+	return 0;
+}
+
+/* ============================= */
+/* Module exit                   */
+/* ============================= */
+
+static void __exit doe_redirect_exit(void)
+{
+	pr_info("DOE redirect exit\n");
+
+	/* Disable hook */
+	rcu_assign_pointer(redirect_hook, NULL);
+	synchronize_rcu();
+
+	if (ctx) {
+		if (ctx->pdev_a)
+			pci_dev_put(ctx->pdev_a);
+		if (ctx->pdev_b)
+			pci_dev_put(ctx->pdev_b);
+		kfree(ctx);
+	}
+}
+
+module_init(doe_redirect_init);
+module_exit(doe_redirect_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("DOE mailbox redirect (MITM)");
+MODULE_AUTHOR("Marek");
+```
