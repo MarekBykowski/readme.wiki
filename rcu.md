@@ -6,7 +6,7 @@ initialize → rcu_assign_pointer() → synchronize_rcu() → free
 ```
 Reader:
 ```
-rcu_read_lock() → rcu_dereference() → use → unlock
+rcu_read_lock() → rcu_dereference() → use → rcu_read_unlock()
 ```
 
 ### Smallest possible example (no struct)
