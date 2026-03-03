@@ -29,7 +29,7 @@ Writer:
 int *new = kmalloc(sizeof(*new), GFP_KERNEL);
 *new = 42;
 
-old = rcu_dereference_protected(gptr, 1);
+old = rcu_dereference_protected(gptr, 1); /* Trust me — despite lock-less this access is already safe. */
 rcu_assign_pointer(gptr, new);
 
 synchronize_rcu();
