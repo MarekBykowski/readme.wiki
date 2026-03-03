@@ -5,11 +5,18 @@ dma_request_chan()
     ↓
 axxia driver provides channel
     ↓
+kmalloc(src, dst)
+    ↓
+dma_map_single(src, DMA_TO_DEVICE)
+dma_map_single(dst, DMA_FROM_DEVICE)
+    ↓
 prep_dma_memcpy()
     ↓
 gpdma_prep_memcpy()
     ↓
 dmaengine_submit()
+    ↓
+dma_async_issue_pending()
     ↓
 gpdma_issue_pending()
     ↓
@@ -20,6 +27,8 @@ Interrupt
 vchan_cookie_complete()
     ↓
 dma_complete() callback
+    ↓
+dma_unmap_single()
 ```
 ```
 // gpdma_memcpy_demo.c
