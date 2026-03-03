@@ -5,3 +5,4 @@
 [[CONFIG_DYNAMIC_DEBUG]]  
 [[xarray]]  
 [[redirect example]]  
+[[dma in arm]]  
