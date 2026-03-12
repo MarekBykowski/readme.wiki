@@ -10,13 +10,13 @@ Kernel header files are used by intermediate libraries (such as glibc or uClibc)
 
 ### How to use the kernel headers directly from the app
 
-1. First, add you header to `uapi` (user api), eg. `include/uapi/linux/avery_doe.h`. Only those headers are copied over with `make headers_install`
+1. First, add your kernel header to `UAPI` (user api) dir, eg. `include/uapi/linux/avery_doe.h`. Only those headers are copied over with `make headers_install`
 2. Generate headers from the kernel 
 ```
 make headers_install ARCH=x86 INSTALL_HDR_PATH=/home/xxbykowm/repos/cxl_run_qemu/workdir/linux-cxl/linux-cxl-apps
 ```
-3. UAPI structs must use `__uXX` / `__sXX`, not `uXX` / `sXX`.
-Edit your kernel UAPI header, not the userspace copy `include/uapi/linux/avery_doe.h` and change if needed
+3. `UAPI` structs must use `__uXX` / `__sXX`, not `uXX` / `sXX`.
+So if needed edit your kernel `UAPI` header, not the userspace copy, eg. `include/uapi/linux/avery_doe.h` and change
 ```
 u32 type;
 u32 offset;
