@@ -23,6 +23,14 @@ make -j"$(nproc)"
 sudo make install
 ```
 
+Make use vim installed
+```
+which vim
+sudo apt-get install nodejs npm
+which vim
+```
+
+
 ### Install copilot
 
 ```
