@@ -1,4 +1,9 @@
-Copilot needs vim 9.1>
+## With NeoVIM
+
+
+## With VIM
+
+Copilot needs vim 9.1+
 
 ### Install latest vim
 ```
