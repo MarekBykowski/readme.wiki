@@ -55,10 +55,23 @@ Vim shows a GitHub login URL -> Open it in a browser -> Paste the code -> Done â
 :Copilot status
 ```
 
-### Install `copilot CLI`
+### ~Install `copilot CLI`~
 
 ```
 curl -fsSL https://gh.io/copilot-install | bash
+```
+
+### Install certificates if needed to
+
+If you see
+```
+Copilot: Warning: unable to get local issuer certificate
+```
+then
+```
+sudo apt update
+sudo apt install ca-certificates
+sudo update-ca-certificates
 ```
 
 ### Basic Usage
