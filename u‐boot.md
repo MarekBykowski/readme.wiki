@@ -1,4 +1,4 @@
-[[u-boot 32bit]]  
+[[u‐boot 32bit]]  
 [[u‐boot 64bit]]  
 [[u-boot commands]]  
 [[u-boot mmu]]  
