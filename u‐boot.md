@@ -2,4 +2,4 @@
 [[u‐boot 64bit]]  
 [[u‐boot commands]]  
 [[u‐boot mmu]]  
-[[u-boot vectors]]  
+[[u‐boot vectors]]  
