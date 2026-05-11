@@ -1,20 +1,10 @@
-## Claude Code
-
-### Claude for Windows
+## Claude for Windows
 
 Claude Code's built-in remote SSH feature -> The SSH remote is about where Claude Code runs — it SSHs into your machine and runs the claude process there directly, so all file operations and commands execute on the remote server.
 
-### Claude Code CLI
+## Claude Code CLI
 
-1. Install
-
-```
-curl -fsSL https://claude.ai/install.sh -o install.sh
-cat install.sh  # inspect first
-bash install.sh
-```
-
-#### Prerequisites
+### Prerequisites
 
 - Ubuntu 20.04 or later
 - A paid Anthropic account (Claude Pro, Max, Teams, Enterprise, or Console with API credits)
@@ -23,9 +13,9 @@ bash install.sh
 
 ---
 
-#### Installation
+### Installation
 
-##### Step 1 — Run the native installer
+1. Run the native installer
 
 ```bash
 curl -fsSL https://claude.ai/install.sh -o install.sh
@@ -35,7 +25,7 @@ bash install.sh
 
 > No Node.js or other dependencies required. The binary is installed to `~/.local/bin` and auto-updates are configured automatically.
 
-##### Step 2 — Verify the installation
+2. Verify the installation
 
 ```bash
 claude --version
@@ -44,11 +34,9 @@ claude doctor
 
 `claude doctor` checks your auth status, PATH, and configuration. Run it after every install to catch issues early.
 
----
+### Authentication
 
-##### Authentication
-
-Since you have a browser available via VNC, simply run:
+3. Since you have a browser available via VNC, simply run:
 
 ```bash
 claude
@@ -56,11 +44,9 @@ claude
 
 Claude Code will open the browser automatically for you to authorize. The token is saved locally — you won't need to repeat this unless it expires.
 
----
+### Recommended Setup for Yocto Builds
 
-Recommended Setup for Yocto Builds
-
-#### Step 3 — Install tmux
+4. Install tmux
 
 Long Yocto builds must survive SSH disconnections. Use `tmux`:
 
@@ -75,7 +61,7 @@ Run `claude` inside the tmux session. If you disconnect, reattach with:
 tmux attach -t yocto
 ```
 
-##### Step 4 — Initialize Claude Code in your project
+4. Initialize Claude Code in your project
 
 Navigate to your Yocto project root and initialize:
 
@@ -87,9 +73,7 @@ claude
 
 This creates a `CLAUDE.md` file that gives Claude persistent memory about your project structure across sessions.
 
----
-
-#### Tips for Yocto Workflows
+### Tips for Yocto Workflows
 
 - Point Claude Code directly at log files rather than pasting output:
   ```bash
@@ -103,9 +87,7 @@ This creates a `CLAUDE.md` file that gives Claude persistent memory about your p
   *.log
   ```
 
----
-
-#### Further Reading
+### Further Reading
 
 - [Claude Code official docs](https://docs.claude.com/en/docs/claude-code/overview)
 - [Anthropic Console](https://console.anthropic.com) — manage API keys and billing
