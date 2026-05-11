@@ -11,8 +11,6 @@ Claude Code's built-in remote SSH feature -> The SSH remote is about where Claud
 - `curl` installed
 - Browser access (via VNC or desktop) for first-time authentication
 
----
-
 ### Installation
 
 1. Run the native installer
