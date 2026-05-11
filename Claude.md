@@ -109,6 +109,3 @@ This creates a `CLAUDE.md` file that gives Claude persistent memory about your p
 
 - [Claude Code official docs](https://docs.claude.com/en/docs/claude-code/overview)
 - [Anthropic Console](https://console.anthropic.com) — manage API keys and billing
-
-
-
