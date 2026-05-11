@@ -28,7 +28,9 @@ bash install.sh
 ##### Step 1 — Run the native installer
 
 ```bash
-curl -fsSL https://claude.ai/install.sh | bash
+curl -fsSL https://claude.ai/install.sh -o install.sh
+cat install.sh  # inspect first
+bash install.sh
 ```
 
 > No Node.js or other dependencies required. The binary is installed to `~/.local/bin` and auto-updates are configured automatically.
@@ -56,9 +58,9 @@ Claude Code will open the browser automatically for you to authorize. The token 
 
 ---
 
-##### Recommended Setup for Yocto Builds
+Recommended Setup for Yocto Builds
 
-Step 3 — Install tmux
+#### Step 3 — Install tmux
 
 Long Yocto builds must survive SSH disconnections. Use `tmux`:
 
@@ -73,7 +75,7 @@ Run `claude` inside the tmux session. If you disconnect, reattach with:
 tmux attach -t yocto
 ```
 
-### Step 4 — Initialize Claude Code in your project
+##### Step 4 — Initialize Claude Code in your project
 
 Navigate to your Yocto project root and initialize:
 
@@ -87,7 +89,7 @@ This creates a `CLAUDE.md` file that gives Claude persistent memory about your p
 
 ---
 
-## Tips for Yocto Workflows
+#### Tips for Yocto Workflows
 
 - Point Claude Code directly at log files rather than pasting output:
   ```bash
@@ -103,7 +105,7 @@ This creates a `CLAUDE.md` file that gives Claude persistent memory about your p
 
 ---
 
-## Further Reading
+#### Further Reading
 
 - [Claude Code official docs](https://docs.claude.com/en/docs/claude-code/overview)
 - [Anthropic Console](https://console.anthropic.com) — manage API keys and billing
