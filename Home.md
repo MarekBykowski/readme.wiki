@@ -1,5 +1,6 @@
 Welcome to the readme wiki!
 
+[[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
 [[Claude]]  
 [[git - move partial changes across commits]]  
