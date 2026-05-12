@@ -1,8 +1,3 @@
-# TCP vs UDP — Network Protocol Guide
-> Swarmer Integration Engineer Interview Prep · 2026
-
----
-
 ## Quick Summary
 
 | Property | TCP | UDP |
