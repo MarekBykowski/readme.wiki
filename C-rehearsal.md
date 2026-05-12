@@ -276,4 +276,4 @@ LDRB W3, [X1, #4]   ; byte 3 of int
 
 ---
 
-*Generated during prep session · Swarmer Integration Engineer · 2026*
+*Co-authored by Claude Sonnet 2026*
