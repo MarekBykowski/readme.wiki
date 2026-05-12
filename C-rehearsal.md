@@ -4,7 +4,7 @@
 
 [[C standard versions]]  
 
-## ⚡ Operator Precedence — the levels that bite
+## Operator Precedence — the levels that bite
 
 | Level | Operators | Note |
 |-------|-----------|------|
