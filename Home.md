@@ -2,6 +2,7 @@ Welcome to the readme wiki!
 
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
+[[TCP vs UDP — Network Protocol Guide]]  
 [[Claude]]  
 [[git - move partial changes across commits]]  
 [[copilot]]  
