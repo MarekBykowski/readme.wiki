@@ -273,7 +273,416 @@ LDRB W3, [X1, #4]   ; byte 3 of int
 | Cortex-M0 / M0+ | **HardFault!** |
 | Cortex-M3 / M4 / M7 | partial fixup (`LDR` ok, `LDM`/`STM` no) |
 | x86 | works, slightly slower |
+---
+
+## 🧠 Memory Layout — where things live
+
+```
+High address
+┌─────────────────┐
+│   stack         │  local vars, function args, return addr — grows DOWN
+│        ↓        │  fixed size (usually 8MB on Linux), overflow = segfault
+├─────────────────┤
+│   (gap)         │
+│        ↑        │
+│   heap          │  malloc/free — grows UP, you manage it manually
+├─────────────────┤
+│   BSS           │  uninitialised globals & statics → zero-initialised by OS
+├─────────────────┤
+│   data          │  initialised globals & statics (e.g. int x = 42;)
+├─────────────────┤
+│   text (code)   │  executable instructions — read-only
+└─────────────────┘
+Low address
+```
+
+```c
+int g_init   = 42;      // data segment
+int g_uninit;           // BSS — zeroed automatically
+
+void foo() {
+    int local  = 1;     // stack
+    int *p     = malloc(4); // p on stack, *p on heap
+    static int s = 0;   // BSS (uninit static) or data (init static)
+}
+```
+
+> 💡 In embedded (no OS): BSS is zeroed by startup code (crt0), heap may not exist at all — everything on stack or statically allocated.
 
 ---
+
+## 🗑️ `malloc` / `free` — and what goes wrong
+
+```c
+// Basic usage
+int *p = malloc(sizeof(int) * 10);
+if (!p) { /* always check! malloc returns NULL on failure */ }
+memset(p, 0, sizeof(int) * 10);   // heap memory is NOT zeroed
+free(p);
+p = NULL;   // good habit — prevents use-after-free
+
+// calloc — allocates AND zeroes
+int *p2 = calloc(10, sizeof(int));
+
+// realloc — resize existing allocation
+p2 = realloc(p2, 20 * sizeof(int));  // may move the block!
+```
+
+| Bug | What happens | How to detect |
+|-----|-------------|---------------|
+| **Memory leak** | `malloc` without `free` — heap grows until OOM | Valgrind, AddressSanitizer |
+| **Double-free** | `free(p); free(p);` → UB, heap corruption | ASan, guard pages |
+| **Use-after-free** | access `*p` after `free(p)` → UB, stale data or crash | ASan |
+| **Buffer overflow** | write past end of malloc'd block → heap corruption | ASan, bounds checking |
+| **NULL deref** | skipping the `if (!p)` check → crash | code review |
+
+```c
+// Safe pattern
+void *safe_malloc(size_t n) {
+    void *p = malloc(n);
+    if (!p) { perror("malloc"); exit(EXIT_FAILURE); }
+    return p;
+}
+```
+
+> ⚠️ In embedded: avoid dynamic allocation entirely if possible. Heap fragmentation on a microcontroller with 64KB RAM can cause allocation failures hours into a flight.
+
+---
+
+## 📋 `memcpy` vs `memmove`
+
+```c
+void *memcpy (void *dst, const void *src, size_t n);  // UB if regions overlap
+void *memmove(void *dst, const void *src, size_t n);  // safe if regions overlap
+```
+
+```
+memcpy  — assumes NO overlap, may use SIMD/vectorised copy → faster
+memmove — handles overlap: copies via temp buffer or adjusts direction
+```
+
+```c
+char buf[] = "hello world";
+
+// Safe — regions don't overlap
+memcpy(buf + 6, "there", 5);    // "hello there"
+
+// UNSAFE with memcpy — overlapping regions
+memcpy(buf + 1, buf, 5);        // UB! use memmove instead
+memmove(buf + 1, buf, 5);       // correct
+
+// Classic use: shifting array elements
+memmove(&a[1], &a[0], n * sizeof(int));  // insert at front
+```
+
+> 💡 Rule of thumb: if in doubt, use `memmove`. The performance difference is negligible unless you're in a hot loop.
+
+---
+
+## 🔧 Function Pointers — syntax, callbacks, dispatch tables
+
+```c
+// Declaration: pointer to function taking int, returning int
+int (*fp)(int);
+
+// Assign and call
+int square(int x) { return x * x; }
+fp = square;
+int result = fp(5);    // → 25
+int result = (*fp)(5); // same — both are valid
+
+// typedef makes it readable
+typedef int (*transform_fn)(int);
+transform_fn fn = square;
+
+// As function parameter (callback)
+void apply(int *arr, int n, transform_fn fn) {
+    for (int i = 0; i < n; i++) arr[i] = fn(arr[i]);
+}
+
+// Dispatch table — replaces switch/if-else chains
+typedef void (*cmd_handler)(void);
+cmd_handler dispatch[] = {
+    [CMD_ARM]    = handle_arm,
+    [CMD_DISARM] = handle_disarm,
+    [CMD_TAKEOFF]= handle_takeoff,
+};
+dispatch[cmd]();  // O(1) dispatch, no branching
+```
+
+> 💡 Dispatch tables are the embedded alternative to virtual functions in C++. Used heavily in drone firmware for command handling.
+
+---
+
+## 🔗 `static`, `inline`, `extern` — linkage and visibility
+
+```c
+// static at file scope — internal linkage (invisible outside this .c file)
+static int counter = 0;        // not accessible from other .c files
+static void helper(void) {}    // private function
+
+// static at function scope — persistent across calls
+void count(void) {
+    static int n = 0;   // initialised once, lives for program lifetime
+    printf("%d\n", ++n);
+}
+
+// extern — declared here, defined in another .c file
+extern int g_system_state;     // tells compiler "trust me, it exists"
+extern void uart_init(void);
+
+// inline — hint to compiler to expand inline (no function call overhead)
+static inline uint32_t clamp(uint32_t v, uint32_t lo, uint32_t hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+}
+// static inline = inline + internal linkage — the correct pattern for headers
+```
+
+| Keyword | Scope | Effect |
+|---------|-------|--------|
+| `static` (file) | translation unit | internal linkage — invisible to linker |
+| `static` (local) | function | persistent storage, init once |
+| `extern` | file | external linkage — defined elsewhere |
+| `inline` | function | hint to expand inline, no call overhead |
+| `static inline` | header | inline + no multiple-definition linker error |
+
+---
+
+## ⚛️ `volatile` vs atomics — difference and when each is needed
+
+```c
+// volatile — prevents compiler caching, does NOT guarantee atomicity
+volatile uint32_t *reg = (volatile uint32_t *)0x40011004;
+while ((*reg & 0x01) == 0);   // compiler must re-read every iteration
+
+// C11 atomics — guarantee both visibility AND atomicity
+#include <stdatomic.h>
+atomic_int shared = ATOMIC_VAR_INIT(0);
+atomic_fetch_add(&shared, 1);                         // thread-safe increment
+int v = atomic_load_explicit(&shared, memory_order_acquire);
+```
+
+| | `volatile` | `atomic` |
+|--|-----------|---------|
+| Prevents compiler caching | ✓ | ✓ |
+| Prevents CPU reordering | ✗ | ✓ |
+| Atomic read-modify-write | ✗ | ✓ |
+| Use for HW registers | ✓ | ✗ |
+| Use for shared variables (threads/ISR) | ✗ alone | ✓ |
+
+```c
+// Classic ISR pattern — volatile is correct here (single read/write, no RMW)
+volatile bool flag = false;
+
+void ISR_handler(void) {
+    flag = true;   // single store — atomic on most architectures
+}
+
+void main_loop(void) {
+    while (!flag);   // volatile ensures re-read every time
+    flag = false;
+    process();
+}
+```
+
+> ⚠️ `volatile` is NOT a substitute for atomics in multi-threaded code. On multi-core ARM, you need memory barriers too.
+
+---
+
+## ⚡ Interrupt Handlers — volatile, reentrancy, critical sections
+
+```c
+// Variables shared between ISR and main must be volatile
+volatile uint32_t tick_count = 0;
+
+void SysTick_Handler(void) {   // ISR — called by hardware
+    tick_count++;               // write
+}
+
+void main(void) {
+    while (1) {
+        uint32_t t = tick_count;  // volatile — reads fresh value
+        do_work(t);
+    }
+}
+```
+
+**Critical section — disable interrupts for atomic read-modify-write:**
+
+```c
+// ARM Cortex-M
+uint32_t save = __get_PRIMASK();
+__disable_irq();           // enter critical section
+shared_var += 1;           // safe — interrupts disabled
+__set_PRIMASK(save);       // restore (don't just re-enable blindly)
+
+// Linux kernel equivalent
+unsigned long flags;
+spin_lock_irqsave(&lock, flags);
+shared_var += 1;
+spin_unlock_irqrestore(&lock, flags);
+```
+
+**ISR rules:**
+| Rule | Why |
+|------|-----|
+| Keep ISR short | interrupts blocked while ISR runs |
+| No `malloc`/`free` in ISR | heap is not reentrant |
+| No blocking calls (`printf`, `sleep`) | will deadlock or corrupt |
+| Set a flag, process in main loop | standard pattern |
+| All shared vars must be `volatile` | or compiler optimises reads away |
+
+---
+
+## 🐕 Watchdog Timer
+
+A hardware counter that resets the CPU if not "petted" (reset) within a timeout. Prevents firmware from hanging silently.
+
+```c
+// Initialise watchdog with 1s timeout
+watchdog_init(1000);  // 1000ms
+
+// Main loop — must pet before timeout
+while (1) {
+    watchdog_kick();   // reset the counter ("I'm alive")
+    do_work();
+}
+
+// If do_work() hangs → watchdog fires → CPU reset → system recovers
+```
+
+> 💡 In drone firmware: watchdog is critical. A hung flight controller that doesn't reset is more dangerous than one that reboots. Always enable it in production.
+
+---
+
+## 🛡️ Include Guards vs `#pragma once`
+
+```c
+// Traditional include guard — portable, standard C
+#ifndef MY_HEADER_H
+#define MY_HEADER_H
+
+// ... header content ...
+
+#endif  // MY_HEADER_H
+
+// #pragma once — simpler, supported by GCC/Clang/MSVC, not standard C
+#pragma once
+
+// ... header content ...
+```
+
+| | Include guard | `#pragma once` |
+|--|--------------|----------------|
+| Standard C | ✓ | ✗ (compiler extension) |
+| GCC / Clang / MSVC | ✓ | ✓ |
+| Handles symlinks/copies | ✓ | ✗ (may include twice) |
+| Less boilerplate | ✗ | ✓ |
+| Linux kernel uses | ✓ guards | — |
+
+> 💡 For embedded/cross-compiler work: use include guards. `#pragma once` is fine for most projects but fails edge cases with symlinked headers.
+
+---
+
+## 🔨 Preprocessor — `#define`, args, token pasting
+
+```c
+// Object-like macro
+#define MAX_DRONES  16
+#define PI          3.14159f
+
+// Function-like macro — parenthesise everything!
+#define MAX(a, b)   ((a) > (b) ? (a) : (b))  // safe
+#define SQUARE(x)   ((x) * (x))               // safe
+#define BAD(x)      x * x                     // unsafe: BAD(1+2) → 1+2*1+2 = 5!
+
+// Stringification — # turns token into string literal
+#define STRINGIFY(x)   #x
+STRINGIFY(hello)  →  "hello"
+
+// Token pasting — ## concatenates tokens
+#define REG(n)   reg_##n
+REG(status)  →  reg_status
+
+// Conditional compilation
+#ifdef DEBUG
+    #define LOG(msg)  printf("[DBG] %s\n", msg)
+#else
+    #define LOG(msg)  ((void)0)   // compiles to nothing
+#endif
+
+// X-macro pattern — define list once, generate multiple things
+#define STATES(X)  X(IDLE) X(ARMED) X(FLYING) X(FAULT)
+
+typedef enum {
+#define ENTRY(n) STATE_##n,
+    STATES(ENTRY)
+#undef ENTRY
+} state_t;
+
+static const char *state_names[] = {
+#define ENTRY(n) [STATE_##n] = #n,
+    STATES(ENTRY)
+#undef ENTRY
+};
+```
+
+---
+
+## 🔧 Makefile Basics — compilation pipeline
+
+**The pipeline:**
+```
+source.c  →  [preprocessor]  →  source.i
+source.i  →  [compiler]      →  source.s  (assembly)
+source.s  →  [assembler]     →  source.o  (object file)
+source.o  →  [linker]        →  binary / .elf / .so
+```
+
+```makefile
+CC      = arm-none-eabi-gcc
+CFLAGS  = -Wall -Wextra -O2 -mcpu=cortex-m4 -mthumb
+LDFLAGS = -T linker.ld -lc
+
+# Pattern rule — compile any .c to .o
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Link all objects into final binary
+firmware.elf: main.o uart.o mavlink.o
+	$(CC) $(LDFLAGS) $^ -o $@
+
+# Useful targets
+clean:
+	rm -f *.o *.elf
+
+# Force rebuild if header changes
+main.o: main.c uart.h mavlink.h
+```
+
+**Key flags to know:**
+
+| Flag | Meaning |
+|------|---------|
+| `-c` | compile only, don't link → produces `.o` |
+| `-o` | output filename |
+| `-Wall -Wextra` | enable warnings (always use) |
+| `-O0` | no optimisation (debug) |
+| `-O2` | optimise (production) |
+| `-g` | include debug symbols |
+| `-I path` | add include search path |
+| `-L path` | add library search path |
+| `-l name` | link library `libname.a` |
+| `-D NAME` | define preprocessor macro |
+| `-mcpu=cortex-m4` | target CPU (embedded) |
+| `-mthumb` | use Thumb instruction set |
+| `-fstack-usage` | report stack usage per function |
+
+> 💡 For embedded: always check `.map` file after linking — it shows exactly where each symbol lands in flash/RAM. Critical for catching BSS/data overflows on small MCUs.
+
+---
+
+*Generated during prep session · Swarmer Integration Engineer · 2026*
+
 
 *Co-authored by Claude Sonnet 2026*
