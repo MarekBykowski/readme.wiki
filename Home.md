@@ -3,6 +3,7 @@ Welcome to the readme wiki!
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
 [[TCP vs UDP — Network Protocol Guide]]  
+[[HW protocol basics UART SPI I2C MDIO CAN]]
 [[Claude]]  
 [[git - move partial changes across commits]]  
 [[copilot]]  
