@@ -1,1 +1,1 @@
-[GitHub wiki basics](https://docs.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax)
+Co-authored by Claude Sonnet
