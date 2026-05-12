@@ -1,9 +1,4 @@
-**From Claude**
-
 # C Embedded Cheat Sheet
-
----
-
 ## ⚡ Operator Precedence — the levels that bite
 
 | Level | Operators | Note |
@@ -28,8 +23,6 @@ val & 0x01 == 0      // → val & (0x01==0) → val & 0 → always 0!
 *p++    // → *(p++) — deref old p, then advance
 (*p)++  // increment the value p points to
 ```
-
----
 
 ## 🔒 `const` and Pointers
 
