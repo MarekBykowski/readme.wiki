@@ -61,13 +61,13 @@ Tolerance: typically ±2% — beyond that bits are misread
 ### Use in Drones
 
 ```
-RPi TX ──────────────────► FC RX
-RPi RX ◄────────────────── FC TX
-GND ────────────────────── GND   ← always connect ground!
-
-MAVLink bytes sent raw over UART
-Baud: 921600 for companion↔FC
-      57600  for telemetry radio
+RPi                         Flight Controller
+─────────────────────────   ─────────────────
+TX  (GPIO14) ─────────────► RX
+RX  (GPIO15) ◄───────────── TX
+RTS (GPIO17) ─────────────► CTS   (optional flow control)
+CTS (GPIO16) ◄───────────── RTS   (optional flow control)
+GND          ─────────────── GND  ← always connect!
 ```
 
 ### Common Bugs
