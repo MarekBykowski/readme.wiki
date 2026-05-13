@@ -7,6 +7,7 @@
 | Property | UART | SPI | I2C | MDIO | CAN |
 |----------|------|-----|-----|------|-----|
 | Wires | 2 (TX/RX) | 4 (MOSI/MISO/CLK/CS) | 2 (SDA/SCL) | 2 (MDC/MDIO) | 2 (CANH/CANL) |
+| Total wire count | 2 minimum, 3 with GND | 4 + GND + 1 CS per extra device| 2 + GND| 2 + GND | 2 + GND |
 | Topology | point-to-point | point-to-point (1 master, N slaves via CS) | multi-master bus | point-to-point | multi-master bus |
 | Speed | up to 921600 baud | up to 100MHz | 100kHz / 400kHz / 3.4MHz | 2.5MHz | 1Mbps |
 | Max Distance | ~15m (RS232), ~1200m (RS485) | <1m (PCB traces) | ~1m typical, 5m max | <1m (PCB only) | ~40m @1Mbps | ~1km @50kbps |
