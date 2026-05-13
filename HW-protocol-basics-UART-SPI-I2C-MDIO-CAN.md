@@ -10,7 +10,7 @@
 | Wires | 2 (TX/RX) | 4 (MOSI/MISO/CLK/CS) | 2 (SDA/SCL) | 2 (MDC/MDIO) | 2 (CANH/CANL) |
 | Topology | point-to-point | point-to-point (1 master, N slaves via CS) | multi-master bus | point-to-point | multi-master bus |
 | Speed | up to 921600 baud | up to 100MHz | 100kHz / 400kHz / 3.4MHz | 2.5MHz | 1Mbps |
-| Max Distance~15m (RS232), ~1200m (RS485) | <1m (PCB traces) | ~1m typical, 5m max | <1m (PCB only) | ~40m @1Mbps | ~1km @50kbps |
+| Max Distance | ~15m (RS232), ~1200m (RS485) | <1m (PCB traces) | ~1m typical, 5m max | <1m (PCB only) | ~40m @1Mbps | ~1km @50kbps |
 | Clock | none (async) | master provides | master provides | master provides | none (async) |
 | Addressing | none | CS pin per device | 7-bit address | 5-bit PHY addr | 11/29-bit message ID |
 | Duplex | full duplex | full duplex | half duplex | half duplex | half duplex |
