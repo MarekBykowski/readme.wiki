@@ -1,5 +1,4 @@
 # Hardware Protocols Cheat Sheet
-> UART · SPI · I2C · MDIO · CAN · Swarmer Interview Prep · 2026
 
 ---
 
