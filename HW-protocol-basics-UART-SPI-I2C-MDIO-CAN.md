@@ -41,9 +41,10 @@ parity    = optional error check (even/odd/none)
 
 ```
 115200 8N1   ← most common
-  │     │└── 1 stop bit
-  │     └─── N = no parity
-  └───────── 8 data bits
+  |    ││---- 1 stop bit
+  |    │----- N = no parity
+  |    ------ 8 data bits
+  ----------- boud rate
 
 921600 8N1   ← high speed MAVLink over UART
 57600  8N1   ← SiK telemetry radio
