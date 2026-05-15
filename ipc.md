@@ -39,6 +39,45 @@ if (fork() == 0) {          /* child: reader */
 }
 ```
 
+**dup2 example — simulates `ls | wc -l`**
+
+```
+fd table before dup2:        fd table after dup2(fd[1], STDOUT_FILENO):
+
+fd 0 → terminal (stdin)      fd 0 → terminal (stdin)
+fd 1 → terminal (stdout)     fd 1 → pipe write end   ← redirected
+fd 2 → terminal (stderr)     fd 2 → terminal (stderr)
+fd 3 → pipe read end         fd 3 → pipe read end
+fd 4 → pipe write end        fd 4 → closed
+```
+
+```c
+int fd[2];
+pipe(fd);
+
+/* child 1: ls — stdout redirected to pipe write end */
+if (fork() == 0) {
+    dup2(fd[1], STDOUT_FILENO);   /* fd 1 now points at pipe write end */
+    close(fd[0]);
+    close(fd[1]);                 /* fd 4 no longer needed — fd 1 covers it */
+    execlp("ls", "ls", NULL);
+}
+
+/* child 2: wc -l — stdin redirected to pipe read end */
+if (fork() == 0) {
+    dup2(fd[0], STDIN_FILENO);    /* fd 0 now points at pipe read end */
+    close(fd[0]);
+    close(fd[1]);
+    execlp("wc", "wc", "-l", NULL);
+}
+
+/* parent closes both ends — otherwise wc -l never sees EOF */
+close(fd[0]);
+close(fd[1]);
+wait(NULL);
+wait(NULL);
+```
+
 ---
 
 ## FIFO (Named Pipe)
