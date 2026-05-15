@@ -1,5 +1,6 @@
 Welcome to the readme wiki!
 
+[[IPC]]  
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
 [[TCP vs UDP — Network Protocol Guide]]  
