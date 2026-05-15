@@ -6,7 +6,7 @@
                                                                                 
 **Flow**                                                                        
 ```                                                                             
-pipe() \u2192 fork() \u2192 write(fd[1]) / read(fd[0]) \u2192 close()                          
+pipe() -> fork() \u2192 write(fd[1]) / read(fd[0]) \u2192 close()                          
 ```                                                                             
                                                                                 
 **Key Syscalls**                                                                
