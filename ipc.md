@@ -306,3 +306,25 @@ kill(target_pid, SIGUSR1);
 | Shared Memory | Two-way | No | Fastest | Yes | Any processes |
 | Semaphore | No data | No | — | — | Any processes |
 | Signal | No data | No | Fast | No | Any processes |
+
+---
+
+## Practical Usage Today
+
+| Mechanism | Used in practice | Real-world examples |
+|---|---|---|
+| **Pipe** | Yes — everywhere | Shells (`ls \| grep`), `popen()`, stdin/stdout chaining between processes |
+| **FIFO** | Occasionally | `systemd` service communication, log daemons, simple local IPC where sockets are overkill |
+| **Socket (TCP)** | Heavily | Web servers (nginx, Apache), databases (PostgreSQL, Redis), any networked service; also used locally via `AF_UNIX` |
+| **Socket (Unix domain)** | Heavily | Docker daemon, D-Bus (desktop IPC), `systemd`, PostgreSQL local connections — faster than TCP for local IPC |
+| **Shared Memory** | Yes — performance-critical | Video/audio processing (FFmpeg pipelines), game engines, high-frequency trading, kernel bypass networking (DPDK) |
+| **Semaphore** | Yes — alongside shared memory | Any shared memory usage, thread pools, producer/consumer queues in real-time systems |
+| **Message Queue** | Rarely directly | Mostly replaced by sockets + user-space libraries (ZeroMQ, RabbitMQ, Kafka) which offer more features |
+| **Signal** | Yes — everywhere | Process lifecycle management (`SIGTERM` on shutdown, `SIGHUP` to reload config, `SIGCHLD` to reap children), Ctrl+C handling |
+
+**The short version:**
+- **Sockets** (especially Unix domain) dominate local IPC in modern Linux — flexible, bidirectional, well-supported
+- **Pipes** remain the backbone of shell scripting and subprocess communication
+- **Shared memory + semaphores** are chosen only when performance is critical and sockets are too slow
+- **Signals** are unavoidable — every daemon handles at least `SIGTERM` and `SIGHUP`
+- **FIFOs and POSIX message queues** are niche — you will see them but rarely reach for them first
