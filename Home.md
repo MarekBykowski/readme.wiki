@@ -1,6 +1,6 @@
 Welcome to the readme wiki!
 
-[[IPC]]  
+[IPC](https://github.com/MarekBykowski/ipc-practice)  
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
 [[TCP vs UDP — Network Protocol Guide]]  
