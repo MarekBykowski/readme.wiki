@@ -4,26 +4,9 @@
 
 [[C standard versions]]  
 [[GCC (GNU Compiler Collection)]]  
-[[Operator Precedence]]
-[[const and pointers]]
-
-```c
-const int *p1 = &x;        // pointer to const int
-int *const p2 = &x;        // const pointer to int
-const int *const p3 = &x;  // const pointer to const int
-```
-
-| Pointer | `*p` (value) | `p` (address) |
-|---------|-------------|---------------|
-| `const int *p1` | ✗ locked | ✓ allowed |
-| `int *const p2` | ✓ allowed | ✗ locked |
-| `const int *const p3` | ✗ locked | ✗ locked |
-
-> 💡 Read **right→left**: `const int *p` = "p is a pointer to const int"
-
----
-
-## ⚙ Bit Operations — set / clear / toggle
+[[Operator Precedence]]  
+[[const and pointers]]  
+[[Bit Operations — set / clear / toggle]]
 
 ```c
 // Macros (Linux kernel style)
