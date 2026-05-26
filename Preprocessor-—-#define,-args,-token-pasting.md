@@ -13,6 +13,14 @@
 #define STRINGIFY(x)   #x
 STRINGIFY(hello)  →  "hello"
 
+// Stringification — stringify not name but value
+#define VERSION  3
+#define TOSTRING(x)  STRINGIFY(x)
+#define STRINGIFY(x) #x
+TOSTRING(VERSION) -> "3"
+printf("Version: " TOSTRING(VERSION));  // "Version: 3"
+
+
 // Token pasting — ## concatenates tokens
 #define REG(n)   reg_##n
 REG(status)  →  reg_status
