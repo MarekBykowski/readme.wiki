@@ -9,7 +9,7 @@
 [[Bit Operations — set / clear / toggle]]  
 [[Struct Padding & Alignment]]  
 [[Endianness]]  
-[[volatile & Hardware Registers]]  
+[[volatile]]  
 
 ---
 
