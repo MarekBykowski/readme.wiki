@@ -6,50 +6,9 @@
 [[GCC (GNU Compiler Collection)]]  
 [[Operator Precedence]]  
 [[const and pointers]]  
-[[Bit Operations — set / clear / toggle]]
+[[Bit Operations — set / clear / toggle]]  
+[[Struct Padding & Alignment]]
 
-```c
-// Macros (Linux kernel style)
-#define BIT(n)       (1u << (n))
-#define GENMASK(h,l) (((1u << ((h)-(l)+1))-1) << (l))
-
-val |=  (1u << n);           // SET bit n
-val &= ~(1u << n);           // CLEAR bit n
-val ^=  (1u << n);           // TOGGLE bit n
-
-// SET bits 3–7 to 'mode' — raw, no macros
-val = (val & ~(0x1Fu << 3)) | ((mode & 0x1Fu) << 3);
-//    step 1: build mask → shift to pos 3 → negate → AND (clears bits 3-7)
-//    step 2: shift mode to pos 3 → OR (writes new value)
-
-// READ bits 3–7
-uint32_t m = (*reg >> 3) & 0x1F;
-```
-
-> ⚠️ Always **clear first, then set**. `|=` alone cannot zero bits already set to 1.
-
----
-
-## 📦 Struct Padding & Alignment
-
-```c
-// Bad — 12 bytes (wasted padding)
-struct foo { char a; int b; char c; };
-// offsets: a=0, [3B pad], b=4, c=8, [3B pad] = 12B
-
-// Good — 8 bytes (largest field first)
-struct bar { int b; char a; char c; };
-// offsets: b=0, a=4, c=5, [2B pad] = 8B
-```
-
-| Tool | What it does | When to use |
-|------|-------------|-------------|
-| `offsetof(T, f)` | field offset in bytes | always safe |
-| `sizeof(struct T)` | total size with padding | always |
-| `__attribute__((packed))` | removes all padding | protocols, not HW registers |
-| `_Alignas(N)` | forces alignment to N | DMA buffers, cache lines |
-
-> ⚠️ `packed` = slower load (4× `LDRB` instead of `LDR`). On Cortex-M0 → **HardFault** on unaligned pointer access.
 
 ---
 
