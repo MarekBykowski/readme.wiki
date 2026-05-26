@@ -4,9 +4,7 @@
 
 [[C standard versions]]  
 [[GCC (GNU Compiler Collection)]]  
-
-
-## Operator Precedence — the levels that bite
+[[Operator Precedence]]
 
 | Level | Operators | Note |
 |-------|-----------|------|
