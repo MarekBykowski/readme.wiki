@@ -21,7 +21,7 @@
 [[Interrupt Handlers — volatile, reentrancy, critical sections]]  
 [[Watchdog Timer]]  
 [[Include Guards vs #pragma once]]  
-[[Preprocessor — `#define`, args, token pasting]]
+[[Preprocessor — #define, args, token pasting]]
 
 ```
 
