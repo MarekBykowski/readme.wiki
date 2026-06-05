@@ -11,6 +11,15 @@ claude rc --name cxl-relay-dev
 # potem otwierasz claude.ai/code w przeglądarce
 ```
 
+```
+~/.claude/projects/
+└── -home-mbykowsx-host-repos-cxl_relay/   ← odpowiada /home/mbykowsx/host-repos/cxl_relay
+    ├── CLAUDE.md                            ← instrukcje/kontekst dla Claude
+    ├── sessions/                            ← historia sesji (--resume używa tych plików)
+    └── ...
+```
+
+
 ## Claude Code CLI
 
 ### Prerequisites
