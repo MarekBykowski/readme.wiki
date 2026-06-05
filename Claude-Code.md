@@ -1,6 +1,15 @@
-## "Claude for Windows"
+## Claude for Windows
 
 Claude Code's built-in remote SSH feature -> The SSH remote is about where Claude Code runs — it SSHs into your machine and runs the claude process there directly, so all file operations and commands execute on the remote server.
+
+## Claude rc
+
+Jeśli chcesz pracować zdalnie z telefonu/przeglądarki:
+```bash
+cd ~/.claude/projects/-home-mbykowsx-host-repos-cxl_relay
+claude rc --name cxl-relay-dev
+# potem otwierasz claude.ai/code w przeglądarce
+```
 
 ## Claude Code CLI
 
