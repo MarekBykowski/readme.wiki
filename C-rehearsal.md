@@ -22,3 +22,4 @@
 [[Preprocessor — #define, args, token pasting]]
 [[C Memory & Strings]]  
 [[Makefile Basics — compilation pipeline]]  
+[[C Variadic Arguments]]  
