@@ -50,9 +50,20 @@ The terminal displays a session URL and QR code (press spacebar to toggle).
 
 Connect from Windows / any client
  
-- Open claude.ai/code in a browserm find the session by name (green dot = online)
+- Open claude.ai/code in a browser -> find the session by name (green dot = online)
 - Or paste the session URL directly in the browser                                                      
 - Or scan the QR code from the Claude mobile app
+
+Key options for server mode
+
+Flag | Effect
+-- | --
+--name "X" | Custom session title
+--spawn worktree | Each client gets its own git worktree (isolated)
+--spawn same-dir | All clients share the same directory (default)
+--capacity N | Max concurrent sessions (default 32)
+--sandbox | Enable filesystem isolation
+
 
 ## Claude Code CLI
 
