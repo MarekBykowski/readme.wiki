@@ -4,6 +4,8 @@ Claude Code's built-in remote SSH feature -> The SSH remote is about where Claud
 
 ## Claude rc
 
+### Versja 1
+
 Jeśli chcesz pracować zdalnie z telefonu/przeglądarki:
 ```bash
 cd ~/.claude/projects/-home-mbykowsx-host-repos-cxl_relay
@@ -19,6 +21,38 @@ claude rc --name cxl-relay-dev
     └── ...
 ```
 
+### Wersja 2 bardziej ogólna
+
+Authenticate (one-time)                                                                                
+```                                                                                                          
+claude auth login   # choose claude.ai, NOT API key                                                                                                                                                              
+```
+  
+Start Remote Control                                                                                                                                                                                                                                                                                                                                                                                          
+
+Server mode (multiple clients, recommended):                                                                                                                                                                     
+```
+claude remote-control --name "My Project"
+```
+
+Single interactive session:
+```
+claude --remote-control "My Project"
+```
+
+From inside an existing session:
+```
+/remote-control My Project
+```
+   
+The terminal displays a session URL and QR code (press spacebar to toggle).
+
+
+Connect from Windows / any client
+ 
+- Open claude.ai/code in a browserm find the session by name (green dot = online)
+- Or paste the session URL directly in the browser                                                      
+- Or scan the QR code from the Claude mobile app
 
 ## Claude Code CLI
 
