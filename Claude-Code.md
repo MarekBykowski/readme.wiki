@@ -2,9 +2,9 @@
 
 Claude Code's built-in remote SSH feature -> The SSH remote is about where Claude Code runs — it SSHs into your machine and runs the claude process there directly, so all file operations and commands execute on the remote server.
 
-## Claude rc
+## Claude remote-control
 
-### Versja 1
+### Wersja 1
 
 Jeśli chcesz pracować zdalnie z telefonu/przeglądarki:
 ```bash
@@ -64,6 +64,25 @@ Flag | Effect
 --capacity N | Max concurrent sessions (default 32)
 --sandbox | Enable filesystem isolation
 
+## Resume claude/remote-controle session
+
+Yes, Marek, that's exactly right! Here's the flow:
+1. Restart tmux: 
+```
+tmux new -s mb (or reattach if it survived: tmux attach -t mb)
+```
+2. Navigate to your project directory: 
+```
+cd /path/to/your/project
+```
+3. Resume your session: 
+```
+claude --resume my-project or claude --continue (for the most recent session in that directory)
+```
+
+You don't need to start a fresh claude and then run `/remote-control` again.
+The --resume flag picks up your saved session—including the conversation history—and automatically restarts Remote Control with the same name.
+Alternatively, you can use `claude --resume` without a name to open the session picker and choose interactively.
 
 ## Claude Code CLI
 
