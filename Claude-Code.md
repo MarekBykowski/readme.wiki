@@ -20,7 +20,7 @@ claude --resume
 ```
 It will launch a session picker.
 
-### Get a new session retaining history from the before. 
+### Get a new session retaining history from the current one. 
 
 Create a dir `~/remote-rootport`
 
