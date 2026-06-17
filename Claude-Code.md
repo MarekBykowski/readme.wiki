@@ -77,12 +77,35 @@ cd /path/to/your/project
 ```
 3. Resume your session: 
 ```
-claude --resume my-project or claude --continue (for the most recent session in that directory)
+claude --resume my-project or claude --continue or claude --resume (for the picker)
 ```
 
 You don't need to start a fresh claude and then run `/remote-control` again.
 The --resume flag picks up your saved session—including the conversation history—and automatically restarts Remote Control with the same name.
 Alternatively, you can use `claude --resume` without a name to open the session picker and choose interactively.
+
+## Get new session retaining history from the before
+
+In your current session, run 
+```
+/branch new-session-name 
+```
+
+to create the fork with shared history. Then immediately run 
+```
+/cd /path/to/new/directory
+```
+to move that forked session to a different directory.
+
+Exit from the original session and 
+```
+claude --resume
+```
+
+Then switch to the directory of the new seesion and also run
+```
+claude --resume
+```
 
 ## Claude Code CLI
 
