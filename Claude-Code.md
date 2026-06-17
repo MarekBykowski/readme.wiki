@@ -2,6 +2,41 @@
 
 Claude Code's built-in remote SSH feature -> The SSH remote is about where Claude Code runs — it SSHs into your machine and runs the claude process there directly, so all file operations and commands execute on the remote server.
 
+## Refined howto
+
+Create the dir `~/enum` and switch to. Then start the claude session
+```
+claude --name enum
+```
+
+Produce `remote-control` from inside the session
+```
+/remote-control <remote-control-name-you-want-to-see-in-desktop>
+```
+
+After restart or machine reboot
+```
+claude --resume
+```
+It will launch a session picker.
+
+### Get a new session retaining history from the before. 
+
+Create a dir `~/remote-rootport`
+
+From within your current session, run 
+```
+/branch remote-rootport
+/cd ~/remote-rootport
+exit
+```
+
+History is retained. Go to each separate session and run
+```
+claude --resume
+```
+
+
 ## Claude remote-control
 
 ### Wersja 1
