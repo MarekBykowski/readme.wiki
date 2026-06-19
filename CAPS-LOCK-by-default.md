@@ -18,7 +18,7 @@ xdotool keyup shift          # if Shift is the stuck one instead
 # 4. Nuclear reset of all modifiers/options
 ```
 setxkbmap -option
-``
+```
 
 # 5. Verify
 ```
