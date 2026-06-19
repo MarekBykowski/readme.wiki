@@ -1,5 +1,6 @@
 Welcome to the readme wiki!
 
+[[CAPS LOCK by default]]  
 [IPC](https://github.com/MarekBykowski/ipc-practice)  
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
