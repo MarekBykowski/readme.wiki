@@ -1,4 +1,3 @@
-```
 # 1. Check what X thinks is latched
 ```
 xset q | grep -iE "caps|num|scroll"
