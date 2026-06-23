@@ -23,3 +23,4 @@
 [[C Memory & Strings]]  
 [[Makefile Basics — compilation pipeline]]  
 [[C Variadic Arguments]]  
+[[printf Format String — Terminology]]  
