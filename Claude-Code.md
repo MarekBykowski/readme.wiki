@@ -1,17 +1,26 @@
-## Claude for Windows
+## Claude App for Windows
 
 Claude Code's built-in remote SSH feature -> The SSH remote is about where Claude Code runs — it SSHs into your machine and runs the claude process there directly, so all file operations and commands execute on the remote server.
 
 ## Refined howto
 
-Create the dir `~/enum` and switch to. Then start the claude session
+Install
+```bash
+curl -fsSL https://claude.ai/install.sh -o install.sh
+chmod +x install.sh
+./install.sh
 ```
-claude --name enum
+
+Then you need to authenticate.
+
+Create dir `~/claude-enum` and switch to. Then start the claude from within
+```
+claude --name claude-enum
 ```
 
 Produce `remote-control` from inside the session
 ```
-/remote-control <remote-control-name-you-want-to-see-in-desktop>
+/remote-control claude-enum
 ```
 
 After restart or machine reboot
