@@ -11,7 +11,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Then you need to authenticate.
+Then you need to authenticate. Easy, just follow.
 
 Create dir `~/claude-enum` and switch to. Then start the claude from within
 ```
@@ -29,18 +29,18 @@ claude --resume
 ```
 It will launch a session picker.
 
-### Get a new session retaining history from the current one. 
+## Get a new session retaining history from the current one. 
 
-Create a dir `~/remote-rootport`
+Create a dir `~/claude-remote-rootport`
 
 From within your current session, run 
 ```
 /branch remote-rootport
-/cd ~/remote-rootport
+/cd ~/claude-remote-rootport
 exit
 ```
 
-History is retained. Go to each separate session and run
+History is retained. Go to each parent and forked off claude and run
 ```
 claude --resume
 ```
