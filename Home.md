@@ -1,9 +1,10 @@
 Welcome to the readme wiki!
 
-[[CAPS LOCK by default]]  
-[IPC](https://github.com/MarekBykowski/ipc-practice)  
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
+
+[[CAPS LOCK by default]]  
+[IPC](https://github.com/MarekBykowski/ipc-practice)  
 [[TCP vs UDP — Network Protocol Guide]]  
 [[HW protocol basics UART SPI I2C MDIO CAN]]  
 [[Claude]]  
