@@ -1,5 +1,10 @@
 [**HOME**](Home) -> [Yocto](Yocto)
 
+### Yocto releases
+
+<img width="1490" height="646" alt="image" src="https://github.com/user-attachments/assets/aedddbd8-646f-4a79-ac8d-f76eb10ecd74" />
+
+
 ### SW stack and something to run it on
 
 #### Cortex-A Profile CPU
