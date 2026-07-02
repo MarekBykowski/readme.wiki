@@ -21,7 +21,7 @@ struct s {
     uint8_t  c;   // 1 B
 };                 // sizeof = 12  (3 B pad after a, 3 B tail pad)
 
-struct __attribute__((packed)) s_p { ... };  // sizeof = 6
+struct __attribute__((packed)) s { ... };  // sizeof = 6
 ```
 
 ## Legitimate use cases for bitfields (non-MMIO)
