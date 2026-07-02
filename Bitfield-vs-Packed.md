@@ -26,6 +26,8 @@ struct __attribute__((packed)) s_p { ... };  // sizeof = 6
 
 ## Legitimate use cases for bitfields (non-MMIO)
 
+It's size or layout, two distinct justifications, and it's worth keeping them separate because they push you toward bitfields for opposite reasons.
+
 ### 1. Compact in-memory flags — space matters, exact bit position doesn't
 
 Layout is unspecified but *consistent for a given compiler+target*, and you never serialize this struct or share it across compilation units with different flags. Only sizeof matters, not which physical bit `active` lands on.
