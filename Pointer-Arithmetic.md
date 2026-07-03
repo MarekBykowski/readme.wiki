@@ -51,6 +51,13 @@ int *e = *pa[1];
 //    int *pointer = &(*a)[0];   // get pointer to b[0]
 ```
 
+```
+char *cmd0[] = { "ls", "-l", NULL };
+char *cmd1[] = { "grep", "foo", NULL };
+
+char **cmds[MAX_CMDS] = { cmd0, cmd1 };   // cmd0/cmd1 decay: char*[] → char**
+```
+
 | Type | 32-bit | 64-bit (Linux) |
 |------|--------|----------------|
 | `int` | 4 bytes | 4 bytes |
