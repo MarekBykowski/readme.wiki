@@ -16,6 +16,17 @@ ap++;                // advances sizeof(int[3]) = 12 bytes!
 *ap[0]   // → *(ap[0]) — [] beats * — DIFFERENT THING!
 ```
 
+```
+int a[5] = {1,2,3,4,5};
+a[2];   // ≡ *((int*)&a[0] + 2)
+
+// Indexing an array name is always 3 steps:
+// 1. DECAY:   a → &a[0]          (array name converts to pointer to 1st element; type int*)
+// 2. ADVANCE: &a[0] + 2          (scaled: +2*sizeof(int) = +8 bytes; still address math)
+// 3. DEREF:   *(&a[0] + 2)       (the only memory read)
+```
+
+
 | Type | 32-bit | 64-bit (Linux) |
 |------|--------|----------------|
 | `int` | 4 bytes | 4 bytes |
