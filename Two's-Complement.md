@@ -1,5 +1,7 @@
 The problem: computers only have bits. How do you store -3?
 
+How to read a pattern: if MSB = 0, it's just the positive value. If MSB = 1
+
 Compute by hand
 ```
 +3 = 0000 0011 → flip → 1111 1100 → +1 → 1111 1101 = -3
