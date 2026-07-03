@@ -33,7 +33,7 @@ int b = {3,4,5};
 
 int (*pa)[3] = &a;
 
-int (*pa[2])[3] = {&a, &b};     /// pa is array of 2x elemns to array of 3x elemns
+int (*pa[2])[3] = {&a, &b};     /// pa is array of 2x pointers to array of 3x elemns
 pa[1]      // &b                    (int(*)[3])
 *pa[1]     // b is an array lvalue  (int[3])
 **pa[1]    // b[0] == 3             (int)
