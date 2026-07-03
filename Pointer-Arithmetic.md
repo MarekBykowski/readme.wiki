@@ -1,3 +1,16 @@
+Decay (array "decaying" to a pointer) is a conversion rule: an array name used in an expression converts to a pointer to its first element.
+```
+char *t[5];
+// t is an ARRAY of 5 elements, each element of type char*
+
+// where decay applies
+char **p = t;    // p gets the address of t[0]
+func(t);         // the function receives char**
+t + 1            // &t[0] + 1 → step of 8 bytes (sizeof(char*))
+t[2]             // *(&t[0] + 2) — decay first, then arithmetic and deref
+```
+
+
 ```c
 int a[] = {1,2,3,4,5};
 int *p = &a[1];   // points to a[1]
