@@ -14,9 +14,11 @@ How to compute -x: flip all bits, add 1
     →  1111 1100  (flip bits)
     →  1111 1101  (+1) = -3
 
-Why it works: 2ⁿ - x  (complement to a power of two)
-2⁴ - 3 = 13 = 1101
-check: 0011 + 1101 = 10000 → carry discarded → 0000 ✓
+-3 is stored as 2⁸ - 3. So -3 → 256 - 3 = 253, and 253 in binary is 1111 1101.
+
+1    1    1    1    1    1    0    1
+-128 + 64 + 32 + 16 + 8  + 4  + 0  + 1
+64+32+16+8+4+1 = 125, and -128 + 125 = -3.
 ```
 
 | 4-bit | value | 4-bit | value |
