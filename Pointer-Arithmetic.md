@@ -21,9 +21,22 @@ int a[5] = {1,2,3,4,5};
 a[2];   // ≡ *((int*)&a[0] + 2)
 
 // Indexing an array name is always 3 steps:
-// 1. DECAY:   a → &a[0]          (array name converts to pointer to 1st element; type int*)
-// 2. ADVANCE: &a[0] + 2          (scaled: +2*sizeof(int) = +8 bytes; still address math)
-// 3. DEREF:   *(&a[0] + 2)       (the only memory read)
+// 1. DECAY:   a → (init *)&a[0]            (array name converts to pointer to 1st element; type int*)
+// 2. ADVANCE: ((init *)&a[0]) + 2          (scaled: +2*sizeof(int) = +8 bytes; still address math)
+// 3. DEREF:   *(((init *)&a[0]) + 2)       (the only memory read)
+```
+
+```
+// excercise 
+int a = {1,2,3};
+int b = {3,4,5};
+
+int (*pa)[3] = &a;
+
+int (*pa[2])[3] = {&a, &b};
+pa[1]      // &b          (int(*)[3])
+*pa[1]     // b           (int[3])
+**pa[1]    // b[0] == 3   (int)
 ```
 
 
