@@ -33,12 +33,23 @@ int b = {3,4,5};
 
 int (*pa)[3] = &a;
 
-int (*pa[2])[3] = {&a, &b};
-pa[1]      // &b          (int(*)[3])
-*pa[1]     // b           (int[3])
-**pa[1]    // b[0] == 3   (int)
-```
+int (*pa[2])[3] = {&a, &b};     /// pa is array of 2x elemns to array of 3x elemns
+pa[1]      // &b                    (int(*)[3])
+*pa[1]     // b is an array lvalue  (int[3])
+**pa[1]    // b[0] == 3             (int)
 
+// Get value of b[0]
+int (*c)[3] = pa[1];
+int d = (*c)[0];   // or *pa[1] -> array name decays to pointer to 1st elemn
+                   //    **pa[1] -> deref of pointer to 1st elemn returns 3
+
+// get the pointer to b[0]
+int *e = *pa[1];    
+// or 
+//    int (*a)[3] = &(*pa[1]);   // address of the b array
+//    int c = (*a)[0];           // deref and index 0th = 3
+//    int *pointer = &(*a)[0];   // get pointer to b[0]
+```
 
 | Type | 32-bit | 64-bit (Linux) |
 |------|--------|----------------|
