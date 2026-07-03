@@ -7,8 +7,10 @@ q - p;   // → 3  (elements, not bytes!)  type: ptrdiff_t
 p + 2;   // → &a[3], advances 2×sizeof(int) bytes in memory
 
 // Pointer TO an array (not to an element)
-int (*ap)[3] = &a;   // type: int(*)[3]
-(*ap)[0];            // → 1: deref first (→ array), then index
+// Note 5 to match a[] above
+int (*ap)[5] = &a;   // type: int(*)[5]
+(*ap)[1];            // dereference ap, then index [1] -> 2
+*ap[1];              // advance to the *next* array (none), dereference what array, UB here
 ap++;                // advances sizeof(int[3]) = 12 bytes!
 
 *ap[0]   // → *(ap[0]) — [] beats * — DIFFERENT THING!
