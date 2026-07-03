@@ -71,12 +71,15 @@ char *cmd1[] = { "grep", "foo", NULL };
 char **cmds[MAX_CMDS] = { cmd0, cmd1 };   // cmd0/cmd1 decay: char*[] → char**
 
 /* Another example */
-chat *s = "literal";
-printf("%s\n", s); // prints literal
+char *s = "literal";
+printf("%s\n", s);        // literal — s is char*, 0 derefs
 
-char *t[5] = {"this", "is", "a", "white","cat"};
-char **p=t; 
-printf("%s\n", *p); //prints this
+char *t[5] = {"this", "is", "a", "white", "cat"};
+char **p = t;             // decay: char*[5] → char**
+printf("%s\n", *p);       // this  — t[0]
+printf("%s\n", p[0]);       // this
+printf("%s\n", t[0]);       // this
+printf("%s\n", *(p+1));   // is    — t[1]; ≡ p[1] ≡ t[1]
 ```
 
 | Type | 32-bit | 64-bit (Linux) |
