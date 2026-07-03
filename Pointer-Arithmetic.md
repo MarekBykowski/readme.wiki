@@ -1,4 +1,4 @@
-Decay (array "decaying" to a pointer) is a conversion rule: an array name used in an expression converts to a pointer to its first element.
+**Decay** (array "decaying" to a pointer) is a conversion rule: an array name used in an expression converts to a pointer to its first element.
 ```
 char *t[5];
 // t is an ARRAY of 5 elements, each element of type char*
