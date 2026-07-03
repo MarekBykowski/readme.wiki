@@ -1,3 +1,10 @@
+The problem: computers only have bits. How do you store -3?
+
+Compute by hand
+```
++3 = 0000 0011 → flip → 1111 1100 → +1 → 1111 1101 = -3
+```
+
 ```
 How to compute -x: flip all bits, add 1
 
