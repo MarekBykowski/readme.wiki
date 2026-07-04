@@ -2,6 +2,7 @@ Welcome to the readme wiki!
 
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
+[[Linux Kernel facilities]]  
 
 [[CAPS LOCK by default]]  
 [IPC](https://github.com/MarekBykowski/ipc-practice)  
@@ -12,7 +13,6 @@ Welcome to the readme wiki!
 [[copilot]]  
 [[amba]]  
 [[md to pdf]]  
-[[Linux Kernel facilities]]  
 [[Bit manipulation]]  
 [[Yocto]]   
 [[FVP simulation tools]]  
