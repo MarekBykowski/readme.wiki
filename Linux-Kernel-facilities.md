@@ -1,6 +1,7 @@
 [**HOME**](Home) » Linux Kernel facilities
 
 see it first -> [[Kernel Labs]]  
+see it then -> [[glance at Kernel Labs]]  
 
 [[Silly overview]]  
 [[Floating-point in Linux Kernel]]  
