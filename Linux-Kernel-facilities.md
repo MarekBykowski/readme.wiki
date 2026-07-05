@@ -11,3 +11,5 @@
 [[variadic macros]]
 
 Code examples are here -> [[Linux kernel examples]]  
+
+[[kernel execution contexts]]  
