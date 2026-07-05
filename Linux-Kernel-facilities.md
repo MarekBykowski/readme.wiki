@@ -1,5 +1,7 @@
 [**HOME**](Home) » Linux Kernel facilities
 
+[[great summary]]  
+
 [[Silly overview]]  
 [[Floating-point in Linux Kernel]]  
 [[GPDMA at EL2]]  
