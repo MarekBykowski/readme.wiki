@@ -1,6 +1,7 @@
 [**HOME**](Home) » Linux Kernel facilities
 
 see it first -> [[Kernel Labs]]  
+Code examples are here -> [[Linux kernel examples]]  
 see it then -> [[glance at Kernel Labs]]  
 
 [[Silly overview]]  
@@ -12,7 +13,5 @@ see it then -> [[glance at Kernel Labs]]
 [[MMU initilization/memory layout on arm64]]  
 [[gcc attribute format]]  
 [[variadic macros]]
-
-Code examples are here -> [[Linux kernel examples]]  
 
 [[kernel execution contexts]]  
