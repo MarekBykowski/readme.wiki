@@ -97,6 +97,42 @@ list_for_each_entry_safe(it, tmp, &head, node) { list_del(&it->node); kfree(it);
   variants: `list_add_rcu` / `list_for_each_entry_rcu` (pairs with `rcu_lab`).
 - Also: `hlist_head` (single-pointer head) for hash tables — half the head size.
 
+## 4c. `container_of` — member pointer → enclosing object
+`ptr` is a pointer to the **embedded member**; `container_of` returns a pointer
+to the **whole struct** that contains it.
+```
+container_of(ptr, type, member)
+              |     |      |
+              |     |      +- name of the field inside the struct  (e.g. "node")
+              |     +-------- the struct type                       (e.g. "struct item")
+              +-------------- a pointer to that field
+```
+```c
+struct item { int id; struct list_head node; };
+struct list_head *ptr = &it->node;                 /* points at the member  */
+struct item *obj = container_of(ptr, struct item, node);   /* obj == it     */
+
+#define container_of(ptr, type, member) \
+        ((type *)( (char *)(ptr) - offsetof(type, member) ))
+		
+```
+```
+struct item { int id; struct list_head node; };
+                  ^0        ^8
+offsetof(struct item, id)   == 0
+offsetof(struct item, node) == 8   /* int id (4) + 4 padding, then node */
+```
+
+- **Why:** the member sits at a fixed offset in the struct, so subtract that
+  offset from the member's address to reach the struct's start. Live proof from
+  list_lab: `node@…508 → item@…500` (node at offset 8: `int id` + padding).
+- **Why it exists:** a callback/iterator only receives a pointer to the *embedded
+  member* (a `list_head*`, `work_struct*`, `timer_list*`) because the generic
+  facility doesn't know your object type. `container_of` walks back to the object.
+  `list_for_each_entry` and the workqueue handler both use it internally.
+- **Caveat:** pure pointer arithmetic — no type check. Wrong member/type →
+  silently bogus address. Names must match the real embedding.
+
 ## 5. Bottom-half / deferred-work mechanisms
 | Mechanism | Context | Sleep? | Notes |
 |-----------|---------|:---:|-------|
