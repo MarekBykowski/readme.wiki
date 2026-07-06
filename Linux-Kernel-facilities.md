@@ -1,9 +1,7 @@
 [**HOME**](Home) » Linux Kernel facilities
 
-see it first -> [[Kernel Labs]]  
-
-Code examples are here -> [[Linux kernel examples]]  
-see it then -> [[glance at Kernel Labs]]  
+See it first -> [[Kernel Labs]]  
+Then see summary -> [[glance at Kernel Labs]]  
 
 [[Silly overview]]  
 [[Floating-point in Linux Kernel]]  
