@@ -4,8 +4,6 @@ Linux 4.19, arm64, ARM FVP-Base. 22 loadable-module labs under
 `drivers/misc/mb_labs/`, run by `labs-run.sh`. **Core concepts** first (most
 interviewable), then each lab with mechanism + gotcha + likely follow-up.
 
-go to `https://github.com/MarekBykowski/linux_kernel_4_19/tree/marek_learning/drivers/misc/mb_labs`
-
 ---
 
 # PART 1 — Core concepts
@@ -116,15 +114,7 @@ struct item *obj = container_of(ptr, struct item, node);   /* obj == it     */
 
 #define container_of(ptr, type, member) \
         ((type *)( (char *)(ptr) - offsetof(type, member) ))
-		
 ```
-```
-struct item { int id; struct list_head node; };
-                  ^0        ^8
-offsetof(struct item, id)   == 0
-offsetof(struct item, node) == 8   /* int id (4) + 4 padding, then node */
-```
-
 - **Why:** the member sits at a fixed offset in the struct, so subtract that
   offset from the member's address to reach the struct's start. Live proof from
   list_lab: `node@…508 → item@…500` (node at offset 8: `int id` + padding).
@@ -152,6 +142,27 @@ offsetof(struct item, node) == 8   /* int id (4) + 4 padding, then node */
   (fixed enum) → it uses a tasklet to reach softirq context.
 - Choose by "can it sleep?": yes → workqueue / threaded IRQ; no & low-latency →
   softirq (core) / tasklet (legacy) / `WQ_BH` (6.9+).
+
+### How a softirq/tasklet actually gets serviced
+```
+your ctx_tasklet_fn()          <- the callback
+  ^ called by
+tasklet_action()               <- handler for the TASKLET_SOFTIRQ vector
+  ^ called by
+__do_softirq()                 <- THE dispatcher: loops the pending bitmask,
+                                  runs each pending vector's handler
+  ^ called from ONE of these three drain points (first to fire wins):
+  |-- irq_exit() -> invoke_softirq()     (a hardware IRQ is returning)  [common path]
+  |-- local_bh_enable() -> do_softirq()  (someone re-enabled bottom halves)
+  +-- run_ksoftirqd()                    (the ksoftirqd/N daemon got scheduled)
+```
+- The softirq is **not a thread** — `__do_softirq` borrows whatever task is
+  `current` at the drain point. So a tasklet is serviced by: the **interrupted
+  task** (often `swapper/N`, the common inline path), **`ksoftirqd/N`** (overflow:
+  raised in process ctx, or inline budget of ~10 loops/2 ms exceeded), or **another
+  kthread** that hit `local_bh_enable` first (seen live: `rcuc/N`).
+- `in_serving_softirq()` is true regardless of who runs it; `current->comm` reveals
+  which. Per-CPU: raised on CPUn → serviced on CPUn.
 
 ---
 
