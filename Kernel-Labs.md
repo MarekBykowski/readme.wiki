@@ -4,6 +4,8 @@ Linux 4.19, arm64, ARM FVP-Base. 22 loadable-module labs under
 `drivers/misc/mb_labs/`, run by `labs-run.sh`. **Core concepts** first (most
 interviewable), then each lab with mechanism + gotcha + likely follow-up.
 
+go to `https://github.com/MarekBykowski/linux_kernel_4_19/tree/marek_learning/drivers/misc/mb_labs`
+
 ---
 
 # PART 1 — Core concepts
