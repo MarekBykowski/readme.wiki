@@ -287,6 +287,49 @@ userspace:  fd = open("/dev/x");  write(fd, ...)
 
 ---
 
+## 6. Debugging multithreaded / multiprocess programs (userspace)
+
+Symptom -> tool:
+
+| symptom | reach for |
+|---|---|
+| hang / deadlock | `gdb` -> `thread apply all bt`, or `gstack <pid>` |
+| data race / corruption | ThreadSanitizer (`-fsanitize=thread`) or Valgrind Helgrind |
+| crash / bad pointer | AddressSanitizer (`-fsanitize=address`) or Valgrind Memcheck, then `gdb core` |
+| which thread is blocked/slow | `perf sched`, off-CPU (`bpftrace`), `/proc/<pid>/task/<tid>/wchan` |
+| what a process is doing | `strace -f` (follows forks+threads), `perf trace` |
+| lock contention | `perf lock`, `mutrace`, Valgrind DRD |
+
+**gdb — the workhorse**
+- threads: `info threads`, `thread N`, **`thread apply all bt`** (every thread's
+  stack — the #1 deadlock tool), `break f:line thread N`, `set scheduler-locking on`.
+- processes: `set follow-fork-mode child`, `set detach-on-fork off`,
+  `info inferiors` / `inferior N`, `catch fork`, `attach <pid>`.
+
+**Bug detectors** (rebuild with a sanitizer; fast + precise)
+- **TSan** `-fsanitize=thread` — data races (unsynchronised shared access).
+- **ASan** `-fsanitize=address` — overflows, use-after-free.
+- **Valgrind** `--tool=helgrind` (races + ABBA lock-order, no rebuild, slow),
+  `--tool=drd` (races + contention), default = Memcheck (memory).
+
+**Live introspection (no rebuild)**
+- `gstack <pid>` / `pstack <pid>` — one-shot dump of all thread stacks.
+- `ps -eLf`, `top -H`, `pstree -tp` (threads in `{braces}`).
+- `/proc/<pid>/task/<tid>/` — per-thread; `wchan` = what it's blocked in;
+  `status` has `Threads:`.
+
+**Tracing / profiling**: `strace -f` (per-thread syscalls), `perf record -g`
+(CPU), `perf sched latency` (scheduling delay), off-CPU with `bpftrace`.
+
+**Post-mortem**: `ulimit -c unlimited`; `gdb ./prog core` -> `thread apply all bt`.
+
+Learn two first: **`gdb`'s `thread apply all bt`** (most hangs, minutes) and
+**ThreadSanitizer** (the races behind "impossible" bugs). A TSan report is an
+unprotected `atomics_lab`-style access; a deadlock in `thread apply all bt` is
+the userspace `lockdep_lab`/ABBA cycle.
+
+---
+
 ## One-paragraph synthesis
 
 A **process is a `task_struct`** whose `mm` points to an **`mm_struct`** (page
