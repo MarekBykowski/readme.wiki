@@ -124,6 +124,12 @@ task_struct   -- ONE per thread (the schedulable entity)
                 |- vm_flags           VM_READ/WRITE/EXEC/SHARED
                 |- vm_page_prot       -> PTE permission bits
                 |- vm_file            backing struct file (NULL = anonymous)
+                         |- f_path {mnt,dentry} -> pathname -> /proc maps
+                         |- f_op -> file_operations (.read/.write/.mmap)
+                         |- f_inode ----------> struct inode
+                                                 |- i_ino      -> /proc maps "inode"
+                                                 |- s_dev      -> /proc maps "dev"
+                                                 |- i_mapping -> address_space (PAGE CACHE)
                 |- vm_pgoff           offset into vm_file
                 |- vm_ops             .fault/.open/.close handlers
                 |- vm_next/prev, vm_rb, vm_mm
