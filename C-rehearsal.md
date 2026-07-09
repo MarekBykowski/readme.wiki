@@ -4,7 +4,7 @@
 [[const and pointers]]  
 [[Bit Operations — set / clear / toggle]]  
 [[Struct Padding & Alignment]]  
-[[Struct]]  
+[[Anonymous and Nested Structs]]  
 [[Endianness]]  
 [[volatile]]  
 [[Bitfield vs Packed]]  
