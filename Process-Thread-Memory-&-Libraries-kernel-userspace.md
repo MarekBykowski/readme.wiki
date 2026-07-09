@@ -158,6 +158,57 @@ virtual addresses** (one mapping). **Processes have separate mms -> separate VMA
 that merely point their `vm_file` at the same file.** Both share the `.so`'s
 physical pages; only threads share the mapping itself.
 
+### Viewing it: /proc/<pid>/maps
+
+`/proc/<pid>/maps` is the human-readable dump of that process's VMA list — the
+kernel walks `mm->mmap` and prints **one line per `vm_area_struct`**. This is the
+same data `vma_lab` printed from inside the kernel. Real excerpt (`cat
+/proc/self/maps`):
+
+```
+address                  perms offset   dev   inode     pathname
+558c2143b000-558c2143f000 r-xp 00002000 00:3e 6760083   /usr/bin/cat          <- app text
+558c21442000-558c21443000 rw-p 00008000 00:3e 6760083   /usr/bin/cat          <- app data
+558c33d12000-558c33d33000 rw-p 00000000 00:00 0         [heap]                <- anonymous
+7fb40e5b5000-7fb40e5dd000 r--p 00000000 00:3e 7795433   .../libc.so.6         <- libc header
+7fb40e5dd000-7fb40e772000 r-xp 00028000 00:3e 7795433   .../libc.so.6         <- libc TEXT (shared RO)
+7fb40e772000-7fb40e7ca000 r--p 001bd000 00:3e 7795433   .../libc.so.6         <- libc rodata
+7fb40e7ca000-7fb40e7cb000 ---p 00215000 00:3e 7795433   .../libc.so.6         <- guard (no access)
+7fb40e7cf000-7fb40e7d1000 rw-p 00219000 00:3e 7795433   .../libc.so.6         <- libc data (COW)
+```
+
+Each column maps straight to a `vm_area_struct` field:
+
+| maps column | vm_area_struct field | meaning |
+|---|---|---|
+| `start-end` | `vm_start` / `vm_end` | the VA range |
+| `perms` (rwx) | `vm_flags` | VM_READ/WRITE/EXEC |
+| `perms` 4th char `p`/`s` | `vm_flags` MAP_PRIVATE/SHARED | `p` = COW private, `s` = shared |
+| `offset` | `vm_pgoff` | offset into the backing file |
+| `dev` + `inode` | `vm_file`'s inode | which file (0 = anonymous) |
+| `pathname` | `vm_file`'s path | the file, or `[heap]`/`[stack]` |
+
+What this shows about the `.so`:
+- **One library = several VMAs** — libc appears as ~5 lines (header `r--p`, TEXT
+  `r-xp`, rodata `r--p`, a `---p` guard, data `rw-p`). Same **inode** (`7795433`)
+  = the same file split by segment permissions.
+- The **`r-xp` text** line is the shared, read-only, executable mapping — one
+  physical copy across every process (same inode, page cache). The **`rw-p` data**
+  line is COW/private.
+- **`inode 0` / no path** = anonymous (`[heap]`, `[stack]`, or bare `rw-p`) —
+  `vm_file == NULL`.
+- **Compare two processes**: `grep libc /proc/PID1/maps /proc/PID2/maps` — same
+  inode, possibly **different start addresses** (ASLR), proving per-process VMA +
+  shared file.
+
+Related views:
+- `cat /proc/<pid>/smaps` — per-VMA detail: `Rss`, `Pss` (proportional set size —
+  splits shared pages across sharers), `Shared_Clean` vs `Private_Dirty`; this is
+  where you *see* the `.so` text counted as shared.
+- `pmap -x <pid>` — the same as a table with sizes.
+- The kernel prints each line in `fs/proc/task_mmu.c:show_map_vma()` by walking
+  `mm->mmap`; `vma_lab` did the equivalent walk directly.
+
 ---
 
 ## 5. Files: fd -> struct file -> file_operations
