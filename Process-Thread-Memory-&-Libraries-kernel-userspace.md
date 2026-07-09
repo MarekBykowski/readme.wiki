@@ -7,6 +7,52 @@ that exercises it.
 
 ---
 
+## Big picture: two worlds bridged by vm_file
+
+```
+  PROCESS WORLD (MM)                          FILESYSTEM WORLD (VFS)
+  per-process (threads share one set)         nobody's -- shared by all
+
+  +-----------------------------+
+  |        task_struct          |
+  |     thread / scheduling     |
+  +--------------+--------------+
+                 | mm
+                 v
+  +-----------------------------+
+  |         mm_struct           |
+  |       address space         |
+  +--------------+--------------+
+                 | mmap  (the VMA list)
+                 v
+  +-----------------------------+   vm_file    +-----------------------------+
+  |       vm_area_struct        |------------->|         struct file         |
+  |        VMA  (+ vm_file)      |              |     an open-file instance   |
+  +-----------------------------+              +--------------+--------------+
+                                                              | f_inode / f_mapping
+                                                              v
+                                               +-----------------------------+
+                                               |            inode            |
+                                               |   metadata + address_space  |
+                                               |       (the page cache)      |
+                                               +-----------------------------+
+```
+
+- **Left = the MM (process) world** — `task_struct -> mm_struct -> vm_area_struct`.
+  **Per-process**: each process has its own `mm` and VMAs (threads of a process
+  share one set; separate processes each have their own).
+- **Right = the VFS (filesystem) world** — `struct file -> inode -> page cache`.
+  **Nobody's / shared**: one `inode` (and its page cache) is shared by *everyone*
+  who maps or opens that file.
+- **`vm_file` is the bridge**: a *file-backed* VMA points into the VFS world, so
+  the region's pages come from that file's page cache — which is how a shared
+  `.so` ends up as one physical copy behind many processes' private VMAs.
+  **Anonymous** VMAs (heap/stack) have `vm_file == NULL` and stay entirely in the
+  MM world (no VFS side).
+
+Reading `/proc/<pid>/maps` walks the left column (`mm->mmap`) and, for each VMA,
+follows `vm_file` into the right column to print the file's dev/inode + path.
+
 ## 1. fork vs pthread_create — both are clone()
 
 ```
