@@ -29,6 +29,24 @@ claude --resume
 ```
 It will launch a session picker.
 
+If `shift+ctrl+c` (copy) and `shift+ctrl+v` (paste) do not work in the claude code try:
+```
+CLAUDE_CODE_DISABLE_MOUSE=1 claude --resume
+```
+
+or add it to settings.json
+```
+[mbykowsx@GNR-JF04-5350 ~]$ cat ~/.claude/settings.json
+{
+  "theme": "dark",
+  "autoCompactEnabled": false
+  "env": {
+    "CLAUDE_CODE_DISABLE_MOUSE": "1"
+  }
+}
+
+```
+
 ## Get a new session retaining history from the current one. 
 
 Create a dir `~/claude-remote-rootport`
