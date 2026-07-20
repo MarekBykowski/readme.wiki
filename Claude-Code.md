@@ -34,7 +34,7 @@ If `shift+ctrl+c` (copy) and `shift+ctrl+v` (paste) do not work in the claude co
 CLAUDE_CODE_DISABLE_MOUSE=1 claude --resume
 ```
 
-or add it to settings.json
+or add it to claude settings within your HOME
 ```
 [mbykowsx@GNR-JF04-5350 ~]$ cat ~/.claude/settings.json
 {
@@ -44,7 +44,6 @@ or add it to settings.json
     "CLAUDE_CODE_DISABLE_MOUSE": "1"
   }
 }
-
 ```
 
 ## Get a new session retaining history from the current one. 
