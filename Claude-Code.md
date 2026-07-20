@@ -29,6 +29,11 @@ claude --resume
 ```
 It will launch a session picker.
 
+Skipping permissions prompts 
+```
+claude --dangerously-skip-permissions --resume
+```
+
 If `shift+ctrl+c` (copy) and `shift+ctrl+v` (paste) do not work in the claude code try:
 ```
 CLAUDE_CODE_DISABLE_MOUSE=1 claude --resume
