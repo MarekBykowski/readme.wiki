@@ -4,6 +4,8 @@ Welcome to the readme wiki!
 [[C rehearsal]]  
 [[Linux Kernel facilities]]  
 
+[[C++ intro]]  
+
 [[CAPS LOCK by default]]  
 [IPC](https://github.com/MarekBykowski/ipc-practice)  
 [[TCP vs UDP — Network Protocol Guide]]  
