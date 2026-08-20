@@ -1,8 +1,8 @@
-### Luxonis Docker
+## Luxonis Docker
 
 https://hub.docker.com/u/luxonis
 
-## Run
+### Run
 
 `luxonis/luxonis-os-rvc4:1.39.1-public`
 
@@ -18,9 +18,9 @@ Second terminal — attach a new shell to that same running container
 docker exec -it rvc4-dev bash
 ```
 
-## See inside
+### See inside
 
-Yocto SDK and rootfs
+Yocto SDK
 
 ```
 /usr/local/oe-sdk-hardcoded-buildpath/                          ← Yocto SDK root
