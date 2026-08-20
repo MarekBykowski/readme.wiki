@@ -18,6 +18,28 @@ Second terminal — attach a new shell to that same running container
 docker exec -it rvc4-dev bash
 ```
 
+The typical workflow for the user:
+1. Bind mount the Host filesystem
+```
+docker run --rm -it --privileged --entrypoint bash \
+  -v /home/mbykowsx/myproject:/workspace \
+  luxonis/luxonis-os-rvc4:1.39.1-public \
+  -c "source /prepare-env.sh && exec bash"
+```
+2. Then
+```
+# inside the container, at the bash prompt from `docker run -v /host/project:/workspace ...`
+cd /workspace
+cmake -B build -S .
+make -C build
+```
+
+The artifacts show up in `/home/mbykowsx/myproject` on then
+```
+scp ./my-built-binary root@<rvc4-device-ip>:/usr/bin/
+ssh root@<rvc4-device-ip> "chmod +x /usr/bin/my-built-binary && /usr/bin/my-built-binary"
+```
+
 ### See inside
 
 Yocto SDK
