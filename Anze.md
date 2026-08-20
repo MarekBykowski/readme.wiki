@@ -37,3 +37,9 @@ Yocto SDK and rootfs
         ├── usr/lib, lib/  → shared libs, headers, static libs (libc.a)
         └── vendor/ system/ data/ persist/ ...  → Android/QCOM-style partitions
 ```
+
+Specifically Linux kernel:
+```
+root@ca2d5d3a5f14:/usr/local/oe-sdk-hardcoded-buildpath# ls /usr/local/oe-sdk-hardcoded-buildpath/sysroots/aarch64-oe-linux/boot/
+Image  Image-5.15.144  Module.symvers-5.15.144  System.map-5.15.144  config-5.15.144
+```
