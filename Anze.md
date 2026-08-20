@@ -1,4 +1,6 @@
-### https://hub.docker.com/u/luxonis
+### Luxonis Docker
+
+https://hub.docker.com/u/luxonis
 
 `luxonis/luxonis-os-rvc4:1.39.1-public`
 
