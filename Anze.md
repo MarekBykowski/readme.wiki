@@ -19,24 +19,23 @@ docker exec -it rvc4-dev bash
 ```
 
 The typical workflow for the user:
-1. Bind mount the Host filesystem
+1. Bind-mount the project into the container and prepare the env
 ```
 docker run --rm -it --privileged --entrypoint bash \
-  -v /home/mbykowsx/myproject:/workspace \
+  -v ~/myproject:/workspace \
   luxonis/luxonis-os-rvc4:1.39.1-public \
   -c "source /prepare-env.sh && exec bash"
 ```
-2. Then
+2. Inside the container, build from workspace
 ```
-# inside the container, at the bash prompt from `docker run -v /host/project:/workspace ...`
 cd /workspace
 cmake -B build -S .
 make -C build
 ```
 
-The artifacts show up in `/home/mbykowsx/myproject` on then
+3. Artifacts land back in ~/myproject via the bind mount
 ```
-scp ./my-built-binary root@<rvc4-device-ip>:/usr/bin/
+scp ~/myproject/my-built-binary root@<rvc4-device-ip>:/usr/bin/
 ssh root@<rvc4-device-ip> "chmod +x /usr/bin/my-built-binary && /usr/bin/my-built-binary"
 ```
 
