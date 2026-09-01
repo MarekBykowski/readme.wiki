@@ -1,6 +1,7 @@
 [[C standard versions]]  
 [[GCC (GNU Compiler Collection)]]  
 [[Operator Precedence]]  
+[[Rodzina printf/scanf]]  
 [[const and pointers]]  
 [[Bit Operations — set / clear / toggle]]  
 [[Struct Padding & Alignment]]  
