@@ -1,9 +1,12 @@
 # Rodzina `printf` / `scanf` — formatowane I/O w C
 
-Sformatowane wejście/wyjście z libc dzieli się na dwa lustrzane światy:
-**`...printf`** serializuje (wartości → tekst), **`...scanf`** deserializuje
-(tekst → wartości). Ten sam string ł-formatujący opisuje ten sam kształt
-danych — raz do zapisu, raz do odczytu.
+- `sprintf` pisze do buf tekst sformatowany ze zmiennych
+- `sscanf` bierze sformatowane dane z buf i zapisuje je do zmiennych.
+
+- `sprintf` czyta zmienne -> podajesz wartość
+- `sscanf` zapisuje do zmiennych -> podajesz adres (&a)
+
+Ten sam string formatujący opisuje ten sam kształt danych — raz do zapisu, raz do odczytu.
 
 ```c
 char buf[64];
