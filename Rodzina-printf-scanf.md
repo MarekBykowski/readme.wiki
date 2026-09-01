@@ -2,7 +2,6 @@
 
 - `sprintf` pisze do buf tekst sformatowany ze zmiennych
 - `sscanf` bierze sformatowane dane z buf i zapisuje je do zmiennych.
-
 - `sprintf` czyta zmienne -> podajesz wartość
 - `sscanf` zapisuje do zmiennych -> podajesz adres (&a)
 
