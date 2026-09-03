@@ -55,3 +55,15 @@ Device Tree: dr_mode = "host"
 
 
 Czyli finalnie: dr_mode → dwc3_host_init → urządzenie "xhci-hcd" → xhci_plat_probe → dwa usb_hcd (USB2 + USB3) → usbcore → realne urządzenie na porcie
+
+
+```
+xhci_plat_probe()
+    └─ usb_add_hcd(hcd, irq, ...)
+           └─ (standardowy callback hc_driver->reset)
+                  └─ xhci_init()   [xhci.c:574]
+                         └─ xhci_mem_init()   [xhci.c:589 → xhci-mem.c:2359]
+                                ├─ alokuje DCBAA
+                                ├─ xhci_ring_alloc(..., TYPE_COMMAND, ...)  → cmd_ring
+                                └─ xhci_ring_alloc(..., TYPE_EVENT, ...)   → event_ring
+```
