@@ -24,6 +24,7 @@ w protokole, sterowniku czy aplikacji. Debuguje się od dołu stosu w górę.
 9. [Debug: metryki, wartości, instrumentacja](#9-debug-metryki-wartości-instrumentacja)
 10. [Drzewo decyzyjne naprawy](#10-drzewo-decyzyjne-naprawy)
 11. [Ściągawki](#11-ściągawki)
+12. [Case study: OAK4 10G / DWC3 compliance mode](#12-case-study-oak4-10g--dwc3-compliance-mode)
 
 ---
 
@@ -167,17 +168,25 @@ stateDiagram-v2
     [*] --> RxDetect
     RxDetect --> Polling : wykrycie odbiornika
     Polling --> U0 : lock + equalization
+    Polling --> Compliance : trening pada (SSP)
     U0 --> Recovery : błąd na łączu
     Recovery --> U0 : re-training OK
     U0 --> U1U2U3 : bezczynność (LPM)
     U1U2U3 --> Recovery : wyjście z U-state
     Recovery --> SSInactive : trening pada
     SSInactive --> [*] : fallback do USB2
+    Compliance --> [*] : link martwy (test state)
 
     note right of Recovery
         Cykliczne U0 ↔ Recovery
         pod obciążeniem = marginalny link.
         PUNKT OBSERWACJI.
+    end note
+    note left of Compliance
+        Stan dla sprzętu testowego.
+        W polu = link martwy.
+        Tu ląduje bug OAK4 10G
+        (patrz sekcja 12).
     end note
 ```
 
@@ -186,6 +195,9 @@ stateDiagram-v2
 - **Recovery** — re-training po błędach lub przy wyjściu z U-state. Sporadycznie
   = norma; **cyklicznie pod obciążeniem = marginalny link**.
 - **SS.Inactive** — trening padł twardo, link zjeżdża do USB2. Wymaga warm reset.
+- **Compliance** — stan ze specyfikacji dla sprzętu testowego, wchodzony z Polling
+  gdy trening SSP się nie uda. W polu = link martwy (zero transferu). To tu ląduje
+  bug OAK4 10G — patrz [sekcja 12](#12-case-study-oak4-10g--dwc3-compliance-mode).
 
 **Podgląd:** stan LTSSM = **PLS (Port Link State)** w `PORTSC`, czyli
 `/sys/kernel/debug/usb/xhci/*/ports/*` + tracepointy `xhci-hcd`.
@@ -418,12 +430,21 @@ Obie ścieżki kończą w Recovery, ale mają różne przyczyny i różny fix.
 
 ```mermaid
 graph TD
-    S["Link cyklicznie w Recovery<br/>dropy / re-enumeracje pod obciążeniem"] --> Q{"Poprzedza je<br/>wejście w U1/U2?"}
+    S["Pad 10G / link niestabilny"] --> Q0{"Ląduje w Compliance<br/>przy plug-inie?"}
+    Q0 -->|TAK| ORIENT["Link training race<br/>orientacja USB-C / PD timing"]
+    Q0 -->|NIE| Q{"Poprzedza je<br/>wejście w U1/U2?"}
     Q -->|TAK| LPM["LPM (U-states)<br/>power state gubi link"]
     Q -->|"NIE / SS.Inactive"| SI["Signal integrity<br/>trening linku pada"]
+    ORIENT --> FIX0["compliance-recovery quirk<br/>DWC3: timeout-ms / xHCI: COMP_MODE_QUIRK"]
     LPM --> FIX1["Wyłącz LPM<br/>U1/U2, autosuspend, quirk NO_LPM"]
     SI --> FIX2["Napraw fizykę<br/>kabel, retimer, EQ, Gen1"]
 ```
+
+> **Czwarty liść (Compliance):** odrębny od LPM i SI. Link ląduje w stanie Compliance
+> (martwy) zwykle **przy pierwszym plug-inie**, nie pod obciążeniem po godzinie pracy.
+> Przyczyna to wyścig treningu — link trenuje, zanim ustali się orientacja USB-C /
+> PD. Fix to timing quirk (recovery), nie kabel. Pełny rozbiór w
+> [sekcji 12](#12-case-study-oak4-10g--dwc3-compliance-mode).
 
 ### Gałąź LPM (Recovery po U1/U2)
 
@@ -494,12 +515,114 @@ usbcore.autosuspend=-1       # globalnie wyłącz autosuspend
 
 ---
 
+## 12. Case study: OAK4 10G / DWC3 compliance mode
+
+Zadanie: *"zbadaj, czemu USB 10Gbps czasem sprawia problemy"* na platformie Luxonis
+RVC4 / OAK4 (fork `linux-msm-5.15`). Konkretna instancja całej teorii powyżej —
+z jedną istotną korektą modelu.
+
+### Korekta platformy: to nie xHCI, to DWC3 — i głównie strona *device*
+
+Cały stos z sekcji 6 zakładał **xHCI po stronie hosta**. RVC4 to co innego:
+
+- **kontroler = DWC3** (Synopsys DesignWare, dual-role), nie samodzielne xHCI;
+- właściwy glue = downstreamowy **`dwc3-msm-core.c`** (7500+ linii, Qualcomm),
+  nie mainline `dwc3-qcom.c` (ten jest tu martwym kodem — wzorzec "decoy");
+- OAK4 występuje w dużej mierze jako **urządzenie (gadget)** — wystawia się hostowi
+  jako UVC (`f_uvc.c`) i sieć-over-USB (`u_ether.c`).
+
+Framework się przenosi mimo to: **DWC3 w trybie host = interfejs xHCI** (więc sekcje
+3–4 wciąż obowiązują, gdy DWC3 hostuje np. hub qps615), a LTSSM/Compliance/rejestry
+stanu łącza są **symetryczne** — obie strony linku prowadzą własną maszynę stanów.
+
+```mermaid
+graph TD
+    HOST["Host: xhci-hcd<br/>stos z sekcji 3-6 (hub qps615)"] --> DWC3
+    DEV["Device: gadget UVC<br/>f_uvc, configfs — OAK jako kamera"] --> DWC3
+    DWC3["DWC3 core + dwc3-msm-core.c<br/>glue Qualcomma, własny SM compliance"] --> LTSSM
+    LTSSM["Warstwa łącza SS — LTSSM<br/>Compliance = pad treningu SSP"] --> PHY
+    PHY["PHY / USB-C<br/>orientacja, PD tps25750, brak SS mux"]
+```
+
+### Bug
+
+Commit Luxonisa `78a89311afa8` ("Fix the controller entering compliance mode")
+dokumentuje: kontroler DWC3 wchodzi w **compliance mode przy pierwszym plug-inie**,
+odtwarzalne na **hostach z SSP (= SuperSpeedPlus = 10G) i bez PD**.
+`DWC3_LINK_STATE_CMPLY` to stan LTSSM ze specyfikacji USB3 przeznaczony dla sprzętu
+testowego — w polu oznacza martwy link. To mapuje się **jeden do jednego** na objaw
+"10G czasem nie działa" i na [czwarty liść](#10-drzewo-decyzyjne-naprawy) drzewa.
+
+### Root cause (oznaczony w źródle jako **niepotwierdzony**)
+
+Teoria z commita: gdy obie pary SS są podłączone do kontrolera, a płyta nie ma
+SS-muxa, i detekcja orientacji USB-C (PD `tps25750`) nie zdąży się ustalić przed
+pierwszym treningiem — DWC3 trenuje na złej/pływającej parze SS → Compliance.
+
+### Obejście istnieje, ale jest uśpione na OAK4
+
+Łata to **delayed check-and-restart**: po resecie odczekaj
+`compliance_recovery_timeout_ms`, przeczytaj `DSTS`, jeśli link state = `CMPLY`,
+wymuś pełny restart USB. Włączane przez devicetree:
+
+```dts
+&usb0 {
+    qcom,compliance-recovery-timeout-ms = <300>;
+};
+```
+
+**Ale:** DTS OAK4 (`kalamap-oak4s_r0-overlay.dts` → dziedziczy z
+`kalamap-rb5-gen2.dtsi`) ustawia redriver SS i tuning eUSB2 PHY, lecz **nie ustawia
+tego knoba**. Znaleziony włączony tylko na referencyjnej płycie Qualcomma
+(`kalama-jf6961.dtsi`, 450 ms) — nie na produkcie Luxonisa. Fix na tę dokładną klasę
+buga istnieje w sterowniku i jest martwy na Twojej płycie.
+
+### Mapowanie rejestrów: host ↔ device
+
+Ta sama warstwa LTSSM, inny rejestr zależnie od strony:
+
+| Strona | Rejestr | Pole | Wartość "martwy link" |
+|---|---|---|---|
+| Host (xHCI) | `PORTSC` | PLS | Compliance / Inactive |
+| Device (DWC3) | `DWC3_DSTS` | `USBLNKST` | `DWC3_LINK_STATE_CMPLY` |
+
+`grep` po `DWC3_LINK_STATE_CMPLY` i `USBLNKST` w `core.h` daje enum i offset.
+
+### Ścieżka potwierdzenia (potwierdź przed naprawą)
+
+1. **Potwierdź CMPLY** — dmesg z awarii + odczyt `DWC3_DSTS.USBLNKST` w momencie padu
+   (debug print). `CMPLY` = teoria potwierdzona. Inny stan (Recovery/SS.Inactive) →
+   wróć do gałęzi LPM/SI z sekcji 10.
+2. **A/B Gen1/Gen2** — czy na wymuszonym 5G Compliance znika. Odróżnia "trening SSP
+   pada" od głębszego problemu.
+3. **Dopiero potem** włącz uśpiony quirk na DTS OAK4 (300 ms) i sprawdź, czy
+   intermittentne padnięcia znikają.
+
+> **Plaster vs fix:** quirk to *recovery* — wykrywa Compliance i restartuje link,
+> więc zamaskuje objaw nawet przy innej przyczynie. Właściwy fix wymaga potwierdzenia
+> CMPLY (krok 1) i korelacji z momentem ustalania orientacji PD. Jeśli root cause to
+> naprawdę timing `tps25750`, docelowo lepszy jest fix po stronie sekwencji
+> orientacja→trening niż stały timeout.
+
+### Powiązane commity Luxonisa (drivers/usb/, @luxonis.com)
+
+| Commit | Obszar | Opis |
+|---|---|---|
+| `78a89311afa8` | dwc3-msm | fix wchodzenia w compliance mode |
+| `7e1ecf5762f0` | dwc3-msm | init `compliance_recovery_timeout_ms=0` bez DTS |
+| `0a5dc85279a8` | dwc3 core | hardening teardown gadgetu na races suspend/resume |
+| `3fe3466c5c6d` | typec/tipd | maskowanie IRQ w `tps25750` (PD controller) |
+| `ffc08081698f` | gadget uvc | port zmian UVC z kernela RPi |
+
+---
+
 *Kolejność debugowania: potwierdź fallback (`speed`) → skoreluj PLS z błędami pod
 obciążeniem → A/B Gen1/Gen2 i LPM on/off → wskazuje gałąź i mierzy skuteczność fixu,
 zanim zejdziesz do retimera/scope.*
 
-
-
+*Case OAK4: potwierdź `USBLNKST=CMPLY` przy plug-inie → A/B Gen1/Gen2 → włącz uśpiony
+`qcom,compliance-recovery-timeout-ms` na DTS OAK4. Root cause (orientacja/PD timing)
+pozostaje do potwierdzenia — quirk to recovery, nie właściwy fix.*
 
 
 Based on axxia
