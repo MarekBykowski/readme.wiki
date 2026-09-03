@@ -52,3 +52,6 @@ Device Tree: dr_mode = "host"
 │ (pendrive, kamera, hub, itd. — enumerowane standardowo)  │
 └─────────────────────────────────────────────────────────┘
 ```
+
+
+Czyli finalnie: dr_mode → dwc3_host_init → urządzenie "xhci-hcd" → xhci_plat_probe → dwa usb_hcd (USB2 + USB3) → usbcore → realne urządzenie na porcie
