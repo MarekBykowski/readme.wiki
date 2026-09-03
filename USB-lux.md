@@ -1,0 +1,54 @@
+
+Based on axxia
+
+```
+Device Tree: dr_mode = "host"
+        │
+        ▼
+┌─────────────────────────────────────────────────────────┐
+│ DWC3 core.c  (DWC3 = DesignWare USB3 — blok IP Synopsys) │
+│                                                           │
+│  dwc3_probe()                                            │
+│      │                                                    │
+│      ├─ dwc3_get_dr_mode()   ← czyta/weryfikuje dr_mode  │
+│      │  (dr_mode = "dual role mode": host/peripheral/otg)│
+│      │                                                    │
+│      ├─ dwc3_core_init()     ← init rejestrów, PHY       │
+│      │                                                    │
+│      └─ dwc3_core_init_mode()                            │
+│               │                                          │
+│               │  (bo dr_mode == HOST)                    │
+│               ▼                                          │
+│         dwc3_host_init()   [host.c]                      │
+└─────────────────────────────────────────────────────────┘
+        │
+        │  platform_device_alloc("xhci-hcd", ...)
+        ▼
+┌─────────────────────────────────────────────────────────┐
+│ nowe urządzenie platformowe: "xhci-hcd"                  │
+│ (rodzic = urządzenie DWC3, dostaje zasoby MMIO + IRQ)    │
+└─────────────────────────────────────────────────────────┘
+        │
+        │  binduje się do sterownika
+        ▼
+┌─────────────────────────────────────────────────────────┐
+│ xhci-plat.c  (glue driver dla xHCI na platform_device)   │
+│      │                                                    │
+│      ▼                                                    │
+│ xhci.c  (rdzeń logiki zgodnej ze specyfikacją xHCI)      │
+│                                                           │
+│ xHCI = eXtensible Host Controller Interface              │
+│ (standard Intela: jak software steruje kontrolerem       │
+│  hosta USB — enumeracja portów, transfery, zarządzanie   │
+│  deskryptorami TRB itd.)                                 │
+└─────────────────────────────────────────────────────────┘
+        │
+        ▼
+┌─────────────────────────────────────────────────────────┐
+│ usbcore  (ogólna warstwa USB w jądrze Linuksa)           │
+│      │                                                    │
+│      ▼                                                    │
+│ realne urządzenia USB podłączone do portu                │
+│ (pendrive, kamera, hub, itd. — enumerowane standardowo)  │
+└─────────────────────────────────────────────────────────┘
+```
