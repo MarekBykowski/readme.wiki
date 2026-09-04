@@ -577,6 +577,23 @@ Terminy potrzebne, żeby zrozumieć root cause poniżej.
   niesie sygnał; drugi często wisi (daleki koniec kabla niepodłączony). Trening linku na
   pływającej parze nie ma jak się udać — nie ma nadajnika po drugiej stronie.
 
+**Pinout — gdzie te pary siedzą fizycznie:**
+
+| Pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **A** | GND | `TX1+` | `TX1−` | VBUS | `CC1` | D+ | D− | SBU1 | VBUS | `RX2−` | `RX2+` | GND |
+| **B** | GND | `TX2+` | `TX2−` | VBUS | `CC2` | D+ | D− | SBU2 | VBUS | `RX1−` | `RX1+` | GND |
+
+- **Lane 1** = para TX1 (A2/A3) + para RX1 (B10/B11)
+- **Lane 2** = para TX2 (B2/B3) + para RX2 (A10/A11)
+- **CC1/CC2** = linie orientacji (stąd PD ją odczytuje)
+
+Lane 1 leży po jednej przekątnej (TX góra-lewo, RX dół-prawo), lane 2 lustrzanie.
+Flip wtyku o 180° zamienia rzędy A↔B → lane 1 i lane 2 zamieniają się rolami.
+Dlatego są **dwa komplety par**: żeby oba włożenia wtyku dały działający link. DWC3
+ma **jeden PHY SS** (1 para TX + 1 RX), więc w danej orientacji jeden komplet jest
+aktywny, drugi **pływa** — i to na tym pływającym trening pada w Compliance.
+
 ```mermaid
 graph LR
     P1["Para SS #1<br/>TX1/RX1 — aktywna"] --> MUX
@@ -661,8 +678,6 @@ zanim zejdziesz do retimera/scope.*
 *Case OAK4: potwierdź `USBLNKST=CMPLY` przy plug-inie → A/B Gen1/Gen2 → włącz uśpiony
 `qcom,compliance-recovery-timeout-ms` na DTS OAK4. Root cause (orientacja/PD timing)
 pozostaje do potwierdzenia — quirk to recovery, nie właściwy fix.*
-
-
 
 
 Based on axxia
