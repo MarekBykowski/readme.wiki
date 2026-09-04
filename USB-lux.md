@@ -748,3 +748,6 @@ xhci_plat_probe()
                                 ├─ xhci_ring_alloc(..., TYPE_COMMAND, ...)  → cmd_ring
                                 └─ xhci_ring_alloc(..., TYPE_EVENT, ...)   → event_ring
 ```
+
+
+Linux kernel for DWC3 https://docs.kernel.org/driver-api/usb/dwc3.html
