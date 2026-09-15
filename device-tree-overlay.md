@@ -148,3 +148,39 @@ Decompile the final result:
 	};
 
 	__symbols__ {
+		my_widget = "/soc/widget@1000";
+	};
+};
+```
+
+What `fdtoverlay` did:
+
+1. Read the overlay's `__fixups__` table: "I need `my_widget`."
+2. Looked it up in the base's `__symbols__` table: "that's `/soc/widget@1000`."
+3. Read *that node's* real `phandle` value from the base (`0x01`).
+4. Patched the overlay's `0xffffffff` placeholder with the real `0x01`.
+5. Walked to that resolved target node and merged the overlay's properties
+   onto it — `color` becomes `"blue"` (overridden), `status="okay"` stays
+   untouched (the overlay never mentioned it).
+
+The result is an ordinary, complete devicetree again — no leftover
+fragments, no `__fixups__`, no placeholder. Fully resolved.
+
+## One real-world wrinkle: `fdtoverlay` vs `fdtoverlaymerge`
+
+This example used `fdtoverlay`, which collapses everything into one final,
+flat tree — correct when the "base" you're applying onto really is the last
+step before boot.
+
+In build pipelines where the "base" is itself *still another overlay*
+(e.g. a per-board `.dtbo` that will later be applied onto a more fundamental
+tree at actual device boot time), the tool used instead is
+`fdtoverlaymerge`. It runs the exact same symbol/fixup resolution described
+above, but deliberately produces *another* mergeable overlay as output
+(still fragments, still a placeholder-shaped structure) rather than
+flattening everything down — because there's one more merge step still to
+come, later, at boot.
+
+Same resolution mechanism either way. Only the shape of the output differs,
+based on whether what you're merging onto is the final tree or one more
+overlay away from final.
