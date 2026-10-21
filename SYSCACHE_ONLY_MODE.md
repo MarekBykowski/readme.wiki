@@ -31,18 +31,28 @@ flowchart TD
   BL33 --> OS[Hypervisor EL2 → OS EL1 → App EL0]
 ```
 
-**SYSCACHE_ONLY_MODE**
+**SYSCACHE_ONLY_MODE** — resident BL31 handoff bypassed; U-Boot runs at **EL3** from L3 and
+only switches to EL2 at kernel launch.
 ```mermaid
 flowchart TD
   R[Reset: CPU0 enters Boot ROM] --> BL1[BL1 · Boot ROM · EL3/S]
-  BL1 --> BL2["BL2 · u-boot-spl · EL3/S · NO DDR<br/>setup_security · L3→FULL · set_cluster_coherency<br/>init_l3 GPDMA 24MB · page tables Outer Shareable<br/>enable D-cache · load BL31+BL33 SPI→L3"]
-  BL2 --> BL31[BL31 · Secure Monitor · EL3/S · runs from L3]
-  BL31 --> BL33["BL33 · U-Boot · EL2/NS · runs from L3<br/>opt: init DDR now · EL3→EL2 · diag/provisioning"]
+  BL1 --> SPL["BL2 · u-boot-spl · EL3 · NO DDR<br/>start.S: stay EL3 → board_init_f (spl.c)<br/>setup_security · L3→FULL · set_cluster_coherency<br/>init_l3 GPDMA 24M · page tables Outer Shareable<br/>enable D-cache · load U-Boot SPI→L3"]
+  SPL -->|jump 0x0, still EL3| UB["BL33 · U-Boot · EL3 · runs from L3<br/>start.S again: stay EL3 → board_init_r<br/>DDR init · console · env"]
+  UB -->|bootm / booti| SW["do_nonsec_virt_switch · bootm.c:196<br/>armv8_switch_to_el2 → eret EL3→EL2/NS<br/>smp_kick_all_cpus: spin-table releases secondaries"]
+  SW --> K[Linux kernel · EL2/NS]
 ```
 
-Diffs: (1) BL2 turns 24 MB L3 into RAM instead of initing DDR; (2) BL31+BL33 execute from L3,
-not DRAM; (3) DDR init deferred to U-Boot (`4f4c95dd23`) or skipped. Caveat: monitor from cache
-→ PSCI disabled, kernel `enable-method = spin-table` (`92c327575a`).
+Diffs vs standard:
+1. **BL2 turns the 24 MB L3 into RAM** instead of initing DDR; U-Boot is loaded into L3.
+2. **Resident BL31→EL2 handoff is bypassed** — SPL jumps straight to U-Boot, which runs at
+   **EL3** from L3 (it needs EL3 for L3/CCN/security and DDR init). `start.S` enters at EL3 and
+   stays (the `armv8_switch_to_el2` in `start.S` is under `MULTIENTRY`, slaves only).
+3. **The only live `eret` EL3→EL2 is at kernel launch** — `do_nonsec_virt_switch`
+   (`arch/arm/lib/bootm.c:196`) → `armv8_switch_to_el2_m` (`asm/macro.h`) → `eret`. (The board's
+   `armv8_switch_to_el2()` in `axxia.c:75` is dead `#if 0`.)
+
+Caveat: with no resident secure monitor from cache, **PSCI is disabled**; secondaries come up
+via `smp_kick_all_cpus` and the kernel uses `enable-method = "spin-table"` (`92c327575a`).
 
 ## The sequence (`board_init_f`, `spl.c:1558–1612`)
 0. **L3 → FULL** — `outer_cache.S` sets HN-F mode FULL (`__asm_enable_l3_cache`). Modes:
