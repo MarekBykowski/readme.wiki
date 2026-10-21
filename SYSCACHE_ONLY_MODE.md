@@ -16,6 +16,34 @@ Branch `nokia_3x_images`: **SPL / ATF(BL31) / U-Boot** as separate images (befor
 combined). `Boot ROM → SPL → ATF → U-Boot → Linux`.
 Offsets (`axc6700.h`): U-Boot @1M, redundant @3M.
 
+## Boot flow: standard vs SYSCACHE
+
+Same TBBR BL skeleton (BL1→BL2→BL31→BL33). The difference: **BL2/SPL skips DDR and turns the
+L3 into RAM**, so BL31+BL33 run from cache.
+
+**Standard**
+```mermaid
+flowchart TD
+  R[Reset: CPU0 enters Boot ROM] --> BL1[BL1 · Boot ROM · EL3/S]
+  BL1 --> BL2["BL2 · u-boot-spl · EL3/S<br/>init DDR<br/>load BL31+BL33 → DRAM"]
+  BL2 --> BL31[BL31 · Secure Monitor · EL3/S · in DRAM]
+  BL31 --> BL33[BL33 · U-Boot · EL2/NS · in DRAM]
+  BL33 --> OS[Hypervisor EL2 → OS EL1 → App EL0]
+```
+
+**SYSCACHE_ONLY_MODE**
+```mermaid
+flowchart TD
+  R[Reset: CPU0 enters Boot ROM] --> BL1[BL1 · Boot ROM · EL3/S]
+  BL1 --> BL2["BL2 · u-boot-spl · EL3/S · NO DDR<br/>setup_security · L3→FULL · set_cluster_coherency<br/>init_l3 GPDMA 24MB · page tables Outer Shareable<br/>enable D-cache · load BL31+BL33 SPI→L3"]
+  BL2 --> BL31[BL31 · Secure Monitor · EL3/S · runs from L3]
+  BL31 --> BL33["BL33 · U-Boot · EL2/NS · runs from L3<br/>opt: init DDR now · EL3→EL2 · diag/provisioning"]
+```
+
+Diffs: (1) BL2 turns 24 MB L3 into RAM instead of initing DDR; (2) BL31+BL33 execute from L3,
+not DRAM; (3) DDR init deferred to U-Boot (`4f4c95dd23`) or skipped. Caveat: monitor from cache
+→ PSCI disabled, kernel `enable-method = spin-table` (`92c327575a`).
+
 ## The sequence (`board_init_f`, `spl.c:1558–1612`)
 0. **L3 → FULL** — `outer_cache.S` sets HN-F mode FULL (`__asm_enable_l3_cache`). Modes:
    OFF / SFONLY / HALF / FULL; 7 HN-F nodes (id 0x20–0x26) on CCN.
