@@ -398,6 +398,24 @@ ADD x2, x2, #3    // cannot execute until the DSB completes
 - **access:** `LD` (order earlier **loads** before later loads+stores), `ST` (order **stores** only), or full (both) — e.g. `ISHLD`, `ISHST`, `ISH`.
 - **domain:** `SY` (full system) ⊃ `OSH` (outer-shareable) ⊃ `ISH` (inner-shareable) ⊃ `NSH` (non-shareable). Narrower = cheaper; pick the smallest that still covers the other observers you care about.
 
+**Quick mental model:**
+
+- `DMB` — *"A before B in the order other observers see"* — ordering of visibility only.
+- `DSB` — *"A finished before B even starts"* — completion, and it stalls the core until then.
+- `ISB` — *"reload the pipeline under the new MMU / system-register state"* — a refetch.
+
+**Worked example — publishing freshly written code.** A JIT, or a bootloader copying the next stage, writes instructions through the **data** side, but the core fetches through the **instruction** side — the two are *not* automatically coherent. The fix needs **completion** (`DSB`, not just the ordering a `DMB` would give) and then a **refetch** (`ISB`):
+
+```asm
+DC CVAU, Xn   // push the written code out of D-cache to the PoU
+DSB ISH       // WAIT until the clean has completed (DMB would only order, not wait)
+IC IVAU, Xn   // invalidate the stale instructions in the I-cache
+DSB ISH       // WAIT until the invalidate has completed
+ISB           // flush the pipeline → fetch the fresh code
+```
+
+This is exactly the shape of the SYSCACHE cache-coherency fix (see §8) — and why `DMB` alone would have been wrong there: you needed the maintenance to *complete*, not merely be ordered.
+
 ### Ordered accesses and atomics
 
 - **Acquire / Release** (one-way barriers): `LDAR` (load-acquire — nothing after it floats before) and `STLR` (store-release — nothing before it floats after). The natural building blocks for locks.
