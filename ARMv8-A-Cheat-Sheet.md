@@ -253,12 +253,54 @@ Which EL an exception lands in is configurable: `HCR_EL2.{AMO,IMO,FMO}` can rout
 
 ## 8. Caches
 
-Caches hide slow memory. ARMv8-A systems are typically multi-level:
+Caches hide slow memory — on this class of SoC the L3/system cache is only ~**24 MB** against ~**32 GB** of DDR, yet a cache hit is roughly a dozen times quicker than a DDR access. The closer to the core, the faster and smaller: **L1 < L2 < L3**.
 
-- **L1** is split (Harvard): a separate **I-cache** (instructions) and **D-cache** (data) per core. **L2** (per core or cluster) and **L3/system cache** are unified.
-- A cache **line** is usually **64 bytes**; caches are **set-associative**.
+**Organisation (Cortex-A53 class):**
+
+- **L1** is split (Harvard): a separate **I-cache** (instructions) and **D-cache** (data) per core.
+- **L2** is **unified** — holds both code and data — per cluster.
+- **Inner vs outer:** *inner* caches live inside the CPU cluster (**L1, L2**); *outer* caches are **L3/L4** (L4 is rare in practice). The **LLC** (Last-Level Cache) is usually **L3** — e.g. part of ARM's **CCN** (Cache-Coherent Network), ~24 MB, **12-way** set-associative (this is the SYSCACHE L3).
+- **Inclusive** caches (like the A53 data side): the effective cache size is the size of the **LLC** — inner-cache lines are also held in the LLC, so you don't count them twice.
+- A cache **line** is usually **64 bytes** — the smallest loadable unit, a contiguous block copied from memory on a miss.
 - The data cache is normally **PIPT** (Physically-Indexed, Physically-Tagged) so there's no aliasing; the I-cache may be VIPT.
 - Whether a region is cacheable, and how widely it's shared, comes from the **page tables** (`AttrIndx` → `MAIR` for the type, `SH` for shareability), not from the cache itself. Caches are globally turned on with `SCTLR_ELx.{M,C,I}`.
+
+### Direct-mapped vs set-associative
+
+In a **direct-mapped** cache each memory address maps to exactly **one** cache line. Simple, but addresses one cache-size apart collide: looping over `0x0, 0x100, 0x200, …` keeps evicting and re-filling the *same* line — **cache thrashing**, and every access pays the miss cost.
+
+A **set-associative** cache divides storage into equal **ways**. An address now maps to a **set** — one candidate line *in each way* — instead of a single line. So `0x0` and `0x100` land in the same set but can occupy **different ways**, and both stay cached: no thrashing. The cost: the address tells you the **set** but not **which way** the line sits in, so on every lookup you must check the tag in **all ways** of that set.
+
+### Terminology (ARM's definitions)
+
+- **Line** — the smallest loadable unit: a block of contiguous words from main memory (64 B here).
+- **Way** — a subdivision of the cache; each way is equal in size and indexed the same way.
+- **Set** — the lines at one index value, one taken from each way, grouped together.
+- **Index** — the part of the address that selects which line(s)/set the address may live in.
+- **Tag** — the part of the address stored with the line, identifying which main-memory address it holds.
+
+### Worked example — splitting an address into TAG / INDEX / OFFSET
+
+64-bit addressing, **256 B** D-cache, **64 B** line, **2-way** set-associative (deliberately tiny — you'd never ship a 256-byte cache). Each field is as wide as `log₂(how many things it selects)`: every bit doubles the count (a bit is 0 or 1 → ×2), so **bits to number N things = `log₂N`**, and it counts **bytes / lines / sets** — never the 8 bits inside a byte, because we address bytes.
+
+1. **OFFSET** — *which byte within the line?* 64 bytes → `log₂64 = 6` bits → **`[5:0]`**.
+2. **INDEX** — *which set?* Each way is 256 / 2 = 128 B = 2 lines → **2 sets** → `log₂2 = 1` bit → **`[6]`**.
+3. **TAG** — the remainder: `64 − 6 − 1 = 57` bits → **`[63:7]`**.
+
+```
+ Tag = [63:7]  (57 bits)  │  Index = [6]  (1 bit)  │  Offset = [5:0]  (6 bits)
+```
+
+`[hi:lo]` is inclusive, so it holds `hi − lo + 1` bits: `[5:0]` = 6, `[63:7]` = 57. On a 64-bit address the top bit is **63**, not 64.
+
+### The lookup
+
+To find an address the hardware:
+
+1. extracts the **index** (`[6]`) and reads the stored **tag** from that line **in every way** (both ways here) — this is "looking up a set";
+2. compares each way's tag against the address's tag → a **hit** if one matches;
+3. on a hit, uses the **offset** (`[5:0]`) to pick the right byte/word from the line;
+4. on a **miss** where the line is valid but holds a *different* address → **evict** that line, then **linefill** from the requested address.
 
 ### Two important "points"
 
