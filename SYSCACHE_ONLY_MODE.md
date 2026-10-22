@@ -1,9 +1,8 @@
 # SYSCACHE_ONLY_MODE — cheat sheet
 
 **What:** boot U-Boot entirely from the **24 MB L3 System Cache** used as RAM, **no DDR init**.
-Axxia Lionfish (Cortex-A53, Nokia 3x), `bsp_u-boot_gen2`, branch
-`nokia_3x_images_SYSCACHE_outer_fixed`.
-**Why:** run U-Boot for diagnostics / secure provisioning **before** DDR PHY training.
+Axxia Lionfish (Cortex-A53, Nokia 3x), `bsp_u-boot_gen2`, branch `nokia_3x_images_SYSCACHE_outer_fixed`.  
+**Why:** Customer had a requirement it is U-Boot toinit memory not SPL **before** DDR PHY training.
 
 ## Why L3
 - L1 (per core, ~32K) / L2 (per cluster, ~1–2M) → too small, private.
