@@ -43,6 +43,40 @@ Diffs vs standard:
 Caveat: PSCI is disabled; secondaries come up via spin-table (`enable-method = "spin-table"`,
 `92c327575a`).
 
+## ATF (BL31) side — how the monitor returns to where U-Boot called it
+The `eret` back to U-Boot uses **no hardcoded address** — it reuses the normal AArch64 call
+return, i.e. `x30` from U-Boot's call into the monitor (the instruction right after the call —
+effectively **PC+4**).
+
+1. **U-Boot calls the monitor as an ordinary function** — `common/board_f.c:889`:
+   ```c
+   entry = (void (*)(void *, void *))(LSM + 0x1000);  /* monitor loaded here */
+   entry(NULL, axxia_configuration);   /* compiled to `bl` → x30 = next insn (board_f.c:890) */
+   ```
+2. **Monitor entry stashes the caller's LR** — `bl31/aarch64/bl31_entrypoint.S:47–49`:
+   ```asm
+   ldr x22, =__return_addr_for_el3
+   str x30, [x22]        /* __return_addr_for_el3 = x30 from U-Boot's `bl` */
+   ```
+   (also saves SP → `__sp_addr_for_el3` and `VBAR_EL3` → `__vbar3_to_migrate`.)
+3. **Monitor sets that as the eret target** — `plat/intel/axxia/bl31_plat_setup.c:201`:
+   ```c
+   bl33_ep_info.pc   = *(uintptr_t*) get_return_addr_for_el3();  /* ELR_EL3 = saved x30 */
+   bl33_ep_info.spsr = SPSR_64(MODE_EL2, MODE_SP_ELX, 0);        /* eret → EL2/NS */
+   ```
+   TF-A then `eret`s to `bl33_ep_info.pc` → U-Boot resumes at the instruction right after
+   `entry(...)` (`board_f.c:890`), now at EL2/NS. From U-Boot's view `entry()` simply
+   "returned", only the Exception Level changed EL3→EL2.
+
+`entered_at` is **informational only**: `board_f.c:881` snapshots a label *before* the call
+(`asm volatile ("adr %0, .\n" : "=r"(cfg->entered_at))`) and the monitor only **prints** it
+("Uboot branched from 0x%lx"). It is **not** the return path — the real return is `x30` above.
+
+Both sides must agree: `axxia_configuration_t` is declared identically in U-Boot
+(`board_f.c:814`) and ATF (`axxia_def.h`), and BL31 is linked at `TZRAM_BASE = LSM + 0x1000`
+(`platform_def.h`) to match where U-Boot copies it. ATF commits: `68fdb6b142` (3 images,
+U-Boot-entered comment + `entered_at`), `d23c387a96` (always-on xlat-table print).
+
 ## The sequence (`board_init_f`, `spl.c:1558–1612`)
 0. **L3 → FULL** — `outer_cache.S` sets HN-F mode FULL (`__asm_enable_l3_cache`). Modes:
    OFF / SFONLY / HALF / FULL; 7 HN-F nodes (id 0x20–0x26) on CCN.
