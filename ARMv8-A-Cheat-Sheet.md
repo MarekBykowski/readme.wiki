@@ -134,7 +134,9 @@ You read/write these with the `MRS` (read) and `MSR` (write) instructions.
 
 ## 4. Floating-Point & NEON (Advanced SIMD)
 
-AArch64 has one 128-bit vector register file shared by scalar floating-point and SIMD:
+AArch64 has one 128-bit vector register file shared by scalar floating-point and SIMD. **SIMD = Single Instruction, Multiple Data** — one instruction operates on several "lanes" at once. A *scalar* add computes `A0+B0` per instruction; a *SIMD* add computes `A0+B0, A1+B1, A2+B2, A3+B3` in a single instruction — e.g. `ADD V2.4S, V0.4S, V1.4S` adds four 32-bit lanes in parallel:
+
+<img width="760" alt="SIMD parallel add vs 32-bit scalar add" src="https://raw.githubusercontent.com/wiki/MarekBykowski/readme/images/simd-vs-scalar.png" />
 
 - **`V0`–`V31`, 128-bit each.** Scalar FP math and NEON (**Advanced SIMD**, parallel operations on multiple lanes) use the *same* registers.
 - Each register has narrower **views** by name: `Q` = 128-bit (whole), `D` = 64, `S` = 32, `H` = 16, `B` = 8. For SIMD the register is sliced into lanes (e.g. `V0.4S` = four 32-bit floats).
