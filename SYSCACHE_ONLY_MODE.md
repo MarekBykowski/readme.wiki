@@ -21,28 +21,16 @@ Same TBBR BL skeleton (BL1→BL2→BL31→BL33). The difference: **BL2/SPL skips
 L3 into RAM**, so BL31+BL33 run from cache.
 
 **Standard**
-```mermaid
-flowchart TD
-  R[Reset: CPU0 enters Boot ROM] --> BL1[BL1 · Boot ROM · EL3/S]
-  BL1 --> BL2["BL2 · u-boot-spl · EL3/S<br/>init DDR<br/>load BL31+BL33 → DRAM"]
-  BL2 --> BL31[BL31 · Secure Monitor · EL3/S · in DRAM]
-  BL31 --> BL33[BL33 · U-Boot · EL2/NS · in DRAM]
-  BL33 --> OS[Hypervisor EL2 → OS EL1 → App EL0]
-```
+
+<img width="1322" height="695" alt="image" src="https://github.com/user-attachments/assets/2bcb2adb-1bca-4ecb-bb0d-2f5f429be025" />
+
 
 **SYSCACHE_ONLY_MODE** — SPL jumps to U-Boot at **EL3** (runs from L3, inits DDR there);
 U-Boot drops to EL2 by **loading the Secure Monitor (BL31) on demand and calling it** — the
 `eret` is in the monitor, which then returns control to U-Boot now at EL2/NS.
-```mermaid
-flowchart TD
-  R[Reset: CPU0 enters Boot ROM] --> BL1[BL1 · Boot ROM · EL3/S]
-  BL1 --> SPL["BL2 · u-boot-spl · EL3 · NO DDR<br/>start.S stays EL3 → board_init_f (spl.c)<br/>setup_security · L3→FULL · set_cluster_coherency<br/>init_l3 GPDMA 24M · page tables Outer Shareable<br/>enable D-cache · load U-Boot SPI→L3"]
-  SPL -->|jump 0x0, still EL3| UB["BL33 · U-Boot · EL3 · runs from L3<br/>init_sequence_f: init_mem_axxia (DDR) · flush · memmove"]
-  UB --> SW["switch_to_EL2_non_secure · common/board_f.c:825<br/>load Secure Monitor BL31 from flash 0x300000 → LSM+0x1000<br/>migrate SP_EL2 / VBAR_EL2 · entry(cfg)"]
-  SW --> MON["Secure Monitor / BL31 (TF-A binary) · EL3<br/>set SCR_EL3.NS · SPSR_EL3=EL2 · ELR_EL3<br/>ERET EL3→EL2/NS → returns to U-Boot"]
-  MON -->|back in U-Boot, now EL2/NS| UB2["U-Boot continues · EL2/NS<br/>boot kernel — spin-table releases secondaries"]
-  UB2 --> K[Linux kernel · EL2/NS]
-```
+
+<img width="1317" height="695" alt="image" src="https://github.com/user-attachments/assets/80259f71-a170-4790-a7c2-4a23888426f0" />
+
 
 Diffs vs standard:
 1. **BL2 turns the 24 MB L3 into RAM** instead of initing DDR; U-Boot is loaded into L3.
