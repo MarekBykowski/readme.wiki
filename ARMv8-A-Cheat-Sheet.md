@@ -271,6 +271,8 @@ In a **direct-mapped** cache each memory address maps to exactly **one** cache l
 
 A **set-associative** cache divides storage into equal **ways**. An address now maps to a **set** — one candidate line *in each way* — instead of a single line. So `0x0` and `0x100` land in the same set but can occupy **different ways**, and both stay cached: no thrashing. The cost: the address tells you the **set** but not **which way** the line sits in, so on every lookup you must check the tag in **all ways** of that set.
 
+<img width="860" alt="Direct-mapped (0x0/0x100/0x200 all collide on Line 0 → thrashing) vs 2-way set-associative (0x0 and 0x100 share Set 0 in different ways → no thrashing)" src="https://raw.githubusercontent.com/wiki/MarekBykowski/readme/images/direct-vs-setassoc.png" />
+
 ### Terminology (ARM's definitions)
 
 - **Line** — the smallest loadable unit: a block of contiguous words from main memory (64 B here).
