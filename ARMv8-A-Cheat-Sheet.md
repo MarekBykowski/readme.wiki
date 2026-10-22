@@ -1,3 +1,5 @@
+[[HOME]]
+
 # ARMv8-A / A-profile — Interview Handbook
 
 A readable walkthrough of the ARMv8-A application profile (the "A-profile" that runs Linux, hypervisors and secure firmware). AArch64 is the focus; AArch32 is covered where it differs. Every abbreviation is spelled out the first time. Source of truth: **Arm Architecture Reference Manual (A-profile)** + Arm *Learn the architecture* guides — <https://www.arm.com/architecture/learn-the-architecture/a-profile>. Use this for recall; verify exact bit fields in the ARM ARM.
