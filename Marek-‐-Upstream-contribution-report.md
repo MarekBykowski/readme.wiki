@@ -1,3 +1,5 @@
+[[HOME]]  
+
 # Upstream contribution report
 
 Generated: 2026-10-22 19:35 · pattern: `bykowski` · branch: default (HEAD) of each repo
