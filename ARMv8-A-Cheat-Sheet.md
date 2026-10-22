@@ -396,6 +396,20 @@ A hypervisor at EL2 runs guest OSes at EL1 using **two-stage translation** (§9)
 - **Generic Timer:** an always-on counter `CNTPCT_EL0` at frequency `CNTFRQ_EL0`, with per-EL comparators (`CNTP` physical, `CNTV` virtual, `CNTHP` hyp) that raise interrupts.
 - **Power hints:** `WFI` (wait for interrupt — idle the core) and `WFE`/`SEV` (wait-for-event / send-event — used to park spinning cores cheaply).
 
+### Interconnect: AMBA ↔ flits ↔ CCN/CMN
+
+**Two layers.** At the *edge*, masters speak a protocol from the **AMBA** family; *inside*, the interconnect carries everything as **flits** over a ring (**CCN**) or mesh (**CMN**).
+
+- **Edge protocols (AMBA):**
+  - **AXI4** (AMBA 4) — high-performance, 5 channels (AW/W/B, AR/R), **no coherency**.
+  - **ACE** (AMBA 4) — AXI **+ coherency**: adds snoop channels **AC/CR/CD** → fully-coherent CPU clusters.
+  - **ACE-Lite** (AMBA 4) — one-way / IO coherency (can snoop *into* caches, isn't itself snooped) → DMA, GPU, accelerators.
+  - **CHI** (AMBA 5) — packet/flit-native coherent protocol → the mesh **CMN** (CCN's successor).
+- **Transport (flits):** a protocol *message* ("read line X") → *packet* → **flits** (flow-control units, where buffering/credits apply) → *phits* (what physically moves per clock). A 64 B line = 512 bits → e.g. 2 flits on a 256-bit data path. CHI defines four flit classes: **REQ / RSP / SNP / DAT**.
+- **Nodes (CCN/CMN):** **RN-F / RN-I** (request node, fully/IO-coherent) · **HN-F** (home node + **L3** — the SYSCACHE HN-F nodes `0x20–0x26`, modes OFF/SFONLY/HALF/FULL) · **SN-F** (slave node → DMC → DDR).
+
+**In one line:** AMBA is the protocol *at the edge*; flits are *how* it's carried inside. An ACE **AC** snoop becomes an internal **SNP** flit; clearing **`CPUECTLR.SMPEN`** drops a core from the ACE coherency domain, so the HN-F stops sending it SNP flits. *(CCN-512 is the one with the `arm-ccn` perf driver / DTS binding.)*
+
 ### Architecture versions & headline features
 
 | Version | Added                                        |
