@@ -234,6 +234,17 @@ A user program calls `write()`. The C library puts the syscall number in `X8`, a
 
 A **data abort** (page fault) works identically, except it's taken on the *current* instruction (which re-executes after the handler fixes the mapping), `FAR_EL1` holds the faulting address, and `ESR_EL1.EC` says "data abort". An **IRQ** is the same shape too, but it lands in the IRQ slot (`VBAR_EL1 + 0x480`) and the interrupted instruction boundary — not the instruction itself — is what `ELR_EL1` points back to.
 
+### Two-level handler: assembly top-half + a C subroutine
+
+In practice the vector slot holds only a tiny **assembly top-half** that stacks the volatile registers and then **calls a C subroutine** to do the real work. Two return mechanisms nest:
+
+- **Outer (exception) pair** — the CPU entered via `PC → ELR_EL1` and `PSTATE → SPSR_EL1`; **`ERET`** restores both and drops back to the interrupted code. This is the same "going up / going down" as the worked example above.
+- **Inner (procedure-call) pair** — the C routine is an ordinary AAPCS64 call: the top-half does `PC → LR (X30)` on the `BL`, and **`RET`** branches back through `LR`. Pure register save/restore, *no* exception-level change.
+
+So the handler is a V-into-a-V: `ERET` for the EL transition on the outside, `RET` for the function call on the inside.
+
+<img width="820" alt="IRQ handled in C: an assembly top-half (ELR_EL1/SPSR_EL1, ERET) wrapping a C subroutine (LR, RET)" src="https://raw.githubusercontent.com/wiki/MarekBykowski/readme/images/irq-in-c.png" />
+
 ### Routing
 
 Which EL an exception lands in is configurable: `HCR_EL2.{AMO,IMO,FMO}` can route SError/IRQ/FIQ to EL2 (and `TGE` makes EL0 traps go to a host at EL2); `SCR_EL3.{EA,IRQ,FIQ}` route them to EL3. This is how a hypervisor or secure monitor intercepts interrupts.
