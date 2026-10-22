@@ -1,276 +1,360 @@
-# ARMv8-A / A-profile — Interview Cheat Sheet
+# ARMv8-A / A-profile — Interview Handbook
 
-AArch64 focus, AArch32 where it differs. Source of truth: **Arm Architecture Reference Manual (A-profile)** + Arm *Learn the architecture* guides — <https://www.arm.com/architecture/learn-the-architecture/a-profile>. Use for recall; verify exact bit fields in the ARM ARM.
+A readable walkthrough of the ARMv8-A application profile (the "A-profile" that runs Linux, hypervisors and secure firmware). AArch64 is the focus; AArch32 is covered where it differs. Every abbreviation is spelled out the first time. Source of truth: **Arm Architecture Reference Manual (A-profile)** + Arm *Learn the architecture* guides — <https://www.arm.com/architecture/learn-the-architecture/a-profile>. Use this for recall; verify exact bit fields in the ARM ARM.
 
 ---
 
 ## 1. Execution States
 
+An **Execution state** is the fundamental "width" the CPU runs in. ARMv8-A has two:
+
+- **AArch64** — the 64-bit state. Runs the **A64** instruction set. This is what modern Linux/Android, KVM and TF-A use.
+- **AArch32** — the 32-bit state, backwards-compatible with ARMv7-A. Runs **A32** ("ARM") and **T32** ("Thumb") instruction sets. Kept for legacy 32-bit apps and OSes.
+
 |            | AArch64                              | AArch32                     |
 |------------|--------------------------------------|-----------------------------|
 | Reg width  | 64-bit                               | 32-bit                      |
-| GPRs       | 31 × `X0–X30` (+`SP`,`PC`,`XZR`)      | 16 × `R0–R15` (banked)      |
+| GPRs       | 31 × `X0–X30` (+ `SP`, `PC`, `XZR`)  | 16 × `R0–R15`, **banked** per mode |
 | ISA        | A64                                  | A32 + T32 (Thumb)           |
-| Exc model  | EL0–EL3                              | PL0/PL1/PL2 + modes         |
+| Privilege  | EL0–EL3 (Exception levels)           | PL0/PL1/PL2 + processor modes |
 
-State is tied to the **Exception level**; it can change **only on an EL change**:
+**Why "banked" matters:** in AArch32 the CPU does *not* have one flat set of 16 registers. Several registers (notably the stack pointer `R13/SP`, link register `R14/LR`, and the saved status `SPSR`) are **duplicated per processor mode** — so switching mode silently swaps in a different `SP`. AArch64 abandons that: it has 31 flat general-purpose registers and only the *stack pointer* is banked per Exception level.
 
-- **Taking an exception** (to higher EL): may move AArch32 → AArch64.
-- **Exception return** (to lower EL): may move AArch64 → AArch32.
+**How state changes.** The Execution state is tied to the **Exception level** and can only change **when the Exception level changes**:
 
-> **Key rule:** a *lower EL cannot be AArch64 while a higher EL is AArch32* (can’t run a wider world under a narrower one). Width of ELn is fixed by ELn+1 (`SCR_EL3.RW`, `HCR_EL2.RW`).
+- **Taking an exception** (moving to a *higher* EL): the CPU may switch AArch32 → AArch64.
+- **Returning from an exception** (moving to a *lower* EL, via `ERET`): it may switch AArch64 → AArch32.
 
----
+You never flip state mid-stream inside one EL.
 
-## 2. Exception Levels & Security
-
-| EL     | Typical software                          | Privilege |
-|--------|-------------------------------------------|-----------|
-| `EL0`  | Apps (user)                               | lowest    |
-| `EL1`  | OS kernel                                 | ↑         |
-| `EL2`  | Hypervisor                                | ↑         |
-| `EL3`  | Secure Monitor / firmware (TF-A/BL31)     | highest   |
-
-Higher number = more privilege. Move **up only via exceptions**, **down only via `ERET`**.
-
-**Security states (TrustZone):**
-
-- **Secure** / **Non-secure** — selected by `SCR_EL3.NS`.
-- `EL3` is the gatekeeper of the NS bit (firmware world).
-- v9/v8.5 **RME** adds 4 worlds: **Root, Secure, Realm, Non-secure** (`SCR_EL3.NSE:NS`).
+> **Key rule:** a *lower EL cannot be AArch64 while a higher EL is AArch32* — you can't run a wider world underneath a narrower one. The width of each level is chosen by the level above it: `SCR_EL3.RW` fixes EL2/EL1's width, `HCR_EL2.RW` fixes EL1/EL0's width.
 
 ---
 
-## 3. AArch64 Registers
+## 2. Exception Levels, Privilege & Security
 
-- `X0–X30` 64-bit; `W0–W30` = low 32 bits (writes zero the top).
-- `X30` = **LR** · `XZR/WZR` = zero register · `PC` is **not** a GPR.
-- Banked SP: `SP_EL0/1/2/3`; `SPSel` picks SP_EL0 vs SP_ELx (`ELxt` / `ELxh`).
+ARMv8-A splits software into four **Exception levels (EL)**. "Exception level" is just Arm's word for a privilege ring — the name comes from the fact that you move *up* a level only by taking an *exception*.
 
-**Procedure Call Standard (AAPCS64):**
+| EL     | Typical software                          | What it can do                         |
+|--------|-------------------------------------------|----------------------------------------|
+| `EL0`  | Applications (user space)                 | least privilege; no system registers   |
+| `EL1`  | OS kernel (Linux)                         | manages EL0, owns stage-1 MMU           |
+| `EL2`  | Hypervisor (KVM, Xen)                     | virtualizes EL1 guests, stage-2 MMU     |
+| `EL3`  | Secure Monitor / firmware (TF-A = BL31)   | owns the Secure/Non-secure switch       |
 
-| Regs        | Role                     |
-|-------------|--------------------------|
-| `X0–X7`     | args / return            |
-| `X8`        | indirect result pointer  |
-| `X9–X15`    | caller-saved temp        |
-| `X16/X17`   | IP0/IP1 (veneers)        |
-| `X18`       | platform register (reserved) |
-| `X19–X28`   | callee-saved             |
-| `X29/X30`   | FP / LR                  |
+You go **up only via an exception** (interrupt, system call, fault) and **down only via `ERET`** (exception return). EL0 has no system-register access at all — it asks EL1 for everything through `SVC` system calls.
 
-### PSTATE & key system registers
+### The AArch32 equivalent: PL0/PL1/PL2 and processor modes
 
-**PSTATE:** `N Z C V` flags · `DAIF` masks (Debug, SError/A, IRQ, FIQ) · `EL` · `SP`(0/x) · `nRW` · `PAN/UAO/SSBS/BTYPE`. Accessed via `MRS`/`MSR`.
+AArch32 doesn't use the EL0–EL3 names directly. Instead it has **Privilege Levels (PL)** and, underneath them, classic ARM **processor modes**:
 
-| Register (x = 1/2/3)                 | Purpose                                   |
-|--------------------------------------|-------------------------------------------|
-| `SCTLR_ELx`                          | MMU/cache/align: M, C, I, A, SA, EE, WXN  |
-| `VBAR_ELx`                           | vector table base                         |
-| `ELR_ELx`                            | return address                            |
-| `SPSR_ELx`                           | saved PSTATE                              |
-| `ESR_ELx`                            | syndrome (why the exception)              |
-| `FAR_ELx`                            | faulting virtual address                  |
-| `TTBR0/1_ELx`, `TCR_ELx`, `MAIR_ELx` | translation                               |
+- **PL0 = unprivileged = user space** (the image's "PL0 user-space"). Maps to **EL0**.
+- **PL1 = privileged / kernel.** Maps to **EL1**.
+- **PL2 = hypervisor.** Maps to **EL2**.
 
-**Routing / enables:** `SCR_EL3` (NS, RW, EA, IRQ/FIQ, HCE, SMD) · `HCR_EL2` (RW, TGE, AMO/IMO/FMO, VM, E2H) · `CPACR_EL1`/`CPTR_ELx` (FP/SIMD/SVE traps).
+The **"+ modes"** in the table are the AArch32 **processor modes** — a ARMv7 concept ARMv8 still honours in 32-bit state. Each mode is a different operating context, and most of them bank their own `SP`, `LR` and `SPSR`:
 
----
+| Mode        | Abbr  | Priv / EL      | Entered when / used for                          |
+|-------------|-------|----------------|--------------------------------------------------|
+| User        | `usr` | PL0 / EL0      | normal application code (the only unprivileged mode) |
+| System      | `sys` | PL1 / EL1      | privileged code that *shares* the User registers |
+| Supervisor  | `svc` | PL1 / EL1      | after reset and after an `SVC` — the OS kernel   |
+| IRQ         | `irq` | PL1 / EL1      | taking a normal interrupt                         |
+| FIQ         | `fiq` | PL1 / EL1      | fast interrupt — **also banks `R8–R12`** for low latency |
+| Abort       | `abt` | PL1 / EL1      | data or prefetch abort (memory fault)            |
+| Undefined   | `und` | PL1 / EL1      | undefined / trapped instruction                  |
+| Hyp         | `hyp` | PL2 / EL2      | hypervisor                                        |
+| Monitor     | `mon` | (Secure) / EL3 | secure monitor, the TrustZone gateway            |
 
-## 4. Floating-point & NEON (SIMD)
+So "PL0/PL1/PL2 + modes" means: three privilege levels, with PL1 further split into several banked modes (svc, irq, fiq, abt, und, sys). This banking is exactly what AArch64 throws away in favour of flat registers + a single vector table.
 
-- **32 × `V0–V31`, 128-bit.** Scalar FP and Advanced SIMD **share** them.
-- Views: `Q`128 · `D`64 · `S`32 · `H`16 · `B`8.
-- Control/status: `FPCR` (rounding, DN, FZ), `FPSR` (flags).
-- Enable: `CPACR_EL1.FPEN` (+ `CPTR_EL2/EL3`). Disabled → trap (ESR `EC=0x07`).
-- AAPCS: `V0–V7` args/ret · `V8–V15` callee-saved (**only `D8–D15`**) · `V16–V31` caller-saved.
-- Data: FP16/FP32/FP64, BF16, integer SIMD, saturating, polynomial.
+### Security states (TrustZone)
 
-**SVE / SVE2 (scalable):** `Z0–Z31`, vector length 128–2048 bits (impl-defined; VL-agnostic code) · predicates `P0–P15` · `FFR`. Separate enable `CPACR.ZEN`.
+Orthogonal to the Exception levels is the **Security state**:
+
+- **Secure** vs **Non-secure** — chosen by `SCR_EL3.NS`. The Non-secure world (Linux, apps) cannot see Secure memory or peripherals; the Secure world (trusted OS, firmware) can see both.
+- **EL3 is the gatekeeper**: only the Secure Monitor at EL3 flips `NS` and brokers calls between the two worlds (via the `SMC` instruction).
+- Newer cores (Armv9 / v8.5 **RME — Realm Management Extension**) extend this to **four worlds**: **Root, Secure, Realm, Non-secure** (`SCR_EL3.NSE:NS`), adding confidential-compute "Realms".
 
 ---
 
-## 5. A64 vs A32/T32 ISA
+## 3. Registers & Processor State (AArch64)
 
-|              | A64                         | A32 / T32                       |
-|--------------|-----------------------------|---------------------------------|
-| Width        | fixed 32-bit                | A32 32b / T32 16+32b            |
-| PC           | not a GPR                   | R15 = PC (reads +8/+4)          |
-| Cond. exec   | only `B.cond`, `CSEL`, `CCMP`… | most instrs conditional (IT) |
-| Regs         | 31 flat GPRs                | 16, banked per mode             |
-| Imm/addr     | richer, PC-rel `ADRP`       | barrel shifter, literal pools   |
+The general-purpose register file is deliberately simple:
 
-A64 drops: conditional execution on most instructions, `LDM/STM`, register banking, PC as a GPR; adds 64-bit ops, more registers, cleaner encodings.
+- **`X0`–`X30`** — 31 flat 64-bit registers. **`W0`–`W30`** are the low 32-bit views (writing a `W` register zeroes the top 32 bits).
+- **`X30` is the Link Register (LR)** — `bl`/`blr` write the return address here.
+- **`XZR`/`WZR`** — the zero register: reads as 0, writes are discarded. (Register number 31 decodes as either `XZR` or `SP` depending on the instruction.)
+- **`PC`** — the program counter is **not** a general register in AArch64 (unlike AArch32's `R15`). You can't `mov` it around; you change it with branches and `ERET`.
+- **`SP`** — the stack pointer is **banked per Exception level**: `SP_EL0`, `SP_EL1`, `SP_EL2`, `SP_EL3`. The `SPSel` bit chooses whether the current EL uses its own `SP_ELx` (written `ELxh`) or shares `SP_EL0` (`ELxt`).
+
+### PSTATE — the current processor state
+
+`PSTATE` is the live collection of status bits (the AArch64 replacement for the AArch32 `CPSR`). The ones worth knowing:
+
+- **`N Z C V`** — the condition flags (Negative, Zero, Carry, oVerflow), set by compares and used by `B.cond`/`CSEL`.
+- **`DAIF`** — four interrupt **masks**: **D**ebug, **A** = SError (async abort), **I** = IRQ, **F** = FIQ. Set a bit to *disable* that exception.
+- **`EL`** (current level), **`SP`** (which stack pointer), **`nRW`** (current width).
+- Security/hardening bits: `PAN` (Privileged Access Never), `UAO`, `SSBS`, `BTYPE` (for BTI).
+
+You read/write these with the `MRS` (read) and `MSR` (write) instructions.
+
+### Procedure Call Standard (AAPCS64) — who owns which register
+
+| Registers   | Role                                         |
+|-------------|----------------------------------------------|
+| `X0–X7`     | function arguments and return values         |
+| `X8`        | indirect result location (big struct return) |
+| `X9–X15`    | caller-saved scratch (temporaries)           |
+| `X16/X17`   | IP0/IP1 — intra-procedure-call scratch (linker veneers) |
+| `X18`       | platform register (reserved by the OS/ABI)   |
+| `X19–X28`   | callee-saved (a function must preserve these)|
+| `X29`       | Frame Pointer (FP)                           |
+| `X30`       | Link Register (LR)                           |
+
+### Key system registers (suffix `_ELx`, x = 1/2/3)
+
+| Register                              | What it controls                                   |
+|---------------------------------------|----------------------------------------------------|
+| `SCTLR_ELx`                           | **System Control** — MMU on (`M`), caches (`C`,`I`), alignment (`A`), endianness (`EE`) |
+| `VBAR_ELx`                            | **Vector Base Address** — where the exception table lives |
+| `ELR_ELx`                             | **Exception Link Register** — where to return to    |
+| `SPSR_ELx`                            | **Saved PSTATE** — processor state at the moment of exception |
+| `ESR_ELx`                             | **Exception Syndrome** — *why* the exception happened |
+| `FAR_ELx`                             | **Fault Address** — the VA that faulted            |
+| `TTBR0/1_ELx`, `TCR_ELx`, `MAIR_ELx`  | translation table bases, control, memory attributes |
+
+**Cross-level control registers:**
+
+- `SCR_EL3` — Secure Configuration: `NS` (world), `RW` (lower-EL width), `EA`/`IRQ`/`FIQ` routing to EL3, `HCE`/`SMD` (enable `HVC`/disable `SMC`).
+- `HCR_EL2` — Hypervisor Configuration: `RW`, `TGE` (trap EL0 to EL2), `AMO/IMO/FMO` (route SError/IRQ/FIQ to EL2), `VM` (enable stage-2), `E2H` (VHE).
+- `CPACR_EL1` / `CPTR_ELx` — enable or trap FP/SIMD/SVE.
 
 ---
 
-## 6. LPAE (AArch32)
+## 4. Floating-Point & NEON (Advanced SIMD)
 
-**Large Physical Address Extension** — the 64-bit “long descriptor” format for A32.
+AArch64 has one 128-bit vector register file shared by scalar floating-point and SIMD:
 
-|            | Short descriptor         | Long descriptor (LPAE)   |
-|------------|--------------------------|--------------------------|
-| Enable     | default                  | `TTBCR.EAE = 1`          |
-| Levels     | 2                        | 3                        |
-| Descriptor | 32-bit                   | 64-bit                   |
-| VA         | 32-bit (4 GB)            | 32-bit in, split TTBR0/1 |
-| PA         | 32b (40b supersections)  | **up to 40-bit**         |
+- **`V0`–`V31`, 128-bit each.** Scalar FP math and NEON (**Advanced SIMD**, parallel operations on multiple lanes) use the *same* registers.
+- Each register has narrower **views** by name: `Q` = 128-bit (whole), `D` = 64, `S` = 32, `H` = 16, `B` = 8. For SIMD the register is sliced into lanes (e.g. `V0.4S` = four 32-bit floats).
+- **Control/status:** `FPCR` (rounding mode, flush-to-zero, default-NaN) and `FPSR` (cumulative exception flags).
+- **Must be enabled:** `CPACR_EL1.FPEN` (and `CPTR_EL2`/`CPTR_EL3` must not trap). If disabled, the first FP/SIMD instruction takes a trap (syndrome `EC=0x07`). Kernels exploit this for lazy FP context save.
+- **ABI (AAPCS):** `V0–V7` pass FP args/returns; `V8–V15` are callee-saved (but **only the low 64 bits `D8–D15`** are preserved); `V16–V31` are caller-saved.
+- **Data types:** FP16/FP32/FP64, BF16 (machine learning), integer SIMD, saturating and polynomial arithmetic.
 
-Needed for >4 GB RAM and for **Stage-2** (virtualization) on A32. In AArch64 this is just the normal long-descriptor translation (no “LPAE” switch).
+**SVE / SVE2 (Scalable Vector Extension)** is the modern successor to NEON for HPC/ML. Instead of a fixed 128-bit width it uses **vector-length-agnostic** registers `Z0–Z31` whose width is implementation-defined (128–2048 bits) — the *same binary* runs on any width. It adds **predicate registers `P0–P15`** (per-lane masks) and the first-fault register `FFR`. Enabled separately via `CPACR.ZEN`.
+
+---
+
+## 5. Instruction Sets — A64 vs A32/T32
+
+|              | A64 (AArch64)                 | A32 / T32 (AArch32)             |
+|--------------|-------------------------------|---------------------------------|
+| Width        | fixed 32-bit                  | A32 fixed 32-bit; T32 mixed 16/32-bit |
+| PC access    | not a register                | `R15` = PC (reads as +8/+4)     |
+| Conditional  | only `B.cond`, `CSEL`, `CCMP`…| **most** instructions conditional |
+| Registers    | 31 flat GPRs                  | 16, banked per mode             |
+| Addressing   | PC-relative `ADRP`, clean imm | barrel shifter, literal pools   |
+
+- **A32 ("ARM")** — the classic 32-bit fixed-width encoding.
+- **T32 ("Thumb"/Thumb-2)** — mixes 16- and 32-bit encodings for code density; conditional execution comes via **`IT` (If-Then) blocks**.
+- **A64** is a clean redesign: it drops per-instruction conditional execution (you use `CSEL`/`CSINC`/`B.cond` instead), drops load/store-multiple (`LDM/STM`), drops register banking, and makes `PC` and `SP` special rather than general. The payoff is simpler decoding, 31 registers, and native 64-bit operations.
+
+---
+
+## 6. LPAE (AArch32 only)
+
+**LPAE = Large Physical Address Extension** — the 64-bit page-table descriptor format for 32-bit CPUs. It exists to break the 4 GB wall: a 32-bit VA can only name 4 GB, but LPAE lets the *physical* address reach **40 bits** so the system can have more RAM, and it's required for hardware virtualization (stage-2) on AArch32.
+
+|            | Short descriptor (classic) | Long descriptor (LPAE)   |
+|------------|----------------------------|--------------------------|
+| Enable     | default                    | `TTBCR.EAE = 1`          |
+| Levels     | 2                          | 3                        |
+| Descriptor | 32-bit                     | 64-bit                   |
+| VA         | 32-bit (4 GB)              | 32-bit, split TTBR0/TTBR1 |
+| PA         | 32-bit (40-bit via supersections) | **up to 40-bit**  |
+
+In AArch64 there is no "LPAE switch" — the 64-bit long-descriptor format *is* the only translation format, so this chapter is really an AArch32 compatibility note.
 
 ---
 
 ## 7. Exception Handling
 
-**Types**
+An **exception** is any event that diverts the CPU to a higher (or same) Exception level: a system call, an interrupt, a memory fault. Handling them is the core job of EL1/EL2/EL3.
 
-- **Synchronous:** `SVC` (→EL1), `HVC` (→EL2), `SMC` (→EL3); aborts (MMU/permission), undefined, alignment, PC/SP misalignment.
-- **IRQ / FIQ:** async interrupts (via GIC).
-- **SError:** async external abort.
+### Kinds of exception
 
-**On entry (HW does):**
+- **Synchronous** — caused *by* an instruction, precisely at that instruction:
+  - `SVC` (Supervisor Call) → trap to **EL1** (a Linux syscall).
+  - `HVC` (Hypervisor Call) → trap to **EL2**.
+  - `SMC` (Secure Monitor Call) → trap to **EL3** (firmware/PSCI).
+  - plus data/instruction **aborts** (MMU miss, permission fault), undefined instruction, alignment, misaligned PC/SP.
+- **IRQ / FIQ** — asynchronous interrupts delivered by the GIC. FIQ is conventionally the higher-priority/secure one.
+- **SError** — a System Error: an asynchronous external abort (e.g. a bus error reported late).
 
-- PSTATE → `SPSR_ELx`; return address → `ELR_ELx`.
-- cause → `ESR_ELx`; fault VA → `FAR_ELx`.
-- mask `DAIF`; select target EL + its `SP_ELx`; branch to `VBAR_ELx` + offset.
+### What the hardware does on entry
 
-Return with `ERET`: restores PSTATE from `SPSR_ELx`, PC from `ELR_ELx`.
+1. Saves `PSTATE` into **`SPSR_ELx`** and the return address into **`ELR_ELx`**.
+2. Records the cause in **`ESR_ELx`** (the syndrome: which instruction class, which fault) and, for faults, the address in **`FAR_ELx`**.
+3. **Masks `DAIF`** (so the handler isn't immediately re-interrupted), selects the target EL and its stack pointer, and jumps to **`VBAR_ELx` + a fixed offset**.
 
-**Routing:** `HCR_EL2.{AMO,IMO,FMO}` route SError/IRQ/FIQ to EL2; `TGE` traps EL0 to EL2 (host). `SCR_EL3.{EA,IRQ,FIQ}` route to EL3.
+Your handler runs, then executes **`ERET`**, which atomically restores `PSTATE` from `SPSR_ELx` and jumps to `ELR_ELx` — dropping back to the interrupted code (possibly at a lower EL).
 
-**Vector table (`VBAR_ELx`, 16 entries × 0x80):**
+### The vector table (`VBAR_ELx`)
 
-| Offset | Source            | Sync | IRQ | FIQ | SError |
-|--------|-------------------|------|-----|-----|--------|
-| 0x000  | Current EL, SP0   | 000  | 080 | 100 | 180    |
-| 0x200  | Current EL, SPx   | 200  | 280 | 300 | 380    |
-| 0x400  | Lower EL, AArch64 | 400  | 480 | 500 | 580    |
-| 0x600  | Lower EL, AArch32 | 600  | 680 | 700 | 780    |
+Unlike AArch32's one-entry-per-exception table, AArch64 has **16 entries** arranged as **4 groups of 4**, each entry 0x80 bytes apart (room for a short handler/branch):
 
-Each entry = 0x80 bytes (32 instructions); table = 0x800.
+| Offset | Exception came from…         | Sync | IRQ | FIQ | SError |
+|--------|------------------------------|------|-----|-----|--------|
+| 0x000  | Current EL, using `SP_EL0`   | 000  | 080 | 100 | 180    |
+| 0x200  | Current EL, using `SP_ELx`   | 200  | 280 | 300 | 380    |
+| 0x400  | Lower EL, in AArch64         | 400  | 480 | 500 | 580    |
+| 0x600  | Lower EL, in AArch32         | 600  | 680 | 700 | 780    |
 
-> `SVC`/`HVC`/`SMC` are the deliberate “call up” instructions; `SMC` at EL1→EL3 is the SMCCC path to firmware/PSCI.
+The *source* (current vs lower EL, which SP, which state) picks the group; the *type* (Sync/IRQ/FIQ/SError) picks the slot. Total table = 0x800 bytes. **`VBAR_ELx` is the only thing that tells the CPU where your handlers live** — set it up early in boot; until then exceptions jump to whatever `VBAR` resets to.
+
+### Worked example — a system call from EL0 to EL1
+
+A user program calls `write()`. The C library puts the syscall number in `X8`, arguments in `X0–X2`, and executes `SVC #0`. Follow the registers (this *is* Figure 10-4):
+
+1. **EL0** runs `SVC #0` at, say, VA `0x4007c0`. That's a *synchronous* exception targeting **EL1**.
+2. **Hardware, in one atomic step (going "up" in the figure):**
+   - return address (the instruction *after* `SVC`) → **`ELR_EL1`**,
+   - current processor state **`PSTATE` → `SPSR_EL1`**,
+   - cause → **`ESR_EL1`** (`EC = 0x15`, "SVC from AArch64", + the `#imm`),
+   - mask `DAIF`, switch to EL1, select `SP_EL1`,
+   - **`PC = VBAR_EL1 + 0x400`** — the "lower EL / AArch64 / synchronous" slot.
+3. **The kernel handler** at `VBAR_EL1 + 0x400` saves the user registers, reads `ESR_EL1` to confirm it's an SVC, calls `sys_write`, and leaves the result in `X0`.
+4. **The kernel executes `ERET` (going "down"):** hardware restores **`SPSR_EL1` → `PSTATE`** and **`ELR_EL1` → `PC`**, so the app resumes at the instruction right after `SVC`, back at **EL0**, with the return value in `X0`.
+
+A **data abort** (page fault) works identically, except it's taken on the *current* instruction (which re-executes after the handler fixes the mapping), `FAR_EL1` holds the faulting address, and `ESR_EL1.EC` says "data abort". An **IRQ** is the same shape too, but it lands in the IRQ slot (`VBAR_EL1 + 0x480`) and the interrupted instruction boundary — not the instruction itself — is what `ELR_EL1` points back to.
+
+### Routing
+
+Which EL an exception lands in is configurable: `HCR_EL2.{AMO,IMO,FMO}` can route SError/IRQ/FIQ to EL2 (and `TGE` makes EL0 traps go to a host at EL2); `SCR_EL3.{EA,IRQ,FIQ}` route them to EL3. This is how a hypervisor or secure monitor intercepts interrupts.
 
 ---
 
 ## 8. Caches
 
-- L1 split I+D (Harvard), L2/L3 unified; line usually **64 B**, set-associative.
-- Typically **PIPT** data cache (no aliasing); I-cache VIPT/PIPT.
-- Cacheability & shareability come from **page tables** (`AttrIndx`→`MAIR`, `SH`).
-- Enable via `SCTLR_ELx.{M,C,I}`.
+Caches hide slow memory. ARMv8-A systems are typically multi-level:
 
-**Points:** **PoU** (Point of Unification) — I-cache, D-cache, TLB of a core agree. **PoC** (Point of Coherency) — all observers agree.
+- **L1** is split (Harvard): a separate **I-cache** (instructions) and **D-cache** (data) per core. **L2** (per core or cluster) and **L3/system cache** are unified.
+- A cache **line** is usually **64 bytes**; caches are **set-associative**.
+- The data cache is normally **PIPT** (Physically-Indexed, Physically-Tagged) so there's no aliasing; the I-cache may be VIPT.
+- Whether a region is cacheable, and how widely it's shared, comes from the **page tables** (`AttrIndx` → `MAIR` for the type, `SH` for shareability), not from the cache itself. Caches are globally turned on with `SCTLR_ELx.{M,C,I}`.
 
-**Maintenance:**
+### Two important "points"
 
-| Scope       | Ops                                               |
-|-------------|---------------------------------------------------|
-| by VA       | `DC CVAC/CVAU/CIVAC/IVAC`, `IC IVAU`              |
-| by set/way  | `DC CSW/CISW/ISW`                                 |
+- **PoU — Point of Unification:** the point where a single core's I-cache, D-cache and TLB see the same copy of memory. Relevant when you write code and then execute it.
+- **PoC — Point of Coherency:** the point where *all* observers (every core, DMA) see the same copy. Relevant for sharing with other masters.
 
-> **Self-modifying / freshly loaded code:** `DC CVAU` → `DSB` → `IC IVAU` → `DSB` → `ISB`. The I-cache is **not** automatically coherent with the D-cache.
+### Maintenance operations
+
+| Scope       | Operations                                         |
+|-------------|----------------------------------------------------|
+| by address  | `DC CVAC/CVAU/CIVAC/IVAC` (clean/invalidate data), `IC IVAU` (invalidate instr) |
+| by set/way  | `DC CSW/CISW/ISW` (used to flush a whole cache level) |
+
+> **Running freshly written/loaded code** (JITs, bootloaders copying the next stage): the I-cache is **not** automatically coherent with the D-cache. You must: `DC CVAU` (push the code out of D-cache to PoU) → `DSB` → `IC IVAU` (drop stale instructions) → `DSB` → `ISB` (flush the pipeline). This was the root of the SYSCACHE cache-coherency bug.
 
 ---
 
-## 9. MMU — EL1 & EL0, TTBR0/TTBR1
+## 9. Memory Management (MMU) — EL1 & EL0
 
-EL0 and EL1 share one **translation regime (EL1&0)** with **two VA ranges**:
+The MMU translates **virtual addresses (VA)** to **physical addresses (PA)** and enforces permissions, using in-memory **translation tables** walked by hardware.
 
-| Range | VA        | Base         | Size by      |
-|-------|-----------|--------------|--------------|
-| Low   | `0x0000…` | `TTBR0_EL1`  | `TCR.T0SZ`   |
-| High  | `0xFFFF…` | `TTBR1_EL1`  | `TCR.T1SZ`   |
+EL0 and EL1 share one **translation regime (EL1&0)** with **two VA windows**, so user and kernel can have separate page tables without reprogramming on every syscall:
 
-Top VA bits select which TTBR (typically user = low, kernel = high). `TCR_EL1` holds granule (`TG0/TG1`), `IPS`, walk cacheability/shareability, `EPD0/1`.
+| Window | VA looks like | Base register | Size set by |
+|--------|---------------|---------------|-------------|
+| Low    | `0x0000_…`    | `TTBR0_EL1`   | `TCR.T0SZ`  |
+| High   | `0xFFFF_…`    | `TTBR1_EL1`   | `TCR.T1SZ`  |
 
-**ASID** lives in TTBR (`A1` picks TTBR0/1) → tags the TLB; `nG` bit = non-global entry. Global kernel entries are not ASID-tagged.
+The **top VA bits decide which `TTBR`** is used — conventionally user space lives in the low half (`TTBR0`) and the kernel in the high half (`TTBR1`). `TCR_EL1` (Translation Control) holds the granule sizes, the physical address size (`IPS`), and the cacheability/shareability of the page-table walks.
 
-**Granules & levels:**
+**ASID (Address Space ID):** so the TLB doesn't have to be flushed on every context switch, user translations are tagged with an ASID carried in the `TTBR`. Entries marked **`nG` (non-global)** are ASID-specific; global kernel mappings are shared across all ASIDs.
 
-| Granule | VA / levels                       |
-|---------|-----------------------------------|
-| 4 KB    | 48-bit → L0–L3 (52b with LPA2)    |
-| 16 KB   | up to 48/52-bit                   |
-| 64 KB   | 42/48-bit, 3 levels               |
+### Granules, levels, descriptors
 
-Descriptors: **table** (→ next level), **block** (huge page), **page** (leaf). Attrs: `AP` (perm), `UXN/PXN` (exec-never), `AF` (access flag), `SH` (shareability), `AttrIndx` (→ `MAIR`).
+| Granule | Reach / levels                          |
+|---------|-----------------------------------------|
+| 4 KB    | 48-bit VA via levels L0–L3 (52-bit with LPA2) |
+| 16 KB   | up to 48/52-bit                         |
+| 64 KB   | 42/48-bit, 3 levels                     |
 
-**Other regimes:**
+A table walk descends through descriptors: a **table** descriptor points to the next level; a **block** descriptor maps a large region (huge page); a **page** descriptor is the final leaf. Each leaf carries attributes: `AP` (read/write permission), `UXN`/`PXN` (execute-never for user/privileged), `AF` (access flag), `SH` (shareability) and `AttrIndx` (which `MAIR` memory type).
 
-- **EL2:** `TTBR0_EL2` (+ `TTBR1_EL2` with VHE/E2H).
-- **EL3:** `TTBR0_EL3` only (single VA range).
-- **Stage-2** (virtualization): IPA→PA via `VTTBR_EL2`/`VTCR_EL2`. Guest VA→IPA (stage-1) → PA (stage-2).
+### Other regimes and two-stage translation
+
+- **EL2:** uses `TTBR0_EL2` (and `TTBR1_EL2` once VHE is on).
+- **EL3:** uses `TTBR0_EL3` only — a single VA window.
+- **Stage-2 (virtualization):** under a hypervisor, a guest's translation is done twice. The guest's own tables map **VA → IPA** (Intermediate Physical Address, *stage-1*); the hypervisor's tables (`VTTBR_EL2`/`VTCR_EL2`) then map **IPA → PA** (*stage-2*). The guest thinks it owns physical memory; EL2 really controls it.
 
 ---
 
 ## 10. Memory Ordering
 
-Arm is a **weakly-ordered** (relaxed), **other-multi-copy-atomic** model. HW may reorder/merge/speculate **Normal** memory; program order is preserved only for dependencies.
+ARMv8-A has a **weakly-ordered** (relaxed) memory model: to go fast, the hardware may reorder, merge and speculate memory accesses. It is **other-multi-copy-atomic** (once any observer sees a write, all observers that see it see it in a consistent order). Program order between two accesses is guaranteed *only* when there's a dependency or you insert a barrier.
 
-**Memory types (from page tables):**
+### Memory types (set by the page tables)
 
-- **Normal** — cacheable/non-cacheable, reorderable; for RAM/ROM.
-- **Device** — `nGnRnE` (strongest) · `nGnRE` · `nGRE` · `GRE`. (**G**ather, **R**eorder, **E**arly write-ack)
+- **Normal memory** — for RAM/ROM. Freely cacheable, reorderable, speculatable. This is where you *need* barriers for ordering.
+- **Device memory** — for MMIO peripherals, with four strengths spelling out what's allowed: `Device-nGnRnE` (strongest, nothing allowed) · `nGnRE` · `nGRE` · `GRE`. The letters mean **G**athering (merge accesses), **R**e-ordering, **E**arly write acknowledgement — each `n` forbids one.
 
-Ordering guaranteed: data/address/control dependencies, same-location accesses (coherence), `nGnRnE` Device.
+Ordering you get *for free*: data/address/control dependencies, accesses to the same location (coherence), and `Device-nGnRnE`.
 
-**Barriers:**
+### Barriers
 
-| Barrier | Meaning                                                      |
-|---------|--------------------------------------------------------------|
-| `DMB`   | orders memory accesses before/after (no completion)          |
-| `DSB`   | DMB + **completion** (also waits for cache/TLB maintenance)  |
-| `ISB`   | flush pipeline / context sync (after sysreg change)          |
+| Barrier | What it guarantees                                               |
+|---------|------------------------------------------------------------------|
+| `DMB`   | **Data Memory Barrier** — orders memory accesses before vs after it (doesn't wait for completion) |
+| `DSB`   | **Data Synchronization Barrier** — like DMB *and* waits for the accesses (and any cache/TLB maintenance) to **complete** |
+| `ISB`   | **Instruction Synchronization Barrier** — flushes the pipeline so later instructions see new context (use after changing a system register) |
 
-Options (domain + access): `SY, ISH, OSH, NSH` × `LD/ST` → e.g. `DMB ISHST`.
+Barriers take a scope: domain (`SY` system, `ISH` inner-shareable, `OSH` outer, `NSH` non-shareable) × access (`LD`/`ST`) — e.g. `DMB ISHST` orders stores within the inner-shareable domain.
 
-**Ordered access / atomics:**
+### Ordered accesses and atomics
 
-- **Acquire/Release:** `LDAR` (acquire), `STLR` (release) — one-way barriers.
-- **Exclusives:** `LDXR`/`STXR` (+ local monitor) for CAS loops.
-- **LSE** (v8.1): `LDADD, SWP, CAS, STADD…` single-instruction atomics.
+- **Acquire / Release** (one-way barriers): `LDAR` (load-acquire — nothing after it floats before) and `STLR` (store-release — nothing before it floats after). The natural building blocks for locks.
+- **Exclusives:** `LDXR`/`STXR` with a local **exclusive monitor** implement compare-and-swap loops (the classic LL/SC pattern).
+- **LSE (Large System Extensions, v8.1):** single-instruction atomics — `LDADD`, `SWP`, `CAS`, `STADD`… — which scale better than LL/SC under contention.
 
 ---
 
-## Extras
+## Extras worth knowing
 
 ### Virtualization (EL2)
 
-- Two-stage translation: guest **stage-1** (VA→IPA) + host **stage-2** (IPA→PA).
-- Traps/emulation via `HCR_EL2` (TWI/TWE, TVM, sysreg traps).
-- **VHE** (`HCR_EL2.E2H=1`): run host kernel directly at EL2, EL2&0 regime, `TTBR1_EL2`.
-- Virtual interrupts: `vIRQ/vFIQ/vSError`; GICv3 virtualization.
+A hypervisor at EL2 runs guest OSes at EL1 using **two-stage translation** (§9) and **traps**: `HCR_EL2` can trap guest wait-for-interrupt, certain register writes, etc., so EL2 can emulate hardware. **VHE (Virtualization Host Extensions, `HCR_EL2.E2H=1`)** lets a host kernel (like Linux+KVM) run *directly at EL2* with an EL2&0 regime and `TTBR1_EL2`, avoiding costly EL2↔EL1 bounces. Guests receive **virtual interrupts** (`vIRQ/vFIQ/vSError`) via GICv3 virtualization.
 
 ### TrustZone / world switch
 
-- `SCR_EL3.NS` selects Secure vs Non-secure; the EL3 monitor owns the switch.
-- **SMCCC:** `SMC` → EL3; used by **PSCI** (CPU_ON/OFF, SYSTEM_RESET), SiP, TRNG.
-- Secure memory filtered by the interconnect/TZASC; separate Secure translation.
-- Boot: BL1 → BL2 → BL31 (EL3 monitor) → BL33 (U-Boot/UEFI) → OS.
+`SCR_EL3.NS` selects Secure vs Non-secure; the **EL3 Secure Monitor** owns the switch. Normal-world software reaches firmware through the **SMCCC (SMC Calling Convention)**: an `SMC` traps to EL3, which runs **PSCI** (Power State Coordination Interface — `CPU_ON`, `CPU_OFF`, `SYSTEM_RESET`), SiP (silicon-provider) and TRNG services. Secure memory is fenced off by the interconnect / TZASC. Typical boot chain: **BL1 → BL2 → BL31 (EL3 monitor) → BL33 (U-Boot/UEFI) → OS.**
 
-### Timers, GIC, power
+### Interrupts, timers, power
 
-- **Generic Timer:** `CNTPCT_EL0`, `CNTFRQ_EL0`, per-EL compare `CNTP/CNTV/CNTHP`.
-- **GIC** (v3/v4): SGI/PPI/SPI/LPI; sysreg CPU interface `ICC_*_EL1`.
-- Power hints: `WFI` (wait for interrupt), `WFE/SEV` (events, spinlocks).
+- **GIC (Generic Interrupt Controller, v3/v4):** classifies interrupts as SGI (software), PPI (per-core private), SPI (shared peripheral) and LPI (message-based). The per-core CPU interface is accessed through system registers `ICC_*_EL1`.
+- **Generic Timer:** an always-on counter `CNTPCT_EL0` at frequency `CNTFRQ_EL0`, with per-EL comparators (`CNTP` physical, `CNTV` virtual, `CNTHP` hyp) that raise interrupts.
+- **Power hints:** `WFI` (wait for interrupt — idle the core) and `WFE`/`SEV` (wait-for-event / send-event — used to park spinning cores cheaply).
 
-### Versions & notable features
+### Architecture versions & headline features
 
-| Version | Features                                  |
-|---------|-------------------------------------------|
-| v8.1    | LSE atomics, VHE, PAN, RDMA               |
-| v8.2    | FP16, RAS, LPA/LVA (52-bit)               |
-| v8.3    | **PAuth** (pointer authentication)        |
-| v8.4    | Secure-EL2, nested virtualization         |
-| v8.5    | **BTI**, **MTE**, RNG                     |
-| v9.0    | SVE2 baseline                             |
-| v9.2+   | **RME/CCA** (Realms, 4 worlds)            |
+| Version | Added                                        |
+|---------|----------------------------------------------|
+| v8.1    | LSE atomics, VHE, PAN                         |
+| v8.2    | FP16, RAS (reliability), 52-bit addressing   |
+| v8.3    | **PAuth** — pointer authentication (ROP defence) |
+| v8.4    | Secure-EL2, nested virtualization            |
+| v8.5    | **BTI** (branch-target ID), **MTE** (memory tagging) |
+| v9.0    | SVE2 as baseline                             |
+| v9.2+   | **RME/CCA** — Realms, confidential compute (4 worlds) |
 
-Endianness: `SCTLR.EE`/`E0E` (A64 data LE/BE; instructions always LE). Alignment: `SCTLR.A`.
+Endianness is selectable (`SCTLR.EE`/`E0E`; data can be LE or BE, instructions are always little-endian). Alignment checking is `SCTLR.A`.
 
-### TLB / context maintenance — quick ref
+### TLB & context maintenance — the sequences to remember
 
-- **After changing page tables:** write entries → `DSB ISH` → `TLBI` (e.g. `VAE1IS`, `ASIDE1IS`, `VMALLE1IS`) → `DSB ISH` → `ISB`.
-- **After changing a system register** affecting fetch/translation (SCTLR, TTBR, TCR, VBAR): `ISB` to make it take effect.
-- **Break-before-make** when changing a live block/table mapping.
+- **After editing page tables:** write the entries → `DSB ISH` → `TLBI` (invalidate; e.g. `VAE1IS` by VA, `ASIDE1IS` by ASID, `VMALLE1IS` all) → `DSB ISH` → `ISB`.
+- **After changing a system register** that affects fetch or translation (`SCTLR`, `TTBR`, `TCR`, `VBAR`): issue an **`ISB`** so it takes effect before the next instructions.
+- **Break-before-make:** when changing a *live* block/page mapping, first install an invalid entry (+ TLBI) before writing the new one, to avoid the CPU seeing two conflicting translations.
