@@ -1,3 +1,5 @@
+[[HOME]]  
+
 # SYSCACHE_ONLY_MODE — cheat sheet
 
 **What:** boot U-Boot entirely from the **24 MB L3 System Cache** used as RAM, **no DDR init**.
