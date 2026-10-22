@@ -22,7 +22,7 @@ Welcome to the readme wiki!
 [[Yocto]]   
 [[axxia selected]]  
 [[ARMv8 A Cheat Sheet]]  
-[[Marek - upstream contribution report]]  
+[[Marek ‐ upstream contribution report]]  
 [[links]]  
 
 [[FVP simulation tools]]  
