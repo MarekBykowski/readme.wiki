@@ -1,8 +1,8 @@
 ### Overview
 
-The main feature of the Lionfish communication processor is Network Compute Adapter (NCA)
+The main feature of the Lionfish communication processor is **Network Compute Adapter (NCA)**.
 
-It includes several special-purpose and generalpurpose processors. The primary function of the Network Compute Adapter (NCA) is to connect the special-purpose processors to the general-purpose processors through a high-speed communication task ring. A Processing Element (PE) is defined as one of the following general-purpose processors:
+Lionfish comm processor includes several special-purpose and general purpose processors. **The primary function of the Network Compute Adapter (NCA) is to connect the special-purpose processors to the general-purpose processors through a high-speed communication task ring**. A Processing Element (PE) is defined as one of the following general-purpose processors:
 * A Cortex-A53 CPU core within the CPU subsystem
 * A CEVA-XC4500 DSP core within the DSP subsystem
 * A Cortex-M3 core within the LTE Front End Subsystem
