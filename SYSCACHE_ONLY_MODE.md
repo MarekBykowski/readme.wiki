@@ -5,15 +5,11 @@ Axxia Lionfish (Cortex-A53, Nokia 3x), `bsp_u-boot_gen2`, branch `nokia_3x_image
 **Why:** Customer had a requirement it is U-Boot toinit memory not SPL **before** DDR PHY training.
 
 ## Why L3
-- L1 (per core, ~32K) / L2 (per cluster, ~1–2M) → too small, private.
-- **L3 = 24 MB System Cache on the CCN interconnect** (codenames **DICKENS/SHELLEY**),
-  **memory-side (outer), coherent for all masters** (CPU + GPDMA) → only level usable as RAM.
-- inner = L1/L2 (core-side), **outer = L3** → branch name `..._outer_...`.
+- L1 (per core, ~32K) / L2 (per cluster, ~1–2M) → too small.
+- **L3 = 24 MB System Cache on the CCN interconnect** (codenames **DICKENS/SHELLEY**)
 
 ## 3 images on flash
-Branch `nokia_3x_images`: **SPL / ATF(BL31) / U-Boot** as separate images (before: SPL+monitor
-combined). `Boot ROM → SPL → ATF → U-Boot → Linux`.
-Offsets (`axc6700.h`): U-Boot @1M, redundant @3M.
+Branch `nokia_3x_images`: **SPL / ATF(BL31) / U-Boot** as separate images (before: SPL+monitor combined). `Boot ROM → SPL → ATF → U-Boot → Linux`. Offsets (`axc6700.h`) 
 
 ## Boot flow: standard vs SYSCACHE
 
