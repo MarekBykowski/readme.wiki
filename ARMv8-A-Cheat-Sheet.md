@@ -366,13 +366,37 @@ Ordering you get *for free*: data/address/control dependencies, accesses to the 
 
 ### Barriers
 
-| Barrier | What it guarantees                                               |
-|---------|------------------------------------------------------------------|
-| `DMB`   | **Data Memory Barrier** — orders memory accesses before vs after it (doesn't wait for completion) |
-| `DSB`   | **Data Synchronization Barrier** — like DMB *and* waits for the accesses (and any cache/TLB maintenance) to **complete** |
-| `ISB`   | **Instruction Synchronization Barrier** — flushes the pipeline so later instructions see new context (use after changing a system register) |
+The weak model lets the core reorder, merge and speculate accesses; barriers claw ordering back **where it matters**. Two families: **DMB/DSB** act on *data accesses* (and cache/TLB/branch-predictor maintenance); **ISB** acts on *instruction fetch* (context).
 
-Barriers take a scope: domain (`SY` system, `ISH` inner-shareable, `OSH` outer, `NSH` non-shareable) × access (`LD`/`ST`) — e.g. `DMB ISHST` orders stores within the inner-shareable domain.
+| Barrier | Acts on | Guarantee |
+|---------|---------|-----------|
+| `DMB` | data accesses | **Orders** memory-before vs memory-after: every load/store before it is visible to the shareability domain before any after it. *Visibility ordering only* — it does **not** wait for completion, and non-memory instructions may still reorder across it. |
+| `DSB` | data accesses + maintenance | Everything `DMB` does **plus completion**: *no* instruction after it (not just loads/stores) runs until all prior accesses **and** cache/TLB/branch-predictor maintenance have **completed**. |
+| `ISB` | instruction fetch | **Flushes the pipeline** and re-fetches the following instructions, so they are fetched and permission-checked against the **current** MMU/system-register config. |
+
+**`DMB` — order, don't wait:**
+```asm
+LDR x0, [x1]      // must be visible to the memory system before the STR below
+DMB ISHLD
+ADD x2, x2, #1    // non-memory → may run before OR after the LDR is seen
+STR x3, [x4]      // must be visible after the LDR above
+```
+
+**`DSB` — order *and* wait for completion.** Used after cache/TLB maintenance, and before signalling other cores (e.g. before `SEV`, so the event only arrives once the data has really landed):
+```asm
+DC ISW, x5        // must COMPLETE before the DSB can complete
+STR x0, [x1]      // must COMPLETE before the DSB can complete
+DSB ISH
+ADD x2, x2, #3    // cannot execute until the DSB completes
+```
+
+**`ISB` — refetch under new rules.** After writing a system register that affects fetch or translation (`SCTLR`, `TTBR`, `TCR`, `VBAR`), pair `DSB` (let the write complete / become visible) then `ISB` (refetch) — otherwise the next instructions may still run under the old config.
+
+<img width="900" alt="DMB orders memory accesses but lets non-memory instructions cross; DSB also waits for prior accesses and maintenance to complete; ISB flushes the pipeline and refetches under the new context" src="https://raw.githubusercontent.com/wiki/MarekBykowski/readme/images/barriers.png" />
+
+**Scope parameter** (`DMB`/`DSB`; `ISB` takes none) = *access* × *domain*:
+- **access:** `LD` (order earlier **loads** before later loads+stores), `ST` (order **stores** only), or full (both) — e.g. `ISHLD`, `ISHST`, `ISH`.
+- **domain:** `SY` (full system) ⊃ `OSH` (outer-shareable) ⊃ `ISH` (inner-shareable) ⊃ `NSH` (non-shareable). Narrower = cheaper; pick the smallest that still covers the other observers you care about.
 
 ### Ordered accesses and atomics
 
