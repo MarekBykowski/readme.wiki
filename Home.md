@@ -1,5 +1,7 @@
 Welcome to the readme wiki!
 
+[[qemu plan]]  
+
 [[C rehearsal & CPU Internals]]  
 [[C rehearsal]]  
 [[Linux Kernel facilities]]  
