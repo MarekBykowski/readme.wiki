@@ -4,7 +4,7 @@ Claude Code's built-in remote SSH feature -> The SSH remote is about where Claud
 
 ## Refined howto
 
-Install
+### Install
 ```bash
 curl -fsSL https://claude.ai/install.sh -o install.sh
 chmod +x install.sh
@@ -13,9 +13,11 @@ chmod +x install.sh
 
 Then you need to authenticate. Easy, just follow.
 
+### Run
+
 Create dir `~/claude-enum` and switch to. Then start the claude from within
 ```
-claude --name claude-enum
+claude --dangerously-skip-permissions --name claude-enum
 ```
 
 Produce `remote-control` from inside the session
@@ -29,10 +31,21 @@ claude --resume
 ```
 It will launch a session picker.
 
-Skipping permissions prompts 
+### Delete or move sesssion
+
+Delete 
 ```
-claude --dangerously-skip-permissions --resume
+rm ~/.claude/projects/-home-marek-repos-claude-generic/9bbc6e86-e58a-4396-8492-b41682d7843e.jsonl
 ```
+
+Move around
+```
+mkdir -p ~/claude-generic ~/.claude/projects/-home-marek-claude-generic
+mv ~/.claude/projects/-home-marek-repos-claude-generic/9bbc6e86-e58a-4396-8492-b41682d7843e.jsonl ~/.claude/projects/-home-marek-claude-generic/
+cd ~/claude-generic && claude --resume 9bbc6e86-e58a-4396-8492-b41682d7843e
+```
+
+### Misc
 
 If `shift+ctrl+c` (copy) and `shift+ctrl+v` (paste) do not work in the claude code try:
 ```
