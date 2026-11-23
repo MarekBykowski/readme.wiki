@@ -173,7 +173,11 @@ nvim doe-emu.c
 ## 5. Copilot Chat (Neovim)
 Requirements: GitHub account with Copilot (Copilot Free is enough) and **Copilot Chat in the IDE** enabled in GitHub Copilot settings.
 
-Log in (once):
+```
+nvim
+```
+
+And log in (once):
 ```
 :Copilot auth          " opens a device code – enter it at github.com/login/device
 :Copilot auth info     " verify
