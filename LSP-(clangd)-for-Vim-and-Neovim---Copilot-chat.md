@@ -165,7 +165,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.keymap.set("n", "<leader>q", "<cmd>cclose<bar>lclose<CR>", { desc = "Close quickfix/location list" })
 EOF
 ```
-Check: open a `.c` file and run `:checkhealth vim.lsp`.
+Check: open a `.c` file and run `:checkhealth vim.lsp`
+```
+nvim doe-emu.c
+```
 
 ## 5. Copilot Chat (Neovim)
 Requirements: GitHub account with Copilot (Copilot Free is enough) and **Copilot Chat in the IDE** enabled in GitHub Copilot settings.
