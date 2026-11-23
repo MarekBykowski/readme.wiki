@@ -62,6 +62,8 @@ Put the config below in `~/.config/nvim/init.lua` and start `nvim` – lazy.nvim
 > Do **not** install `copilot.vim` for Neovim – `copilot.lua` below replaces it.
 
 ```lua
+mkdir -p ~/.config/nvim
+cat >> ~/.config/nvim/init.lua << 'EOF'
 -- ~/.config/nvim/init.lua
 -- Neovim + clangd (built-in LSP) + GitHub Copilot Chat
 
@@ -161,6 +163,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Result lists (]q [q ]l [l are Neovim defaults)
 vim.keymap.set("n", "<leader>q", "<cmd>cclose<bar>lclose<CR>", { desc = "Close quickfix/location list" })
+EOF
 ```
 Check: open a `.c` file and run `:checkhealth vim.lsp`.
 
