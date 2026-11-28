@@ -53,7 +53,8 @@ scp -r X:~/.claude/projects/-home-marek-claude-zf/memory ~/.claude/projects/-hom
 Resume sesssion on Y:
 ```
 cd ~/claude-zf
-claude --resume 461cd600-78de-457d-97f7-ccdc54fe7ec4
+claude --dangerously-skip-permissions --resume
+~claude --resume 461cd600-78de-457d-97f7-ccdc54fe7ec4~
 ```
 
 ### Misc
