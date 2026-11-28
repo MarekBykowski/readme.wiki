@@ -33,16 +33,27 @@ It will launch a session picker.
 
 ### Delete or move sesssion
 
-Delete 
+#### Delete 
 ```
 rm ~/.claude/projects/-home-marek-repos-claude-generic/9bbc6e86-e58a-4396-8492-b41682d7843e.jsonl
 ```
 
-Move around
+#### Move around from X to Y
+Prepare the same working directory on Y
 ```
-mkdir -p ~/claude-generic ~/.claude/projects/-home-marek-claude-generic
-mv ~/.claude/projects/-home-marek-repos-claude-generic/9bbc6e86-e58a-4396-8492-b41682d7843e.jsonl ~/.claude/projects/-home-marek-claude-generic/
-cd ~/claude-generic && claude --resume 9bbc6e86-e58a-4396-8492-b41682d7843e
+mkdir -p ~/claude-zf ~/.claude/projects/-home-marek-claude-zf
+```
+
+Copy the transcript and the memory from X to Y. Assumed you are already on Y
+```
+scp X:~/.claude/projects/-home-marek-claude-zf/461cd600-78de-457d-97f7-ccdc54fe7ec4.jsonl ~/.claude/projects/-home-marek-claude-zf/
+scp -r X:~/.claude/projects/-home-marek-claude-zf/memory ~/.claude/projects/-home-marek-claude-zf/
+```
+
+Resume sesssion on Y:
+```
+cd ~/claude-zf
+claude --resume 461cd600-78de-457d-97f7-ccdc54fe7ec4
 ```
 
 ### Misc
