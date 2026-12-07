@@ -59,6 +59,15 @@ claude --dangerously-skip-permissions --resume
 
 ### Misc
 
+#### Option #1
+
+If `shift+ctrl+c` copied to tmux buffer („Copied to tmux buffer”) then
+```
+tmux save-buffer ~/claude_login_url.txt
+```
+
+#### Option #2
+
 If `shift+ctrl+c` (copy) and `shift+ctrl+v` (paste) do not work in the claude code try:
 ```
 CLAUDE_CODE_DISABLE_MOUSE=1 claude --resume
