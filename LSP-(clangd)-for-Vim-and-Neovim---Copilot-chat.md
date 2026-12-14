@@ -215,3 +215,39 @@ And log in (once):
 | `q` | close chat |
 | `#buffer:active`, `#file:foo.c`, `#gitdiff:staged` | add context to prompt (`Tab` completes after `#`) |
 | `:CopilotChatModels` | choose model |
+
+## 7. Quick test
+Two C files, no cross compiler needed:
+```
+mkdir -p /tmp/lsptest && cd /tmp/lsptest
+
+cat > foo.c << 'EOF'
+int foo(int x)
+{
+        return x * 2;
+}
+EOF
+
+cat > main.c << 'EOF'
+int foo(int x);
+
+int main(void)
+{
+        return foo(21);
+}
+EOF
+
+bear -- gcc -c foo.c main.c        # writes compile_commands.json
+vim main.c                         # or: nvim main.c
+```
+
+| Step | Expected |
+|---|---|
+| `:LspStatus` (Vim) / `:checkhealth vim.lsp` (Neovim) | clangd running / attached |
+| cursor on `foo` in `main()`, `gd` | jumps to the definition in `foo.c` (back: `Ctrl-O`) |
+| on `foo`: `gr` | declaration + call in `main.c`, definition in `foo.c` |
+| on `foo`: `gh` | called by `main` |
+| on `main`: `gH` | calls `foo` (needs clangd 20+) |
+| on `foo`: `K` | `int foo(int x)` |
+
+Clean up: `rm -rf /tmp/lsptest`
