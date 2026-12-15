@@ -72,6 +72,22 @@ In short:
 - `git submodule update submodule_repo`: the submodule moves to the pointer
 - `git add submodule_repo`: the pointer moves to the submodule
 
+## Going back to an earlier submodule commit
+Find the earlier pointer in the parent's history:
+```bash
+cd parent
+git log -p -- submodule_repo               # "-Subproject commit <old>" / "+<new>"
+```
+Then either:
+- **for good**: point the submodule at the old hash and commit (as above)
+- **only to look** at the whole state before the change:
+  ```bash
+  git checkout <old-parent-commit>
+  git submodule update                     # the submodule to the pointer of that commit
+  # ... look / build ...
+  git switch my-feature && git submodule update    # back
+  ```
+
 ## Pushing: the submodule first, then the parent
 Otherwise the parent points at a commit nobody else can fetch.
 ```bash
