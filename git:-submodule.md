@@ -2,25 +2,25 @@ A submodule is a separate git repository inside a directory of another one (the 
 The parent does not store the submodule's files, only a **pointer**: the hash of one
 commit of the submodule.
 
-Example below: parent repository `parent`, submodule `vendor/foo`.
+Example below: parent repository `parent`, with a submodule in the directory `submodule`.
 
 ## What points where
 ```bash
 cd parent
 git submodule status                 # the commit each submodule's directory is on
-git ls-tree HEAD vendor/foo          # the pointer recorded in the parent's commit
-git -C vendor/foo log --oneline -1   # where the submodule really is
-git diff vendor/foo                  # "-Subproject commit <recorded>" / "+<in the directory>"
+git ls-tree HEAD submodule          # the pointer recorded in the parent's commit
+git -C submodule log --oneline -1   # where the submodule really is
+git diff submodule                  # "-Subproject commit <recorded>" / "+<in the directory>"
 ```
 
 `git submodule status` output:
 ```
  4fc49f46... third_party/lib (4fc49f46)
-+5667377... vendor/foo (heads/my-feature)
++5667377... submodule (heads/my-feature)
 -586fb913... vendor/bar
 ```
 - the hash and the name in brackets come from the **submodule's** repository
-  (`git describe` there): `heads/my-feature` = the tip of branch `my-feature` in `vendor/foo`
+  (`git describe` there): `heads/my-feature` = the tip of branch `my-feature` in `submodule`
 - the first character compares it with the **parent's** pointer:
 
 | Char | Meaning |
@@ -33,7 +33,7 @@ git diff vendor/foo                  # "-Subproject commit <recorded>" / "+<in t
 ## Working in the submodule
 It is an ordinary repository:
 ```bash
-cd parent/vendor/foo
+cd parent/submodule
 git switch my-feature          # a fresh checkout of a submodule is a "detached HEAD"
 # ... edit ...
 git add ... && git commit
@@ -45,8 +45,8 @@ git push -u origin my-feature
 ## Setting the pointer in the parent (submodule -> parent)
 ```bash
 cd parent
-git add vendor/foo                  # records the commit the submodule is on NOW
-git commit -m "vendor/foo -> $(git -C vendor/foo rev-parse --short HEAD): what changed"
+git add submodule                  # records the commit the submodule is on NOW
+git commit -m "submodule -> $(git -C submodule rev-parse --short HEAD): what changed"
 ```
 Fold it into an existing pointer commit instead of a new one (only before pushing):
 ```bash
@@ -56,40 +56,40 @@ GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>
 ```
 Point at a given commit:
 ```bash
-git -C vendor/foo checkout 5667377 && git add vendor/foo
+git -C submodule checkout 5667377 && git add submodule
 ```
 
 ## The other way: the submodule to the pointer (parent -> submodule)
 ```bash
-git submodule update vendor/foo            # checks out the recorded pointer (detached HEAD)
+git submodule update submodule            # checks out the recorded pointer (detached HEAD)
 git submodule update --init --recursive    # after a fresh clone: fetch and check out all
 ```
 Your branch in the submodule is not touched: back to it with `git switch my-feature`.
 
 In short:
-- `git submodule update vendor/foo`: the submodule moves to the pointer
-- `git add vendor/foo`: the pointer moves to the submodule
+- `git submodule update submodule`: the submodule moves to the pointer
+- `git add submodule`: the pointer moves to the submodule
 
 ## The submodule's URL
 ```bash
-cat .gitmodules                     # url = ../foo  (relative: next to the parent's origin)
-git submodule sync vendor/foo       # copies it to .git/config and to the submodule's origin
-git -C vendor/foo remote -v
+cat .gitmodules                     # url = ../submodule  (relative: next to the parent's origin)
+git submodule sync submodule       # copies it to .git/config and to the submodule's origin
+git -C submodule remote -v
 ```
 
 ## Pushing: the submodule first, then the parent
 A parent whose pointer names a commit the submodule's server does not have breaks
 `git submodule update` for everyone else.
 ```bash
-git -C vendor/foo push -u origin my-feature
+git -C submodule push -u origin my-feature
 git push --recurse-submodules=check -u origin my-feature   # refuses if the submodule is not pushed
 ```
 
 ## Pitfalls
-- `M vendor/foo` in the parent's `git status`: the directory is on another commit than
-  the pointer. `git add vendor/foo` (keep the new one) or `git submodule update` (go back).
-- `m vendor/foo` / `? vendor/foo`: uncommitted or untracked files inside the submodule;
+- `M submodule` in the parent's `git status`: the directory is on another commit than
+  the pointer. `git add submodule` (keep the new one) or `git submodule update` (go back).
+- `m submodule` / `? submodule`: uncommitted or untracked files inside the submodule;
   the pointer is fine.
-- A rebase or amend in the submodule changes its hashes: `git add vendor/foo` in the
+- A rebase or amend in the submodule changes its hashes: `git add submodule` in the
   parent again afterwards, or the parent points at a commit no branch has any more.
 - Pushed commits: only new pointer commits, no amend.
