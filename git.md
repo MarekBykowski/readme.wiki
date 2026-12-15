@@ -1,1 +1,1 @@
-[[%5Bgit%5D-move-partial-changes-across-commits]]  
+[[git: move partial changes across commits]]  
