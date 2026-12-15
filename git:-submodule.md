@@ -85,6 +85,12 @@ Then either:
   git add submodule_repo
   git commit -m "Bump submodule_repo back to <old>"
   ```
+  or set only the pointer, without touching the submodule (`<old>`: the full 40-char hash):
+  ```bash
+  git update-index --cacheinfo 160000,<old>,submodule_repo
+  git commit -m "Bump submodule_repo back to <old>"
+  git submodule update submodule_repo      # optional: the directory to <old> too
+  ```
 - **only to look** at the whole state before the change:
   ```bash
   git checkout <old-parent-commit>
