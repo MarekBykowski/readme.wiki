@@ -4,6 +4,13 @@ commit of the submodule.
 
 Example below: parent repository `parent`, with a submodule in the directory `submodule_repo`.
 
+## After cloning
+Once, or the submodules' directories stay empty (`-` in `git submodule status`):
+```bash
+git clone --recurse-submodules <url>       # clone + init + update in one step
+git submodule update --init --recursive    # or after a plain git clone
+```
+
 ## What points where
 ```bash
 cd parent
@@ -58,7 +65,6 @@ git commit -m "Bump submodule_repo"
 ## The other way: the submodule to the pointer (parent -> submodule)
 ```bash
 git submodule update submodule_repo            # checks out the recorded pointer (detached HEAD)
-git submodule update --init --recursive    # after a fresh clone: fetch and check out all
 ```
 Your branch in the submodule is not touched: back to it with `git switch my-feature`.
 
