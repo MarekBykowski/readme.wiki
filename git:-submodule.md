@@ -48,12 +48,6 @@ cd parent
 git add submodule_repo                  # records the commit the submodule is on NOW
 git commit -m "Bump submodule_repo"           # commit message for the submodule in the parent
 ```
-Fold it into an existing pointer commit instead of a new one (only before pushing):
-```bash
-git commit --amend --no-edit        # the pointer commit is the last one (HEAD)
-git commit --fixup=<hash>           # it is an earlier one, then:
-GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>
-```
 Point at a given commit:
 ```bash
 git -C submodule_repo checkout 5667377 && git add submodule_repo
@@ -92,4 +86,3 @@ git push --recurse-submodules=check -u origin my-feature   # refuses if the subm
   the pointer is fine.
 - A rebase or amend in the submodule changes its hashes: `git add submodule_repo` in the
   parent again afterwards, or the parent points at a commit no branch has any more.
-- Pushed commits: only new pointer commits, no amend.
