@@ -79,7 +79,12 @@ cd parent
 git log -p -- submodule_repo               # "-Subproject commit <old>" / "+<new>"
 ```
 Then either:
-- **for good**: point the submodule at the old hash and commit (as above)
+- **for good**: point the submodule at the old hash and commit:
+  ```bash
+  git -C submodule_repo checkout <old>
+  git add submodule_repo
+  git commit -m "Bump submodule_repo back to <old>"
+  ```
 - **only to look** at the whole state before the change:
   ```bash
   git checkout <old-parent-commit>
