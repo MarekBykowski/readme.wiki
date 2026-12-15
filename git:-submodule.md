@@ -72,13 +72,6 @@ In short:
 - `git submodule update submodule_repo`: the submodule moves to the pointer
 - `git add submodule_repo`: the pointer moves to the submodule
 
-## The submodule's URL
-```bash
-cat .gitmodules                     # url = ../submodule_repo  (relative: next to the parent's origin)
-git submodule sync submodule_repo       # copies it to .git/config and to the submodule's origin
-git -C submodule_repo remote -v
-```
-
 ## Pushing: the submodule first, then the parent
 A parent whose pointer names a commit the submodule's server does not have breaks
 `git submodule update` for everyone else.
@@ -94,3 +87,4 @@ git push --recurse-submodules=check -u origin my-feature   # refuses if the subm
   the pointer is fine.
 - A rebase or amend in the submodule changes its hashes: `git add submodule_repo` in the
   parent again afterwards, or the parent points at a commit no branch has any more.
+- `fetch`/`push` in the submodule goes to an old URL (repository renamed or moved): `git submodule sync submodule_repo`
