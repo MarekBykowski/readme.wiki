@@ -48,9 +48,11 @@ cd parent
 git add submodule_repo                  # records the commit the submodule is on NOW
 git commit -m "Bump submodule_repo"           # commit message for the submodule in the parent
 ```
-Point at a given commit:
+Point the submodule at a given commit and update the parent:
 ```bash
-git -C submodule_repo checkout 5667377 && git add submodule_repo
+git -C submodule_repo checkout 5667377
+git add submodule_repo
+git commit -m "Bump submodule_repo"
 ```
 
 ## The other way: the submodule to the pointer (parent -> submodule)
