@@ -73,11 +73,12 @@ In short:
 - `git add submodule_repo`: the pointer moves to the submodule
 
 ## Pushing: the submodule first, then the parent
-A parent whose pointer names a commit the submodule's server does not have breaks
-`git submodule update` for everyone else.
+Otherwise the parent points at a commit nobody else can fetch.
 ```bash
-git -C submodule_repo push -u origin my-feature
-git push --recurse-submodules=check -u origin my-feature   # refuses if the submodule is not pushed
+cd parent/submodule_repo
+git push
+cd ..
+git push
 ```
 
 ## Pitfalls
