@@ -15,8 +15,6 @@ Welcome to the readme wiki!
 [[Claude]]  
 
 [[git]]  
-[[git - move partial changes across commits]]  
-
 
 [[copilot]]  
 [[LSP (clangd) for Vim and Neovim + Copilot chat]]  
