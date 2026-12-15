@@ -13,7 +13,11 @@ Welcome to the readme wiki!
 [[TCP vs UDP — Network Protocol Guide]]  
 [[HW protocol basics UART SPI I2C MDIO CAN]]  
 [[Claude]]  
+
+[[git]]  
 [[git - move partial changes across commits]]  
+
+
 [[copilot]]  
 [[LSP (clangd) for Vim and Neovim + Copilot chat]]  
 [[amba]]  
