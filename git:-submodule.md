@@ -46,7 +46,7 @@ git push -u origin my-feature
 ```bash
 cd parent
 git add submodule_repo                  # records the commit the submodule is on NOW
-git commit -m "submodule_repo -> $(git -C submodule_repo rev-parse --short HEAD): what changed"
+git commit -m "Bump submodule_repo"           # commit message for the submodule in the parent
 ```
 Fold it into an existing pointer commit instead of a new one (only before pushing):
 ```bash
