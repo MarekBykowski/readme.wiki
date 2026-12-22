@@ -57,6 +57,20 @@ claude --dangerously-skip-permissions --resume
 ~claude --resume 461cd600-78de-457d-97f7-ccdc54fe7ec4~
 ```
 
+### Rename session
+
+Eg. rename `claude-yoe` to `mimic-agent`
+
+```
+mkdir -p ~/claude-mimic-agent ~/.claude/projects/-home-marek-claude-mimic-agent
+  mv ~/.claude/projects/-home-marek-claude-yoe/cb085a67-4b8f-4c0d-9ac2-d80035384284.jsonl \
+     ~/.claude/projects/-home-marek-claude-mimic-agent/
+  cp -r ~/.claude/projects/-home-marek-claude-yoe/memory ~/.claude/projects/-home-marek-claude-mimic-agent/
+  cd ~/claude-mimic-agent && claude --resume
+
+```
+
+
 ### Misc
 
 #### Option #1
